@@ -21,9 +21,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # Proje Flutter 3.38.9 ile oluşturuldu (.metadata revizyonu 67323de).
+      # Daha yeni Flutter sürümleri Gradle 9.3+ istiyor.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.38.9
           cache: true
 
       - name: Flutter sürümü
