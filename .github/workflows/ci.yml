@@ -48,12 +48,13 @@ jobs:
           lib/features/student/presentation
           lib/data/models/student_profile.dart
           test/engine_core_test.dart
+          test/skill_map_test.dart
 
       - name: Analiz (tüm proje, bilgi amaçlı)
         run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
 
       - name: Motor ve düzeltme testleri (zorunlu)
-        run: flutter test test/engine_core_test.dart test/engine_phase_test.dart test/teacher_redeem_sheet_test.dart
+        run: flutter test test/engine_core_test.dart test/engine_phase_test.dart test/teacher_redeem_sheet_test.dart test/skill_map_test.dart
 
       # Orijinal LulunaAPP kodunda 10 test zaten başarısız (karşılama, giriş,
       # müfredat tekrarı, eksik senaryo dosyası). Düzeltilene kadar sonuç

@@ -186,10 +186,10 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
     _triesByQuestion[qid] = tryIndex;
     final novel = tryIndex == 1 ? !_seenQuestionIds.contains(qid) : null;
     final prompt = _hintForCurrent
-        ? PromptLevel.hint
+        ? PromptLevel.model
         : _replaysForCurrent > 0
-            ? PromptLevel.replay
-            : PromptLevel.none;
+            ? PromptLevel.verbal
+            : PromptLevel.independent;
     final event = _record(
       TelemetryEventType.answer,
       questionId: qid,
@@ -199,6 +199,8 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
         'tryIndex': tryIndex,
         'replays': _replaysForCurrent,
         'prompt': prompt.name,
+        'context': TrialContext.app.name,
+        'source': TrialSource.game.name,
         'stimulus': state.stimulus.name,
         'waitMs': _waitMs,
         'module': attempt.skill,
@@ -244,7 +246,9 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
         'correct': attempt.correct,
         'latencyMs': attempt.durationMs,
         'tryIndex': tryIndex,
-        'prompt': PromptLevel.none.name,
+        'prompt': PromptLevel.independent.name,
+        'context': TrialContext.app.name,
+        'source': TrialSource.game.name,
         'stimulus': StimulusLevel.normal.name,
         'module': attempt.skill,
         'category': attempt.category,

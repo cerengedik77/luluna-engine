@@ -29,7 +29,7 @@ List<Trial> _session(
         at: start.add(Duration(seconds: 20 * i)),
         correct: i < ok,
         tryIndex: 1,
-        prompt: PromptLevel.none,
+        prompt: PromptLevel.independent,
         novel: novel,
         latencyMs: latencyMs,
       ),
@@ -89,7 +89,7 @@ void main() {
       expect(trials[0].isFirstTry, isTrue);
       expect(trials[0].novel, isTrue);
       expect(trials[1].tryIndex, 2);
-      expect(trials[1].prompt, PromptLevel.hint);
+      expect(trials[1].prompt, PromptLevel.model);
       expect(trials[1].isIndependentCorrect, isFalse);
       // Olayı olmayan deneme gün bazlı oturuma düşer.
       expect(trials[2].sessionKey, startsWith('day_mathematics_addition_'));

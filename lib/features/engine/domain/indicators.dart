@@ -1,6 +1,7 @@
 import '../../education/domain/activity_models.dart';
 import 'engine_stats.dart';
 import 'telemetry_event.dart';
+import 'trial.dart';
 
 /// Öğretmen paneli için eğitsel ilerleme göstergeleri.
 ///
@@ -282,7 +283,7 @@ class IndicatorEngine {
           .where((e) =>
               e.correct == true &&
               e.replaysBefore == 0 &&
-              (e.data['prompt'] ?? 'none') == 'none')
+              PromptLevel.parse(e.data['prompt']).isIndependent)
           .length;
       return (ok / firstTries.length, firstTries.length);
     }

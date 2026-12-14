@@ -1,25 +1,74 @@
 import '../../education/domain/activity_models.dart';
+import 'skill_map.dart';
 import 'telemetry_event.dart';
 
-/// Cevaptan önce alınan destek.
+/// Cevaptan önce alınan destek: özel eğitimin standart ipucu hiyerarşisi,
+/// en azdan en çoğa. Motorun temel ölçüsü bağımsız doğrudur; desteğin zamanla
+/// azalması ilerleme demektir.
 enum PromptLevel {
   /// Destek yok.
-  none('ipucusuz'),
+  independent('bağımsız'),
 
-  /// Çocuk yönergeyi tekrar dinledi.
-  replay('yönerge tekrarıyla'),
+  /// Jest veya işaretle yönlendirme.
+  gestural('jest/işaret ile'),
 
-  /// Bekleme süresi dolunca ipucu gösterildi.
-  hint('ipuçlu');
+  /// Sözel ipucu. Uygulamada: çocuk yönergeyi tekrar dinledi.
+  verbal('sözel ipucuyla'),
+
+  /// Görsel ipucu veya model olma. Uygulamada: bekleme süresi dolunca
+  /// ipucu gösterildi.
+  model('görsel/model ile'),
+
+  /// Fiziksel yardım.
+  physical('fiziksel yardımla');
 
   const PromptLevel(this.label);
   final String label;
 
-  static PromptLevel parse(Object? raw) =>
-      PromptLevel.values.asNameMap()[raw] ?? PromptLevel.none;
+  bool get isIndependent => this == independent;
+
+  /// Deneme formatı v1 adları (`none`, `replay`, `hint`) da okunur.
+  static PromptLevel parse(Object? raw) => switch (raw) {
+        'none' => independent,
+        'replay' => verbal,
+        'hint' => model,
+        _ => PromptLevel.values.asNameMap()[raw] ?? independent,
+      };
 }
 
-/// LuLuna'nın ortak deneme formatı: her modülün her cevabı.
+/// Denemenin gerçekleştiği ortam.
+enum TrialContext {
+  app('Uygulama'),
+  home('Ev'),
+  classroom('Sınıf'),
+  community('Toplum'),
+  glasses('Gözlük');
+
+  const TrialContext(this.label);
+  final String label;
+
+  static TrialContext parse(Object? raw) =>
+      TrialContext.values.asNameMap()[raw] ?? app;
+}
+
+/// Denemeyi kaydeden kaynak.
+enum TrialSource {
+  game('Oyun'),
+  teacherObservation('Öğretmen gözlemi'),
+  parentObservation('Veli gözlemi'),
+  device('Cihaz');
+
+  const TrialSource(this.label);
+  final String label;
+
+  static TrialSource parse(Object? raw) =>
+      TrialSource.values.asNameMap()[raw] ?? game;
+}
+
+/// LuLuna'nın ortak deneme formatı (v2): her kaynağın her cevabı.
+///
+/// Oyun, öğretmen gözlemi ya da ileride gözlük; hepsi bu formatta kaydedilir
+/// ve motor kaynağa bakmadan aynı şekilde okur.
 class Trial {
   const Trial({
     required this.studentId,
@@ -34,6 +83,11 @@ class Trial {
     required this.novel,
     this.latencyMs,
     this.stimulus,
+    this.skillId,
+    this.goalId,
+    this.context = TrialContext.app,
+    this.source = TrialSource.game,
+    this.stepId,
   });
 
   final String studentId;
@@ -55,11 +109,23 @@ class Trial {
   /// O andaki ekran uyaran düzeyi (normal, reduced, minimal).
   final String? stimulus;
 
+  /// Beceri haritasındaki beceri (ör. `mat.toplama`). Çözülemezse boş.
+  final String? skillId;
+
+  /// Beceri haritasındaki hedef (ör. `mat.toplama.h1`).
+  final String? goalId;
+
+  final TrialContext context;
+  final TrialSource source;
+
+  /// Rutin içindeki adım (ör. `brush`).
+  final String? stepId;
+
   bool get isFirstTry => tryIndex == 1;
 
   /// Motorun temel ölçüsü: ilk denemede, desteksiz doğru.
   bool get isIndependentCorrect =>
-      isFirstTry && correct && prompt == PromptLevel.none;
+      isFirstTry && correct && prompt.isIndependent;
 }
 
 /// Denemeleri (buluta senkronlanan kanonik kayıt) cihazdaki olaylarla
@@ -71,7 +137,9 @@ abstract final class TrialBuilder {
   static List<Trial> build({
     required List<ActivityAttempt> attempts,
     List<TelemetryEvent> events = const [],
+    SkillMap? skillMap,
   }) {
+    final map = skillMap ?? SkillMap.v1;
     final sorted = [...attempts]
       ..sort((a, b) => a.attemptedAt.compareTo(b.attemptedAt));
 
@@ -106,6 +174,17 @@ abstract final class TrialBuilder {
       final novel = !seen.contains(a.questionId);
       if (a.questionId.isNotEmpty) seen.add(a.questionId);
 
+      final data = match?.data ?? const <String, Object?>{};
+      final stepId = data['step'] as String?;
+      final explicitGoal = data['goalId'] as String?;
+      final node = explicitGoal != null
+          ? map.skillOfGoal(explicitGoal)
+          : map.resolve(
+              category: a.category,
+              questionId: a.questionId,
+              stepId: stepId,
+            );
+
       trials.add(Trial(
         studentId: a.studentId,
         skill: a.skill,
@@ -115,10 +194,15 @@ abstract final class TrialBuilder {
         at: a.attemptedAt,
         correct: a.correct,
         tryIndex: match?.tryIndex ?? tryIndex,
-        prompt: match == null ? PromptLevel.none : _prompt(match),
+        prompt: match == null ? PromptLevel.independent : _prompt(match),
         novel: tryIndex == 1 && novel,
         latencyMs: a.durationMs ?? match?.latencyMs,
-        stimulus: match?.data['stimulus'] as String?,
+        stimulus: data['stimulus'] as String?,
+        skillId: node?.id,
+        goalId: explicitGoal ?? node?.primaryGoal.id,
+        context: TrialContext.parse(data['context']),
+        source: TrialSource.parse(data['source']),
+        stepId: stepId,
       ));
     }
     return trials;
@@ -127,7 +211,7 @@ abstract final class TrialBuilder {
   static PromptLevel _prompt(TelemetryEvent e) {
     final explicit = e.data['prompt'];
     if (explicit != null) return PromptLevel.parse(explicit);
-    return e.replaysBefore > 0 ? PromptLevel.replay : PromptLevel.none;
+    return e.replaysBefore > 0 ? PromptLevel.verbal : PromptLevel.independent;
   }
 
   static TelemetryEvent? _match(
