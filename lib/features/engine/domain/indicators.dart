@@ -15,6 +15,8 @@ class EngineIndicators {
     this.idleMinutes,
     this.reactionMedianMs,
     this.reactionTrendPct,
+    this.reactionEarlyMs,
+    this.reactionLateMs,
     this.errorRate,
     this.longestErrorStreak = 0,
     this.impulsiveErrorShare,
@@ -53,6 +55,20 @@ class EngineIndicators {
   /// Dönemin ikinci yarısında cevap süresi ilk yarıya göre yüzde kaç
   /// değişti. Negatif = hızlandı.
   final double? reactionTrendPct;
+
+  /// Dönemin ilk ve ikinci yarısındaki cevap süresi medyanları (ms).
+  final double? reactionEarlyMs;
+  final double? reactionLateMs;
+
+  /// Eğilim yalnızca anlamlı bir fark varsa raporlanır: en az 300 ms ve
+  /// %20 değişim. Çok kısa sürelerde küçük farklar dev yüzdelere dönüşmesin.
+  bool get hasMeaningfulReactionTrend {
+    final a = reactionEarlyMs;
+    final b = reactionLateMs;
+    if (a == null || b == null || a <= 0) return false;
+    final diff = (b - a).abs();
+    return diff >= 300 && diff / a >= 0.2;
+  }
 
   final double? errorRate;
   final int longestErrorStreak;
@@ -125,12 +141,14 @@ class IndicatorEngine {
     ];
     final reactionMedian = EngineStats.median(latencies);
     double? trend;
-    if (latencies.length >= 10) {
+    double? early;
+    double? late;
+    if (latencies.length >= 12) {
       final half = latencies.length ~/ 2;
-      final first = EngineStats.median(latencies.sublist(0, half));
-      final second = EngineStats.median(latencies.sublist(half));
-      if (first != null && second != null && first > 0) {
-        trend = (second - first) / first * 100;
+      early = EngineStats.median(latencies.sublist(0, half));
+      late = EngineStats.median(latencies.sublist(half));
+      if (early != null && late != null && early > 0) {
+        trend = (late - early) / early * 100;
       }
     }
 
@@ -231,6 +249,8 @@ class IndicatorEngine {
       idleMinutes: idleMin,
       reactionMedianMs: reactionMedian,
       reactionTrendPct: trend,
+      reactionEarlyMs: early,
+      reactionLateMs: late,
       errorRate: errorRate,
       longestErrorStreak: longest,
       impulsiveErrorShare: impulsiveShare,

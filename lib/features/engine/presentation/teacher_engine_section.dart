@@ -107,17 +107,23 @@ class _IndicatorList extends StatelessWidget {
     }
     String pct(double? v) => v == null ? '—' : '%${(v * 100).round()}';
     String sec(double? ms) =>
-        ms == null ? '—' : '${(ms / 1000).toStringAsFixed(1)} sn';
-    String mins(double? m) => m == null ? '—' : '${m.round()} dk';
+        ms == null
+            ? '—'
+            : '${(ms / 1000).toStringAsFixed(1).replaceAll('.', ',')} sn';
+    String mins(double? m) => EngineFormat.duration(m);
 
-    final trend = i.reactionTrendPct;
-    final trendText = trend == null
-        ? null
-        : trend <= -5
-            ? 'hızlanıyor (%${trend.abs().round()})'
-            : trend >= 5
-                ? 'yavaşlıyor (%${trend.round()})'
-                : 'sabit';
+    String? trendText;
+    if (i.reactionEarlyMs != null && i.reactionLateMs != null) {
+      final early = sec(i.reactionEarlyMs);
+      final late = sec(i.reactionLateMs);
+      if (!i.hasMeaningfulReactionTrend) {
+        trendText = 'sabit';
+      } else if (i.reactionLateMs! < i.reactionEarlyMs!) {
+        trendText = 'hızlanıyor ($early → $late)';
+      } else {
+        trendText = 'yavaşlıyor ($early → $late)';
+      }
+    }
 
     final ratio = i.generalizationRatio;
     final rows = <_Row>[
@@ -130,7 +136,9 @@ class _IndicatorList extends StatelessWidget {
       _Row(
         'Tepki hızı',
         sec(i.reactionMedianMs),
-        trendText == null ? 'Cevap süresi medyanı' : 'Eğilim: $trendText',
+        trendText == null
+            ? 'Cevap süresi medyanı (eğilim için en az 12 cevap)'
+            : 'Eğilim: $trendText',
       ),
       _Row(
         'Yönerge takibi',
@@ -396,5 +404,19 @@ class _PlanItemTileState extends ConsumerState<_PlanItemTile> {
         ),
       ),
     );
+  }
+}
+
+/// Göstergelerdeki süreleri okunur biçimde yazar.
+abstract final class EngineFormat {
+  /// Dakika cinsinden süreyi yazar; bir dakikanın altını saniye olarak verir.
+  static String duration(double? minutes) {
+    if (minutes == null) return '—';
+    final seconds = (minutes * 60).round();
+    if (seconds < 60) return '$seconds sn';
+    final m = seconds ~/ 60;
+    final s = seconds % 60;
+    if (m >= 10 || s == 0) return '$m dk';
+    return '$m dk $s sn';
   }
 }

@@ -10,6 +10,7 @@ import 'package:luluna/features/engine/domain/indicators.dart';
 import 'package:luluna/features/engine/domain/overload_detector.dart';
 import 'package:luluna/features/engine/domain/session_planner.dart';
 import 'package:luluna/features/engine/domain/telemetry_event.dart';
+import 'package:luluna/features/engine/presentation/teacher_engine_section.dart';
 
 final _t0 = DateTime(2026, 12, 10, 10);
 
@@ -357,6 +358,41 @@ void main() {
       expect(back.correct, isFalse);
       expect(back.latencyMs, 1200);
       expect(back.at, e.at);
+    });
+  });
+
+  group('Gösterim', () {
+    test('bir dakikanın altı saniye olarak yazılır', () {
+      expect(EngineFormat.duration(null), '—');
+      expect(EngineFormat.duration(0), '0 sn');
+      expect(EngineFormat.duration(40 / 60), '40 sn');
+      expect(EngineFormat.duration(1.5), '1 dk 30 sn');
+      expect(EngineFormat.duration(2), '2 dk');
+      expect(EngineFormat.duration(12.4), '12 dk');
+    });
+
+    test('çok kısa sürelerde küçük fark eğilim sayılmaz', () {
+      const tiny = EngineIndicators(
+        windowDays: 14,
+        attemptCount: 20,
+        reactionEarlyMs: 200,
+        reactionLateMs: 680,
+      );
+      expect(tiny.hasMeaningfulReactionTrend, isTrue);
+      const flat = EngineIndicators(
+        windowDays: 14,
+        attemptCount: 20,
+        reactionEarlyMs: 200,
+        reactionLateMs: 450,
+      );
+      expect(flat.hasMeaningfulReactionTrend, isFalse);
+      const slower = EngineIndicators(
+        windowDays: 14,
+        attemptCount: 20,
+        reactionEarlyMs: 4000,
+        reactionLateMs: 4500,
+      );
+      expect(slower.hasMeaningfulReactionTrend, isFalse);
     });
   });
 }
