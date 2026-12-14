@@ -1,0 +1,6090 @@
+[
+  {
+    "id": "math_number_recognition_easy_01",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç elma vardır?",
+    "correctAnswer": "1",
+    "choices": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_easy_02",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç top vardır?",
+    "correctAnswer": "2",
+    "choices": [
+      "5",
+      "4",
+      "2",
+      "1"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_easy_03",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kalem vardır?",
+    "correctAnswer": "3",
+    "choices": [
+      "1",
+      "2",
+      "5",
+      "3"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_easy_04",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kitap vardır?",
+    "correctAnswer": "4",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_easy_05",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç balık vardır?",
+    "correctAnswer": "5",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "2"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_easy_06",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç yıldız vardır?",
+    "correctAnswer": "6",
+    "choices": [
+      "7",
+      "8",
+      "6",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_easy_07",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç çiçek vardır?",
+    "correctAnswer": "7",
+    "choices": [
+      "9",
+      "7",
+      "6",
+      "8"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_easy_08",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç araba vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "8",
+      "7",
+      "9",
+      "10"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_easy_09",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kuş vardır?",
+    "correctAnswer": "9",
+    "choices": [
+      "8",
+      "10",
+      "11",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_easy_10",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç karpuz vardır?",
+    "correctAnswer": "10",
+    "choices": [
+      "11",
+      "12",
+      "10",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_easy_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_easy_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_01",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 1 elma var. 1 elma daha koyduk. Toplam kaç elma oldu?",
+    "correctAnswer": "2",
+    "choices": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_02",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 1 top var. 2 top daha koyduk. Toplam kaç top oldu?",
+    "correctAnswer": "3",
+    "choices": [
+      "5",
+      "4",
+      "2",
+      "3"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_03",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 2 kalem var. 2 kalem daha koyduk. Toplam kaç kalem oldu?",
+    "correctAnswer": "4",
+    "choices": [
+      "4",
+      "6",
+      "5",
+      "3"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_04",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 2 kitap var. 3 kitap daha koyduk. Toplam kaç kitap oldu?",
+    "correctAnswer": "5",
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_05",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 3 balık var. 2 balık daha koyduk. Toplam kaç balık oldu?",
+    "correctAnswer": "5",
+    "choices": [
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_06",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 3 yıldız var. 3 yıldız daha koyduk. Toplam kaç yıldız oldu?",
+    "correctAnswer": "6",
+    "choices": [
+      "6",
+      "8",
+      "7",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_07",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 1 çiçek var. 3 çiçek daha koyduk. Toplam kaç çiçek oldu?",
+    "correctAnswer": "4",
+    "choices": [
+      "5",
+      "4",
+      "3",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_08",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 3 araba var. 2 araba daha koyduk. Toplam kaç araba oldu?",
+    "correctAnswer": "5",
+    "choices": [
+      "5",
+      "7",
+      "4",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_09",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 2 kuş var. 3 kuş daha geldi. Toplam kaç kuş oldu?",
+    "correctAnswer": "5",
+    "choices": [
+      "4",
+      "6",
+      "5",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_easy_10",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 4 karpuz var. 1 karpuz daha koyduk. Toplam kaç karpuz oldu?",
+    "correctAnswer": "5",
+    "choices": [
+      "6",
+      "7",
+      "4",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_easy_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_easy_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_01",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "3 elma vardı. 1 tanesi gitti. Geriye kaç elma kalır?",
+    "correctAnswer": "2",
+    "choices": [
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_02",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "4 top vardı. 1 tanesi gitti. Geriye kaç top kalır?",
+    "correctAnswer": "3",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "2"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_03",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "4 kalem vardı. 2 tanesi gitti. Geriye kaç kalem kalır?",
+    "correctAnswer": "2",
+    "choices": [
+      "4",
+      "2",
+      "1",
+      "3"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_04",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "5 kitap vardı. 1 tanesi gitti. Geriye kaç kitap kalır?",
+    "correctAnswer": "4",
+    "choices": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_05",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "5 balık vardı. 2 tanesi gitti. Geriye kaç balık kalır?",
+    "correctAnswer": "3",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_06",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "6 yıldız vardı. 2 tanesi gitti. Geriye kaç yıldız kalır?",
+    "correctAnswer": "4",
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_07",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "6 çiçek vardı. 3 tanesi gitti. Geriye kaç çiçek kalır?",
+    "correctAnswer": "3",
+    "choices": [
+      "5",
+      "3",
+      "2",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_08",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "7 araba vardı. 2 tanesi gitti. Geriye kaç araba kalır?",
+    "correctAnswer": "5",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_09",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "4 kuş vardı. 2 tanesi gitti. Geriye kaç kuş kalır?",
+    "correctAnswer": "2",
+    "choices": [
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_easy_10",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "8 karpuz vardı. 2 tanesi gitti. Geriye kaç karpuz kalır?",
+    "correctAnswer": "6",
+    "choices": [
+      "7",
+      "8",
+      "6",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_easy_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_easy_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_01",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "2 grup elma vardır. Her grupta 2 tane vardır. Toplam kaç elma vardır?",
+    "correctAnswer": "4",
+    "choices": [
+      "6",
+      "4",
+      "3",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_02",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "2 grup top vardır. Her grupta 3 tane vardır. Toplam kaç top vardır?",
+    "correctAnswer": "6",
+    "choices": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_easy_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_easy_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_03",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "3 grup kalem vardır. Her grupta 2 tane vardır. Toplam kaç kalem vardır?",
+    "correctAnswer": "6",
+    "choices": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_04",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "2 grup kitap vardır. Her grupta 4 tane vardır. Toplam kaç kitap vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "9",
+      "10",
+      "8",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_05",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "3 grup balık vardır. Her grupta 3 tane vardır. Toplam kaç balık vardır?",
+    "correctAnswer": "9",
+    "choices": [
+      "11",
+      "9",
+      "8",
+      "10"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_06",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "2 grup yıldız vardır. Her grupta 2 tane vardır. Toplam kaç yıldız vardır?",
+    "correctAnswer": "4",
+    "choices": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_07",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "3 grup çiçek vardır. Her grupta 2 tane vardır. Toplam kaç çiçek vardır?",
+    "correctAnswer": "6",
+    "choices": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_08",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "2 grup araba vardır. Her grupta 3 tane vardır. Toplam kaç araba vardır?",
+    "correctAnswer": "6",
+    "choices": [
+      "7",
+      "8",
+      "6",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_09",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "4 grup kuş vardır. Her grupta 2 tane vardır. Toplam kaç kuş vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "10",
+      "8",
+      "7",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_easy_10",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "easy",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "3 grup karpuz vardır. Her grupta 3 tane vardır. Toplam kaç karpuz vardır?",
+    "correctAnswer": "9",
+    "choices": [
+      "9",
+      "8",
+      "10",
+      "11"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_01",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "4 elma 2 kutuya eşit paylaşılıyor. Her kutuda kaç elma olur?",
+    "correctAnswer": "2",
+    "choices": [
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_02",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "6 top 2 kutuya eşit paylaşılıyor. Her kutuda kaç top olur?",
+    "correctAnswer": "3",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "2"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_03",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "8 kalem 2 kutuya eşit paylaşılıyor. Her kutuda kaç kalem olur?",
+    "correctAnswer": "4",
+    "choices": [
+      "6",
+      "4",
+      "3",
+      "5"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_04",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "10 kitap 2 kutuya eşit paylaşılıyor. Her kutuda kaç kitap olur?",
+    "correctAnswer": "5",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_05",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "6 balık 2 kutuya eşit paylaşılıyor. Her kutuda kaç balık olur?",
+    "correctAnswer": "3",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_06",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "8 yıldız 2 kutuya eşit paylaşılıyor. Her kutuda kaç yıldız olur?",
+    "correctAnswer": "4",
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_07",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "4 çiçek 2 kutuya eşit paylaşılıyor. Her kutuda kaç çiçek olur?",
+    "correctAnswer": "2",
+    "choices": [
+      "4",
+      "2",
+      "1",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_08",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "10 araba 2 kutuya eşit paylaşılıyor. Her kutuda kaç araba olur?",
+    "correctAnswer": "5",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_09",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "6 kuş 2 kutuya eşit paylaşılıyor. Her kutuda kaç kuş olur?",
+    "correctAnswer": "3",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_easy_10",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "easy",
+    "instruction": "Eşit paylaş.",
+    "questionText": "8 karpuz 2 kutuya eşit paylaşılıyor. Her kutuda kaç karpuz olur?",
+    "correctAnswer": "4",
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_01",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 2 eşit parçaya ayrılmıştır. 1 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "1/2",
+    "choices": [
+      "1/2",
+      "1/3",
+      "2/1"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_02",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 4 eşit parçaya ayrılmıştır. 1 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "1/4",
+    "choices": [
+      "1/4",
+      "1/5",
+      "4/1",
+      "1/3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_03",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 4 eşit parçaya ayrılmıştır. 2 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "2/4",
+    "choices": [
+      "2/5",
+      "1/4",
+      "4/2",
+      "2/4"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_04",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 4 eşit parçaya ayrılmıştır. 3 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "3/4",
+    "choices": [
+      "1/4",
+      "4/3",
+      "3/4",
+      "3/5"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_05",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 3 eşit parçaya ayrılmıştır. 1 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "1/3",
+    "choices": [
+      "1/2",
+      "1/3",
+      "1/4",
+      "3/1"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_06",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 3 eşit parçaya ayrılmıştır. 2 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "2/3",
+    "choices": [
+      "2/3",
+      "2/4",
+      "1/3",
+      "3/2"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_07",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 4 eşit parçaya ayrılmıştır. 1 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "1/4",
+    "choices": [
+      "1/5",
+      "4/1",
+      "1/3",
+      "1/4"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_08",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 4 eşit parçaya ayrılmıştır. 2 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "2/4",
+    "choices": [
+      "1/4",
+      "4/2",
+      "2/4",
+      "2/5"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_09",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 2 eşit parçaya ayrılmıştır. 1 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "1/2",
+    "choices": [
+      "2/1",
+      "1/2",
+      "1/3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_easy_10",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "easy",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 4 eşit parçaya ayrılmıştır. 3 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "3/4",
+    "choices": [
+      "3/4",
+      "3/5",
+      "1/4",
+      "4/3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_number_recognition_medium_01",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kalem vardır?",
+    "correctAnswer": "3",
+    "choices": [
+      "3",
+      "5",
+      "4",
+      "8"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_medium_02",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç elma vardır?",
+    "correctAnswer": "4",
+    "choices": [
+      "4",
+      "5",
+      "8",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_medium_03",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç top vardır?",
+    "correctAnswer": "5",
+    "choices": [
+      "6",
+      "8",
+      "5",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_medium_04",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kalem vardır?",
+    "correctAnswer": "6",
+    "choices": [
+      "7",
+      "4",
+      "6",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_medium_05",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kitap vardır?",
+    "correctAnswer": "7",
+    "choices": [
+      "8",
+      "5",
+      "7",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_medium_06",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç balık vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "3",
+      "4",
+      "8",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_medium_07",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç yıldız vardır?",
+    "correctAnswer": "6",
+    "choices": [
+      "3",
+      "7",
+      "6",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_medium_08",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç araba vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_medium_09",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç çiçek vardır?",
+    "correctAnswer": "7",
+    "choices": [
+      "8",
+      "7",
+      "3",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_medium_10",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kitap vardır?",
+    "correctAnswer": "4",
+    "choices": [
+      "6",
+      "8",
+      "3",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_medium_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_medium_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_01",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 2 elma var. 3 elma daha koyduk. Toplam kaç elma oldu?",
+    "correctAnswer": "5",
+    "choices": [
+      "6",
+      "5",
+      "7",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_medium_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_medium_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_02",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 3 top var. 3 top daha koyduk. Toplam kaç top oldu?",
+    "correctAnswer": "6",
+    "choices": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_medium_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_medium_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_03",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 3 kalem var. 4 kalem daha koyduk. Toplam kaç kalem oldu?",
+    "correctAnswer": "7",
+    "choices": [
+      "9",
+      "7",
+      "6",
+      "8"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_medium_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_medium_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_04",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 3 kitap var. 3 kitap daha koyduk. Toplam kaç kitap oldu?",
+    "correctAnswer": "6",
+    "choices": [
+      "7",
+      "8",
+      "6",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_medium_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_medium_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_05",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 4 balık var. 4 balık daha koyduk. Toplam kaç balık oldu?",
+    "correctAnswer": "8",
+    "choices": [
+      "7",
+      "8",
+      "10",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_medium_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_medium_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_06",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 4 yıldız var. 3 yıldız daha koyduk. Toplam kaç yıldız oldu?",
+    "correctAnswer": "7",
+    "choices": [
+      "9",
+      "6",
+      "8",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_medium_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_medium_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_07",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 3 çiçek var. 4 çiçek daha koyduk. Toplam kaç çiçek oldu?",
+    "correctAnswer": "7",
+    "choices": [
+      "7",
+      "9",
+      "8",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_medium_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_medium_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_08",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 4 araba var. 4 araba daha koyduk. Toplam kaç araba oldu?",
+    "correctAnswer": "8",
+    "choices": [
+      "8",
+      "10",
+      "7",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_medium_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_medium_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_09",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Toplamı bul.",
+    "questionText": "Masada 5 kuş var. 4 kuş daha geldi. Toplam kaç kuş oldu?",
+    "correctAnswer": "9",
+    "choices": [
+      "11",
+      "10",
+      "9",
+      "8"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_medium_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_medium_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_medium_10",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "medium",
+    "instruction": "Hikâyeyi oku. Toplamı bul.",
+    "questionText": "Tezgâhta 2 karpuz var. 5 karpuz daha koyduk. Toplam kaç karpuz oldu?",
+    "correctAnswer": "7",
+    "choices": [
+      "7",
+      "6",
+      "8",
+      "9"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_subtraction_medium_01",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "8 elma vardı. 2 tanesi gitti. Geriye kaç elma kalır?",
+    "correctAnswer": "6",
+    "choices": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_medium_02",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "7 top vardı. 3 tanesi gitti. Geriye kaç top kalır?",
+    "correctAnswer": "4",
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_medium_03",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "8 kalem vardı. 3 tanesi gitti. Geriye kaç kalem kalır?",
+    "correctAnswer": "5",
+    "choices": [
+      "7",
+      "5",
+      "4",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_medium_04",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "8 kitap vardı. 4 tanesi gitti. Geriye kaç kitap kalır?",
+    "correctAnswer": "4",
+    "choices": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_medium_05",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "7 balık vardı. 3 tanesi gitti. Geriye kaç balık kalır?",
+    "correctAnswer": "4",
+    "choices": [
+      "5",
+      "7",
+      "8",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_medium_06",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "9 yıldız vardı. 4 tanesi gitti. Geriye kaç yıldız kalır?",
+    "correctAnswer": "5",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_medium_07",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "10 çiçek vardı. 4 tanesi gitti. Geriye kaç çiçek kalır?",
+    "correctAnswer": "6",
+    "choices": [
+      "8",
+      "6",
+      "5",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_medium_08",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "9 araba vardı. 4 tanesi gitti. Geriye kaç araba kalır?",
+    "correctAnswer": "5",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_medium_09",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "10 kuş vardı. 4 tanesi gitti. Geriye kaç kuş kalır?",
+    "correctAnswer": "6",
+    "choices": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_medium_10",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Kalanı bul.",
+    "questionText": "7 karpuz vardı. 2 tanesi gitti. Geriye kaç karpuz kalır?",
+    "correctAnswer": "5",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_medium_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_medium_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_01",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "2 grup elma vardır. Her grupta 4 tane vardır. Toplam kaç elma vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "10",
+      "8",
+      "7",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_02",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "3 grup top vardır. Her grupta 3 tane vardır. Toplam kaç top vardır?",
+    "correctAnswer": "9",
+    "choices": [
+      "9",
+      "8",
+      "10",
+      "11"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_03",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "3 grup kalem vardır. Her grupta 4 tane vardır. Toplam kaç kalem vardır?",
+    "correctAnswer": "12",
+    "choices": [
+      "11",
+      "13",
+      "14",
+      "12"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_04",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "2 grup kitap vardır. Her grupta 5 tane vardır. Toplam kaç kitap vardır?",
+    "correctAnswer": "10",
+    "choices": [
+      "11",
+      "12",
+      "10",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_05",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "4 grup balık vardır. Her grupta 3 tane vardır. Toplam kaç balık vardır?",
+    "correctAnswer": "12",
+    "choices": [
+      "14",
+      "12",
+      "11",
+      "13"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_06",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "3 grup yıldız vardır. Her grupta 3 tane vardır. Toplam kaç yıldız vardır?",
+    "correctAnswer": "9",
+    "choices": [
+      "9",
+      "8",
+      "10",
+      "11"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_07",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "4 grup çiçek vardır. Her grupta 2 tane vardır. Toplam kaç çiçek vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "7",
+      "9",
+      "10",
+      "8"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_08",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "2 grup araba vardır. Her grupta 4 tane vardır. Toplam kaç araba vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "9",
+      "10",
+      "8",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_09",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "3 grup kuş vardır. Her grupta 4 tane vardır. Toplam kaç kuş vardır?",
+    "correctAnswer": "12",
+    "choices": [
+      "14",
+      "12",
+      "11",
+      "13"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_medium_10",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "medium",
+    "instruction": "Grupları say. Toplamı bul.",
+    "questionText": "4 grup karpuz vardır. Her grupta 3 tane vardır. Toplam kaç karpuz vardır?",
+    "correctAnswer": "12",
+    "choices": [
+      "12",
+      "11",
+      "13",
+      "14"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_medium_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_medium_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_medium_01",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "8 elma 2 kutuya eşit paylaşılıyor. Her kutuda kaç elma olur?",
+    "correctAnswer": "4",
+    "choices": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_medium_02",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "9 top 3 kutuya eşit paylaşılıyor. Her kutuda kaç top olur?",
+    "correctAnswer": "3",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "2"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_medium_03",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "12 kalem 3 kutuya eşit paylaşılıyor. Her kutuda kaç kalem olur?",
+    "correctAnswer": "4",
+    "choices": [
+      "6",
+      "4",
+      "3",
+      "5"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_medium_04",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "10 kitap 2 kutuya eşit paylaşılıyor. Her kutuda kaç kitap olur?",
+    "correctAnswer": "5",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_medium_05",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "9 balık 3 kutuya eşit paylaşılıyor. Her kutuda kaç balık olur?",
+    "correctAnswer": "3",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_medium_06",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "8 yıldız 2 kutuya eşit paylaşılıyor. Her kutuda kaç yıldız olur?",
+    "correctAnswer": "4",
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_medium_07",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "12 çiçek 3 kutuya eşit paylaşılıyor. Her kutuda kaç çiçek olur?",
+    "correctAnswer": "4",
+    "choices": [
+      "6",
+      "4",
+      "3",
+      "5"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_medium_08",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "10 araba 2 kutuya eşit paylaşılıyor. Her kutuda kaç araba olur?",
+    "correctAnswer": "5",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_medium_09",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "9 kuş 3 kutuya eşit paylaşılıyor. Her kutuda kaç kuş olur?",
+    "correctAnswer": "3",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_division_medium_10",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "medium",
+    "instruction": "Eşit paylaş.",
+    "questionText": "12 karpuz 3 kutuya eşit paylaşılıyor. Her kutuda kaç karpuz olur?",
+    "correctAnswer": "4",
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_01",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 6 eşit parçaya ayrılmıştır. 1 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "1/6",
+    "choices": [
+      "1/5",
+      "1/6",
+      "1/7",
+      "6/1"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_02",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 6 eşit parçaya ayrılmıştır. 2 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "2/6",
+    "choices": [
+      "2/6",
+      "2/7",
+      "1/6",
+      "6/2"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_03",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 6 eşit parçaya ayrılmıştır. 3 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "3/6",
+    "choices": [
+      "3/7",
+      "1/6",
+      "6/3",
+      "3/6"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_04",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 4 eşit parçaya ayrılmıştır. 1 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "1/4",
+    "choices": [
+      "4/1",
+      "1/3",
+      "1/4",
+      "1/5"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_05",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 4 eşit parçaya ayrılmıştır. 2 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "2/4",
+    "choices": [
+      "4/2",
+      "2/4",
+      "2/5",
+      "1/4"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_06",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 4 eşit parçaya ayrılmıştır. 3 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "3/4",
+    "choices": [
+      "3/4",
+      "3/5",
+      "1/4",
+      "4/3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_07",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 2 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "2/8",
+    "choices": [
+      "2/9",
+      "1/8",
+      "8/2",
+      "2/8"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_08",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 4 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "4/8",
+    "choices": [
+      "1/8",
+      "8/4",
+      "4/8",
+      "4/9"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_09",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 1 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "1/8",
+    "choices": [
+      "1/7",
+      "1/8",
+      "1/9",
+      "8/1"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_medium_10",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "medium",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 3 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "3/8",
+    "choices": [
+      "3/8",
+      "3/9",
+      "1/8",
+      "8/3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_number_recognition_hard_01",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç yıldız vardır?",
+    "correctAnswer": "6",
+    "choices": [
+      "9",
+      "7",
+      "6",
+      "10"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_hard_02",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç çiçek vardır?",
+    "correctAnswer": "7",
+    "choices": [
+      "9",
+      "6",
+      "10",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_hard_03",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç araba vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "8",
+      "7",
+      "9",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_hard_04",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kuş vardır?",
+    "correctAnswer": "9",
+    "choices": [
+      "10",
+      "9",
+      "8",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_hard_05",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç karpuz vardır?",
+    "correctAnswer": "10",
+    "choices": [
+      "10",
+      "9",
+      "8",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_hard_06",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kalem vardır?",
+    "correctAnswer": "6",
+    "choices": [
+      "10",
+      "6",
+      "9",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_hard_07",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kitap vardır?",
+    "correctAnswer": "7",
+    "choices": [
+      "10",
+      "7",
+      "6",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_hard_08",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç balık vardır?",
+    "correctAnswer": "8",
+    "choices": [
+      "6",
+      "8",
+      "10",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_hard_09",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç kuş vardır?",
+    "correctAnswer": "9",
+    "choices": [
+      "9",
+      "10",
+      "11",
+      "8"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_number_recognition_hard_10",
+    "area": "mathematics",
+    "skill": "number_recognition",
+    "category": "number_recognition",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Kaç tane var?",
+    "questionText": "Görselde kaç karpuz vardır?",
+    "correctAnswer": "10",
+    "choices": [
+      "10",
+      "11",
+      "9",
+      "12"
+    ],
+    "imageUrl": "assets/curriculum/images/math_number_recognition_hard_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_number_recognition_hard_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_01",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Sepette 4 elma var. Ağaçta ve yerde 6 elma daha var. Toplam kaç elma oldu?",
+    "correctAnswer": "10",
+    "choices": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_02",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Kalemlikte 7 boya kalemi var. Arkadaşı 4 tane daha verdi. Toplam kaç boya kalemi oldu?",
+    "correctAnswer": "11",
+    "choices": [
+      "10",
+      "13",
+      "12",
+      "11"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_03",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Gölde 5 ördek yüzüyor. 3 ördek daha geliyor. Toplam kaç ördek oldu?",
+    "correctAnswer": "8",
+    "choices": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_04",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Çimenlikte 4 papatya var. Saksıda 8 papatya daha var. Toplam kaç papatya oldu?",
+    "correctAnswer": "12",
+    "choices": [
+      "13",
+      "14",
+      "11",
+      "12"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_05",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Rafta 6 hikâye kitabı var. Can'ın elinde 4 kitap daha var. Toplam kaç kitap oldu?",
+    "correctAnswer": "10",
+    "choices": [
+      "11",
+      "9",
+      "10",
+      "12"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_06",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Parkta salıncakta 6 çocuk var. 2 çocuk daha geliyor. Toplam kaç çocuk oldu?",
+    "correctAnswer": "8",
+    "choices": [
+      "8",
+      "10",
+      "7",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_07",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Tabakta 5 kurabiye var. Annesi 3 tane daha koydu. Toplam kaç kurabiye oldu?",
+    "correctAnswer": "8",
+    "choices": [
+      "10",
+      "9",
+      "8",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_08",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Sınıfta 9 sandalye var. Öğrenci 2 sandalye daha getiriyor. Toplam kaç sandalye oldu?",
+    "correctAnswer": "11",
+    "choices": [
+      "12",
+      "14",
+      "11",
+      "13"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_09",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Ece'nin çantasında 3 kitap var. Elinde 5 kitap daha var. Toplam kaç kitap oldu?",
+    "correctAnswer": "8",
+    "choices": [
+      "10",
+      "8",
+      "7",
+      "9"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_addition_hard_10",
+    "area": "mathematics",
+    "skill": "addition",
+    "category": "addition",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve görsele bak.",
+    "questionText": "Bahçede 6 gül var. 5 gül daha açtı. Toplam kaç gül oldu?",
+    "correctAnswer": "11",
+    "choices": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "imageUrl": "assets/curriculum/images/math_addition_hard_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_addition_hard_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_hard_01",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Ayşe'nin elinde 5 yumurta var. Bunlardan 2 tanesini dolaba koyarsa elinde kaç yumurta kalır?",
+    "correctAnswer": "3",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_hard_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_hard_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_hard_02",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Can'ın kutusunda 7 tane boya kalemi vardı. 3 tanesini arkadaşı Mert'e ödünç verirse Can'ın kutusunda kaç boya kalemi kalır?",
+    "correctAnswer": "4",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_hard_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_hard_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_hard_03",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Bir ağacın dalında 9 tane kuş duruyordu. Aniden gelen bir sesten korkup 4 tanesi uçup gitti. Dalda kaç kuş kaldı?",
+    "correctAnswer": "5",
+    "choices": [
+      "8",
+      "6",
+      "5",
+      "7"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_hard_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_hard_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_hard_04",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Zeynep bahçeden 9 tane çilek topladı. Yıkayıp 5 tanesini yedikten sonra tabağında kaç çilek kalır?",
+    "correctAnswer": "4",
+    "choices": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_hard_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_hard_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_hard_05",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Deniz'in cebinde 8 adet bilyesi vardı. Oyun oynarken 3 tanesini kaybetti. Deniz'in cebinde kaç bilye kaldı?",
+    "correctAnswer": "5",
+    "choices": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_subtraction_hard_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_subtraction_hard_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_subtraction_hard_06",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Elif'in sepetinde 11 tane portakal vardı. 4 tanesini komşusuna verdi. Elif'in sepetinde kaç portakal kaldı?",
+    "correctAnswer": "7",
+    "choices": [
+      "8",
+      "9",
+      "7",
+      "6"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_subtraction_hard_07",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Okul bahçesinde 12 tane top vardı. Öğrenciler oyundan sonra 5 tanesini içeri aldı. Bahçede kaç top kaldı?",
+    "correctAnswer": "7",
+    "choices": [
+      "9",
+      "7",
+      "6",
+      "8"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_subtraction_hard_08",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Mert'in akvaryumunda 9 tane balık vardı. 3 tanesini başka bir akvaryuma taşıdı. İlk akvaryumda kaç balık kaldı?",
+    "correctAnswer": "6",
+    "choices": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_subtraction_hard_09",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Mutfak rafında 8 tane bardak duruyordu. 2 tanesi kırıldı. Rafta kaç bardak kaldı?",
+    "correctAnswer": "6",
+    "choices": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_subtraction_hard_10",
+    "area": "mathematics",
+    "skill": "subtraction",
+    "category": "subtraction",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Seda'nın kumbarasında 15 tane madeni para vardı. Marketten alışveriş yaparken 6 tanesini kullandı. Kumbarada kaç madeni para kaldı?",
+    "correctAnswer": "9",
+    "choices": [
+      "10",
+      "11",
+      "9",
+      "8"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_multiplication_hard_01",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Ece tanesi 4 TL olan rengârenk silgilerden 3 tane satın aldı. Ece kırtasiyeciye toplam kaç TL ödemelidir?",
+    "correctAnswer": "12",
+    "choices": [
+      "14",
+      "12",
+      "11",
+      "13"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_hard_02",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Bir kutuda 6 adet boya kalemi bulunmaktadır. Arda bu kutulardan 4 tane alırsa toplam kaç boya kalemi olur?",
+    "correctAnswer": "24",
+    "choices": [
+      "24",
+      "23",
+      "25",
+      "26"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_hard_03",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Bir çiftlikteki sevimli tavşanların her birine günde 2 havuç veriliyor. Çiftlikte 5 tavşan olduğuna göre, bir günde tavşanlara toplam kaç havuç verilir?",
+    "correctAnswer": "10",
+    "choices": [
+      "9",
+      "11",
+      "12",
+      "10"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_hard_04",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Selin, odasındaki kitaplığın her rafına 7 tane masal kitabı dizdi. Kitaplıkta 3 raf olduğuna göre, raflarda toplam kaç masal kitabı vardır?",
+    "correctAnswer": "21",
+    "choices": [
+      "22",
+      "23",
+      "21",
+      "20"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_hard_05",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Kerem, her birinde 5 adet ceviz bulunan 5 küçük kese hazırladı. Kerem'in keselerindeki toplam ceviz sayısı kaçtır?",
+    "correctAnswer": "25",
+    "choices": [
+      "27",
+      "25",
+      "24",
+      "26"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_hard_06",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Yusuf, her rafına 4 tane oyuncak araba dizdi. 3 raf olduğuna göre toplam kaç oyuncak araba vardır?",
+    "correctAnswer": "12",
+    "choices": [
+      "12",
+      "11",
+      "13",
+      "14"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_hard_07",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Elif bir pakette 5 tane olan kurabiyeden 4 paket aldı. Elif'in toplam kaç kurabiyesi oldu?",
+    "correctAnswer": "20",
+    "choices": [
+      "19",
+      "21",
+      "22",
+      "20"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_hard_08",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Öğretmen her çocuğa 3 balon veriyor. Sınıfta 6 çocuk olduğuna göre toplam kaç balon gerekir?",
+    "correctAnswer": "18",
+    "choices": [
+      "19",
+      "20",
+      "18",
+      "17"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_hard_09",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Sinem, her sırada 8 koltuk olan salona 2 sıra koydu. Salonda toplam kaç koltuk vardır?",
+    "correctAnswer": "16",
+    "choices": [
+      "18",
+      "16",
+      "15",
+      "17"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_multiplication_hard_10",
+    "area": "mathematics",
+    "skill": "multiplication",
+    "category": "multiplication",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Berat, her birinde 3 bilye bulunan 7 kutu hazırladı. Berat'ın toplam kaç bilyesi vardır?",
+    "correctAnswer": "21",
+    "choices": [
+      "21",
+      "20",
+      "22",
+      "23"
+    ],
+    "imageUrl": "assets/curriculum/images/math_multiplication_hard_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_multiplication_hard_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_01",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Ali'nin 12 tane lezzetli kurabiyesi var. Bu kurabiyeleri 3 arkadaşına eşit şekilde paylaştırmak istiyor. Her bir arkadaşına kaç kurabiye düşer?",
+    "correctAnswer": "4",
+    "choices": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_division_hard_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_division_hard_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_02",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Öğretmen, elindeki 15 hikâye kitabını 5 öğrenciye eşit sayıda dağıtıyor. Her bir öğrenci kaç hikâye kitabı alır?",
+    "correctAnswer": "3",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "2"
+    ],
+    "imageUrl": "assets/curriculum/images/math_division_hard_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_division_hard_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_03",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Ayşe, bahçeden topladığı 20 adet cevizi 4 tabağa eşit olarak paylaştırıyor. Her tabakta kaç ceviz olur?",
+    "correctAnswer": "5",
+    "choices": [
+      "7",
+      "5",
+      "4",
+      "6"
+    ],
+    "imageUrl": "assets/curriculum/images/math_division_hard_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_division_hard_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_04",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Bir kümesten toplanan 18 yumurta, her biri 6 yumurta alan kutulara doldurulacaktır. Bu işlem için kaç kutu gerekir?",
+    "correctAnswer": "3",
+    "choices": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "imageUrl": "assets/curriculum/images/math_division_hard_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_division_hard_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_05",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Can, albümündeki 16 çıkartmayı defterinin 4 sayfasına eşit sayıda yapıştırmak istiyor. Can her sayfaya kaç çıkartma yapıştırmalıdır?",
+    "correctAnswer": "4",
+    "choices": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "imageUrl": "assets/curriculum/images/math_division_hard_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/math_division_hard_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_06",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Öğretmen 24 bilyeyi 6 öğrenciye eşit paylaştırıyor. Her öğrenci kaç bilye alır?",
+    "correctAnswer": "4",
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": false,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_07",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Aslı 21 tane boncuğu 3 iple eşit dizer. Her ipte kaç boncuk olur?",
+    "correctAnswer": "7",
+    "choices": [
+      "9",
+      "7",
+      "6",
+      "8"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": false,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_08",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Dört arkadaş 12 dilim pizzayı eşit paylaşır. Her arkadaşa kaç dilim düşer?",
+    "correctAnswer": "3",
+    "choices": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": false,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_09",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Pastacı 30 kurabiyeyi 5 kutuya eşit koyuyor. Her kutuda kaç kurabiye olur?",
+    "correctAnswer": "6",
+    "choices": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": false,
+    "status": "ready"
+  },
+  {
+    "id": "math_division_hard_10",
+    "area": "mathematics",
+    "skill": "division",
+    "category": "division",
+    "difficulty": "hard",
+    "instruction": "Problemi oku ve çöz.",
+    "questionText": "Öğretmen 16 kalemi 8 öğrenciye eşit dağıtıyor. Her öğrenci kaç kalem alır?",
+    "correctAnswer": "2",
+    "choices": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": false,
+    "status": "ready"
+  },
+  {
+    "id": "math_fractions_hard_01",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 3 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "3/8",
+    "choices": [
+      "8/3",
+      "3/8",
+      "3/9",
+      "1/8"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_hard_02",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 4 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "4/8",
+    "choices": [
+      "4/8",
+      "4/9",
+      "1/8",
+      "8/4"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_hard_03",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 5 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "5/8",
+    "choices": [
+      "5/9",
+      "1/8",
+      "8/5",
+      "5/8"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_hard_04",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 2 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "2/8",
+    "choices": [
+      "1/8",
+      "8/2",
+      "2/8",
+      "2/9"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_hard_05",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 1 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "1/8",
+    "choices": [
+      "1/7",
+      "1/8",
+      "1/9",
+      "8/1"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_hard_06",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 6 eşit parçaya ayrılmıştır. 3 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "3/6",
+    "choices": [
+      "3/6",
+      "3/7",
+      "1/6",
+      "6/3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_hard_07",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 6 eşit parçaya ayrılmıştır. 4 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "4/6",
+    "choices": [
+      "4/7",
+      "1/6",
+      "6/4",
+      "4/6"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_hard_08",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 5 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "5/8",
+    "choices": [
+      "1/8",
+      "8/5",
+      "5/8",
+      "5/9"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_hard_09",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 6 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "6/8",
+    "choices": [
+      "8/6",
+      "6/8",
+      "6/9",
+      "1/8"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "math_fractions_hard_10",
+    "area": "mathematics",
+    "skill": "fractions",
+    "category": "fractions",
+    "difficulty": "hard",
+    "instruction": "Boyalı parçayı bul.",
+    "questionText": "Şekil 8 eşit parçaya ayrılmıştır. 3 parçası boyalıdır. Bu hangi kesirdir?",
+    "correctAnswer": "3/8",
+    "choices": [
+      "3/8",
+      "3/9",
+      "1/8",
+      "8/3"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "lang_concepts_easy_01",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha büyüktür?",
+    "correctAnswer": "Fil",
+    "choices": [
+      "Karınca",
+      "Fil"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_concepts_easy_05",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha yüksektir?",
+    "correctAnswer": "Dağ",
+    "choices": [
+      "Tepe",
+      "Dağ"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_concepts_easy_09",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha hızlıdır?",
+    "correctAnswer": "Araba",
+    "choices": [
+      "Kaplumbağa",
+      "Araba"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_concepts_easy_10",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha yavaştır?",
+    "correctAnswer": "Salyangoz",
+    "choices": [
+      "Salyangoz",
+      "Tren"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_easy_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_easy_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_concepts_medium_01",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha ağırdır?",
+    "correctAnswer": "Çanta",
+    "choices": [
+      "Tüy",
+      "Çanta"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_medium_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_medium_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_concepts_medium_03",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha hafiftir?",
+    "correctAnswer": "Balon",
+    "choices": [
+      "Taş",
+      "Balon"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_medium_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_medium_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_concepts_medium_05",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha sıcaktır?",
+    "correctAnswer": "Çorba",
+    "choices": [
+      "Dondurma",
+      "Çorba"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_medium_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_medium_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_concepts_medium_06",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha soğuktur?",
+    "correctAnswer": "Buz",
+    "choices": [
+      "Buz",
+      "Çay"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_medium_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_medium_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_concepts_hard_05",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha serttir?",
+    "correctAnswer": "Taş",
+    "choices": [
+      "Yastık",
+      "Taş"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_hard_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_hard_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_concepts_hard_06",
+    "area": "language",
+    "skill": "concepts",
+    "category": "concepts",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Hangisi daha yumuşaktır?",
+    "correctAnswer": "Battaniye",
+    "choices": [
+      "Battaniye",
+      "Tahta"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_concepts_hard_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_concepts_hard_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_01",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Büyük sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Küçük",
+    "choices": [
+      "Uzun",
+      "Sıcak",
+      "Küçük"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_02",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Uzun sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Kısa",
+    "choices": [
+      "Yavaş",
+      "Kısa",
+      "Kalın"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_03",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Sıcak sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Soğuk",
+    "choices": [
+      "Soğuk",
+      "Dolu",
+      "Yeni"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_04",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Hızlı sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Yavaş",
+    "choices": [
+      "Büyük",
+      "Açık",
+      "Yavaş"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_05",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Açık sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Kapalı",
+    "choices": [
+      "Parlak",
+      "Kapalı",
+      "Geniş"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_06",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Dolu sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Boş",
+    "choices": [
+      "Boş",
+      "Ağır",
+      "Sıcak"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_07",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Ağır sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Hafif",
+    "choices": [
+      "Büyük",
+      "Dolu",
+      "Hafif"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_08",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Yeni sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Eski",
+    "choices": [
+      "Küçük",
+      "Eski",
+      "Temiz"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_09",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Temiz sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Kirli",
+    "choices": [
+      "Kirli",
+      "Yaş",
+      "Kuru"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_antonyms_easy_10",
+    "area": "language",
+    "skill": "antonyms",
+    "category": "antonyms",
+    "difficulty": "easy",
+    "instruction": "Zıt anlamı seç.",
+    "questionText": "Yüksek sözcüğünün zıt anlamlısı hangisidir?",
+    "correctAnswer": "Alçak",
+    "choices": [
+      "Uzun",
+      "Geniş",
+      "Alçak"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_antonyms_easy_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_antonyms_easy_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_01",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Mutlu sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Sevinçli",
+    "choices": [
+      "Kızgın",
+      "Sevinçli",
+      "Üzgün"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_02",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Hızlı sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Çabuk",
+    "choices": [
+      "Çabuk",
+      "Yavaş",
+      "Ağır"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_03",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Büyük sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Kocaman",
+    "choices": [
+      "Küçük",
+      "İnce",
+      "Kocaman"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_04",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Küçük sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Minik",
+    "choices": [
+      "Uzun",
+      "Minik",
+      "Kocaman"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_05",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Güzel sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Hoş",
+    "choices": [
+      "Hoş",
+      "Çirkin",
+      "Kirli"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_06",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Zor sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Güç",
+    "choices": [
+      "Kolay",
+      "Yavaş",
+      "Güç"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_07",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Kolay sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Basit",
+    "choices": [
+      "Uzun",
+      "Basit",
+      "Zor"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_08",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Akıllı sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Zeki",
+    "choices": [
+      "Zeki",
+      "Yavaş",
+      "Üzgün"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_09",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Sessiz sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Sakin",
+    "choices": [
+      "Gürültülü",
+      "Hızlı",
+      "Sakin"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_easy_10",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "easy",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Parlak sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Işıklı",
+    "choices": [
+      "Kirli",
+      "Işıklı",
+      "Karanlık"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_easy_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_easy_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_01",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Mutlu sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Sevinçli",
+    "choices": [
+      "Kızgın",
+      "Sevinçli",
+      "Üzgün"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_02",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Hızlı sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Çabuk",
+    "choices": [
+      "Çabuk",
+      "Yavaş",
+      "Ağır"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_03",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Büyük sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Kocaman",
+    "choices": [
+      "Küçük",
+      "İnce",
+      "Kocaman"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_04",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Küçük sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Minik",
+    "choices": [
+      "Uzun",
+      "Minik",
+      "Kocaman"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_05",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Güzel sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Hoş",
+    "choices": [
+      "Hoş",
+      "Çirkin",
+      "Kirli"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_06",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Zor sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Güç",
+    "choices": [
+      "Kolay",
+      "Yavaş",
+      "Güç"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_07",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Kolay sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Basit",
+    "choices": [
+      "Uzun",
+      "Basit",
+      "Zor"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_08",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Akıllı sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Zeki",
+    "choices": [
+      "Zeki",
+      "Yavaş",
+      "Üzgün"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_09",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Sessiz sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Sakin",
+    "choices": [
+      "Gürültülü",
+      "Hızlı",
+      "Sakin"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_medium_10",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "medium",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Parlak sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Işıklı",
+    "choices": [
+      "Kirli",
+      "Işıklı",
+      "Karanlık"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_medium_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_medium_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_01",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Mutlu sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Sevinçli",
+    "choices": [
+      "Kızgın",
+      "Sevinçli",
+      "Üzgün"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_02",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Hızlı sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Çabuk",
+    "choices": [
+      "Çabuk",
+      "Yavaş",
+      "Ağır"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_03",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Büyük sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Kocaman",
+    "choices": [
+      "Küçük",
+      "İnce",
+      "Kocaman"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_04",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Küçük sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Minik",
+    "choices": [
+      "Uzun",
+      "Minik",
+      "Kocaman"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_05",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Güzel sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Hoş",
+    "choices": [
+      "Hoş",
+      "Çirkin",
+      "Kirli"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_06",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Zor sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Güç",
+    "choices": [
+      "Kolay",
+      "Yavaş",
+      "Güç"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_07",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Kolay sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Basit",
+    "choices": [
+      "Uzun",
+      "Basit",
+      "Zor"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_08",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Akıllı sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Zeki",
+    "choices": [
+      "Zeki",
+      "Yavaş",
+      "Üzgün"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_09",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Sessiz sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Sakin",
+    "choices": [
+      "Gürültülü",
+      "Hızlı",
+      "Sakin"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_synonyms_hard_10",
+    "area": "language",
+    "skill": "synonyms",
+    "category": "synonyms",
+    "difficulty": "hard",
+    "instruction": "Aynı anlamda olanı seç.",
+    "questionText": "Parlak sözcüğü ile aynı anlamda olan hangisidir?",
+    "correctAnswer": "Işıklı",
+    "choices": [
+      "Kirli",
+      "Işıklı",
+      "Karanlık"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_synonyms_hard_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_synonyms_hard_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_easy_01",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Kar",
+    "choices": [
+      "Kar",
+      "Yağmur",
+      "Güneş"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_easy_02",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Gül",
+    "choices": [
+      "Lale",
+      "Papatya",
+      "Gül"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "lang_homophones_easy_03",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Çay",
+    "choices": [
+      "Süt",
+      "Çay",
+      "Su"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_easy_04",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Göz",
+    "choices": [
+      "Göz",
+      "Kulak",
+      "Ağız"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_easy_05",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Dal",
+    "choices": [
+      "Yaprak",
+      "Kök",
+      "Dal"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_easy_06",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "At",
+    "choices": [
+      "Köpek",
+      "At",
+      "Kedi"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_easy_07",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görsel hangi mevsimi gösterir?",
+    "correctAnswer": "Yaz",
+    "choices": [
+      "Yaz",
+      "Kış",
+      "Sonbahar"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_easy_08",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Görselde çocuk ne yapmaktadır?",
+    "correctAnswer": "Yüzüyor",
+    "choices": [
+      "Koşuyor",
+      "Uyuyor",
+      "Yüzüyor"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_easy_09",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Bal",
+    "choices": [
+      "Su",
+      "Bal",
+      "Süt"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_easy_10",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Balık",
+    "choices": [
+      "Balık",
+      "Kuş",
+      "Kedi"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "lang_homophones_medium_01",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Kar",
+    "choices": [
+      "Kar",
+      "Yağmur",
+      "Güneş"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_medium_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_medium_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_medium_02",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Gül",
+    "choices": [
+      "Lale",
+      "Papatya",
+      "Gül"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "lang_homophones_medium_03",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Çay",
+    "choices": [
+      "Süt",
+      "Çay",
+      "Su"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_medium_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_medium_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_medium_04",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Göz",
+    "choices": [
+      "Göz",
+      "Kulak",
+      "Ağız"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_medium_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_medium_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_medium_05",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Dal",
+    "choices": [
+      "Yaprak",
+      "Kök",
+      "Dal"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_medium_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_medium_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_medium_06",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "At",
+    "choices": [
+      "Köpek",
+      "At",
+      "Kedi"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_medium_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_medium_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_medium_07",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görsel hangi mevsimi gösterir?",
+    "correctAnswer": "Yaz",
+    "choices": [
+      "Yaz",
+      "Kış",
+      "Sonbahar"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_medium_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_medium_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_medium_08",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Görselde çocuk ne yapmaktadır?",
+    "correctAnswer": "Yüzüyor",
+    "choices": [
+      "Koşuyor",
+      "Uyuyor",
+      "Yüzüyor"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_medium_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_medium_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_medium_09",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Bal",
+    "choices": [
+      "Su",
+      "Bal",
+      "Süt"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_medium_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_medium_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_medium_10",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "medium",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Balık",
+    "choices": [
+      "Balık",
+      "Kuş",
+      "Kedi"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "lang_homophones_hard_01",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Kar",
+    "choices": [
+      "Kar",
+      "Yağmur",
+      "Güneş"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_hard_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_hard_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_hard_02",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Gül",
+    "choices": [
+      "Lale",
+      "Papatya",
+      "Gül"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "lang_homophones_hard_03",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Çay",
+    "choices": [
+      "Süt",
+      "Çay",
+      "Su"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_hard_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_hard_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_hard_04",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Göz",
+    "choices": [
+      "Göz",
+      "Kulak",
+      "Ağız"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_hard_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_hard_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_hard_05",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Dal",
+    "choices": [
+      "Yaprak",
+      "Kök",
+      "Dal"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_hard_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_hard_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_hard_06",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "At",
+    "choices": [
+      "Köpek",
+      "At",
+      "Kedi"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_hard_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_hard_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_hard_07",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görsel hangi mevsimi gösterir?",
+    "correctAnswer": "Yaz",
+    "choices": [
+      "Yaz",
+      "Kış",
+      "Sonbahar"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_hard_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_hard_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_hard_08",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Görselde çocuk ne yapmaktadır?",
+    "correctAnswer": "Yüzüyor",
+    "choices": [
+      "Koşuyor",
+      "Uyuyor",
+      "Yüzüyor"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_hard_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_hard_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_hard_09",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Bal",
+    "choices": [
+      "Su",
+      "Bal",
+      "Süt"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_homophones_hard_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_homophones_hard_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_homophones_hard_10",
+    "area": "language",
+    "skill": "homophones",
+    "category": "homophones",
+    "difficulty": "hard",
+    "instruction": "Görsele bak. Doğru olanı seç.",
+    "questionText": "Bu görselde ne vardır?",
+    "correctAnswer": "Balık",
+    "choices": [
+      "Balık",
+      "Kuş",
+      "Kedi"
+    ],
+    "imageUrl": null,
+    "solutionImageUrl": null,
+    "needsImage": true,
+    "status": "pending"
+  },
+  {
+    "id": "lang_alphabetical_easy_01",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi A harfidir?",
+    "correctAnswer": "A",
+    "choices": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_easy_02",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi B harfidir?",
+    "correctAnswer": "B",
+    "choices": [
+      "P",
+      "B",
+      "A",
+      "D"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_easy_03",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi C harfidir?",
+    "correctAnswer": "C",
+    "choices": [
+      "C",
+      "G",
+      "O",
+      "D"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_easy_04",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi D harfidir?",
+    "correctAnswer": "D",
+    "choices": [
+      "B",
+      "O",
+      "P",
+      "D"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_easy_05",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi E harfidir?",
+    "correctAnswer": "E",
+    "choices": [
+      "H",
+      "B",
+      "E",
+      "F"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_easy_06",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi F harfidir?",
+    "correctAnswer": "F",
+    "choices": [
+      "T",
+      "F",
+      "E",
+      "P"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_easy_07",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi G harfidir?",
+    "correctAnswer": "G",
+    "choices": [
+      "G",
+      "C",
+      "O",
+      "Q"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_easy_08",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi H harfidir?",
+    "correctAnswer": "H",
+    "choices": [
+      "K",
+      "N",
+      "I",
+      "H"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_easy_09",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi I harfidir?",
+    "correctAnswer": "I",
+    "choices": [
+      "T",
+      "H",
+      "I",
+      "L"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_easy_10",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "easy",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi J harfidir?",
+    "correctAnswer": "J",
+    "choices": [
+      "T",
+      "J",
+      "I",
+      "L"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_easy_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_easy_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_01",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi A harfidir?",
+    "correctAnswer": "A",
+    "choices": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_02",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi B harfidir?",
+    "correctAnswer": "B",
+    "choices": [
+      "P",
+      "B",
+      "A",
+      "D"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_03",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi C harfidir?",
+    "correctAnswer": "C",
+    "choices": [
+      "C",
+      "G",
+      "O",
+      "D"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_04",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi D harfidir?",
+    "correctAnswer": "D",
+    "choices": [
+      "B",
+      "O",
+      "P",
+      "D"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_05",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi E harfidir?",
+    "correctAnswer": "E",
+    "choices": [
+      "H",
+      "B",
+      "E",
+      "F"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_06",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi F harfidir?",
+    "correctAnswer": "F",
+    "choices": [
+      "T",
+      "F",
+      "E",
+      "P"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_07",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi G harfidir?",
+    "correctAnswer": "G",
+    "choices": [
+      "G",
+      "C",
+      "O",
+      "Q"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_08",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi H harfidir?",
+    "correctAnswer": "H",
+    "choices": [
+      "K",
+      "N",
+      "I",
+      "H"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_09",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi I harfidir?",
+    "correctAnswer": "I",
+    "choices": [
+      "T",
+      "H",
+      "I",
+      "L"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_medium_10",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "medium",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi J harfidir?",
+    "correctAnswer": "J",
+    "choices": [
+      "T",
+      "J",
+      "I",
+      "L"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_medium_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_medium_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_01",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi A harfidir?",
+    "correctAnswer": "A",
+    "choices": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_02",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi B harfidir?",
+    "correctAnswer": "B",
+    "choices": [
+      "P",
+      "B",
+      "A",
+      "D"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_03",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi C harfidir?",
+    "correctAnswer": "C",
+    "choices": [
+      "C",
+      "G",
+      "O",
+      "D"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_04",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi D harfidir?",
+    "correctAnswer": "D",
+    "choices": [
+      "B",
+      "O",
+      "P",
+      "D"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_05",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi E harfidir?",
+    "correctAnswer": "E",
+    "choices": [
+      "H",
+      "B",
+      "E",
+      "F"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_06",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi F harfidir?",
+    "correctAnswer": "F",
+    "choices": [
+      "T",
+      "F",
+      "E",
+      "P"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_07",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi G harfidir?",
+    "correctAnswer": "G",
+    "choices": [
+      "G",
+      "C",
+      "O",
+      "Q"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_08",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi H harfidir?",
+    "correctAnswer": "H",
+    "choices": [
+      "K",
+      "N",
+      "I",
+      "H"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_09",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi I harfidir?",
+    "correctAnswer": "I",
+    "choices": [
+      "T",
+      "H",
+      "I",
+      "L"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_alphabetical_hard_10",
+    "area": "language",
+    "skill": "alphabetical",
+    "category": "alphabetical",
+    "difficulty": "hard",
+    "instruction": "Doğru harfi seç.",
+    "questionText": "Hangisi J harfidir?",
+    "correctAnswer": "J",
+    "choices": [
+      "T",
+      "J",
+      "I",
+      "L"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_alphabetical_hard_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_alphabetical_hard_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_01",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde kim top oynuyor?",
+    "correctAnswer": "Çocuk",
+    "choices": [
+      "Çocuk",
+      "Dede",
+      "Bebek"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_02",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde çocuk ne yiyor?",
+    "correctAnswer": "Elma",
+    "choices": [
+      "Elma",
+      "Makarna",
+      "Dondurma"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_03",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde çocuk nerede oturuyor?",
+    "correctAnswer": "Bankta",
+    "choices": [
+      "Bankta",
+      "Gemide",
+      "Çatıda"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_04",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde çocuk ne zaman uyuyor?",
+    "correctAnswer": "Gece",
+    "choices": [
+      "Gece",
+      "Sabah",
+      "Öğle"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_05",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde çocuk nasıl gidiyor?",
+    "correctAnswer": "Bisikletle",
+    "choices": [
+      "Bisikletle",
+      "Uçakla",
+      "Yüzerek"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_06",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde çocuk neden gülüyor?",
+    "correctAnswer": "Hediye aldı",
+    "choices": [
+      "Hediye aldı",
+      "Yağmur yağdı",
+      "Acıktı"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_07",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde kim kitap okuyor?",
+    "correctAnswer": "Kız",
+    "choices": [
+      "Kız",
+      "Dede",
+      "Bebek"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_08",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde çocuk ne taşıyor?",
+    "correctAnswer": "Su",
+    "choices": [
+      "Su",
+      "Çanta",
+      "Top"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_09",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde çocuk nerede koşuyor?",
+    "correctAnswer": "Bahçede",
+    "choices": [
+      "Bahçede",
+      "Mutfakta",
+      "Denizde"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_five_w1h_easy_10",
+    "area": "language",
+    "skill": "five_w1h",
+    "category": "five_w1h",
+    "difficulty": "easy",
+    "instruction": "Görsele bak. Soruyu cevapla.",
+    "questionText": "Görselde aile ne zaman yemek yiyor?",
+    "correctAnswer": "Akşam",
+    "choices": [
+      "Akşam",
+      "Sabah",
+      "Öğle"
+    ],
+    "imageUrl": "assets/curriculum/images/lang_five_w1h_easy_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_five_w1h_easy_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_01",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Kedi süt içiyor.",
+    "choices": [
+      "Kedi süt içiyor.",
+      "Kedi top atıyor.",
+      "Köpek süt içiyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_01.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_01.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_02",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Çocuk okula gidiyor.",
+    "choices": [
+      "Çocuk okula gidiyor.",
+      "Çocuk okula uçuyor.",
+      "Araba okula gidiyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_02.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_02.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_03",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Top yuvarlanıyor.",
+    "choices": [
+      "Top yuvarlanıyor.",
+      "Top uçuyor.",
+      "Top okuyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_03.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_03.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_04",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Güneş parlıyor.",
+    "choices": [
+      "Güneş parlıyor.",
+      "Güneş koşuyor.",
+      "Güneş yüzüyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_04.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_04.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_05",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Kuş uçuyor.",
+    "choices": [
+      "Kuş uçuyor.",
+      "Kuş yüzüyor.",
+      "Kuş okuyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_05.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_05.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_06",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Çiçek açıyor.",
+    "choices": [
+      "Çiçek açıyor.",
+      "Çiçek koşuyor.",
+      "Çiçek uçuyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_06.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_06.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_07",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Araba geliyor.",
+    "choices": [
+      "Araba geliyor.",
+      "Araba uçuyor.",
+      "Araba yüzüyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_07.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_07.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_08",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Köpek koşuyor.",
+    "choices": [
+      "Köpek koşuyor.",
+      "Köpek okuyor.",
+      "Köpek uçuyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_08.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_08.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_09",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Bebek gülüyor.",
+    "choices": [
+      "Bebek gülüyor.",
+      "Bebek koşuyor.",
+      "Bebek uçuyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_09.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_09.webp",
+    "needsImage": true,
+    "status": "ready"
+  },
+  {
+    "id": "lang_word_ordering_easy_10",
+    "area": "language",
+    "skill": "word_ordering",
+    "category": "word_ordering",
+    "difficulty": "easy",
+    "instruction": "Doğru cümleyi seç.",
+    "questionText": "Doğru cümle hangisidir?",
+    "correctAnswer": "Anne yemek yapıyor.",
+    "choices": [
+      "Anne yemek yapıyor.",
+      "Anne yemek uçuyor.",
+      "Bebek yemek yapıyor."
+    ],
+    "imageUrl": "assets/curriculum/images/lang_word_ordering_easy_10.webp",
+    "solutionImageUrl": "assets/curriculum/images/lang_word_ordering_easy_10.webp",
+    "needsImage": true,
+    "status": "ready"
+  }
+]

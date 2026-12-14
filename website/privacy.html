@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gizlilik | LuLuna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('luluna-theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 3v1.5M12 19.5V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.5M19.5 12H21M4.9 19.1l1.1-1.1M18 6l1.1-1.1"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span class="mark"><img src="assets/logo.png" alt="" width="44" height="44" /></span>
+        <span class="logo-word">LuLuna</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#anasayfa">Anasayfa</a>
+        <a href="index.html#ozellikler">Özellikler</a>
+        <a href="index.html#roller">Kimler için</a>
+        <a href="index.html#hakkimizda">Hakkımızda</a>
+        <a href="index.html#iletisim">İletişim</a>
+      </nav>
+      <div class="nav-end">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Koyu temaya geç">
+          <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn-primary" href="index.html#iletisim">Bize yazın</a>
+        <button class="menu-toggle" id="menuBtn" aria-label="Menüyü aç">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero legal-hero">
+      <div class="wrap">
+        <p class="eyebrow">KVKK</p>
+        <h1>Gizlilik politikası</h1>
+        <p class="lede">Verilerinizi nasıl işlediğimizi kısaca anlatır. Sorularınız için bize yazabilirsiniz.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap legal-stack">
+        <article class="card still legal-article">
+          <h2>Veri sorumlusu</h2>
+          <p>LuLuna, özel eğitim destekli öğrenme etkinliklerini öğrenci, veli ve öğretmen rollerine sunan mobil uygulamadır.</p>
+        </article>
+        <article class="card still legal-article">
+          <h2>İşlenen veriler</h2>
+          <ul>
+            <li>Hesap: e-posta, görünen ad, rol</li>
+            <li>KVKK açık rıza kayıtları</li>
+            <li>Çocuk profili (ad, tetikleyici / sakinleştirici notları)</li>
+            <li>Etkinlik denemeleri, ödevler, erişilebilirlik tercihleri</li>
+            <li>İsteğe bağlı mikrofon / kamera (konuşma ve ilgili özellikler)</li>
+          </ul>
+          <p>Bu sürümde canlı kriz izleme veya harici kamera sunulmaz.</p>
+        </article>
+        <article class="card still legal-article">
+          <h2>Amaçlar</h2>
+          <ul>
+            <li>Öğrenme etkinliklerini sunmak ve ilerlemeyi takip etmek</li>
+            <li>Öğretmenin ödev ve rapor araçlarını çalıştırmak</li>
+            <li>Yasal zorunlulukların yerine getirilmesi</li>
+          </ul>
+        </article>
+        <article class="card still legal-article">
+          <h2>Saklama</h2>
+          <p>Yerel / tanıtım kullanımı: cihaz üzerinde. Bulut bağlantısı açıksa güvenli sunucuda.</p>
+        </article>
+        <article class="card still legal-article">
+          <h2>Haklarınız</h2>
+          <p>Talepler için: <a class="text-link" href="mailto:iletisim.luluna@gmail.com">iletisim.luluna@gmail.com</a></p>
+          <ul>
+            <li>İşleme hakkında bilgi</li>
+            <li>Düzeltme / silme talebi</li>
+            <li>Hesap silme veya veri dışa aktarma: Profil → Hesap ve Veri</li>
+            <li>Çıkış — oturumu kapatır; KVKK onayı saklanabilir</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:12px">
+          <span class="mark"><img src="assets/logo.png" alt="" width="44" height="44" /></span> LuLuna
+        </div>
+        <p>Öğrenci, veli ve öğretmen için özel eğitim destekli öğrenme.</p>
+      </div>
+      <div>
+        <h3>Keşfet</h3>
+        <ul>
+          <li><a href="index.html#anasayfa">Anasayfa</a></li>
+          <li><a href="index.html#ozellikler">Özellikler</a></li>
+          <li><a href="index.html#roller">Kimler için</a></li>
+          <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bilgi</h3>
+        <ul>
+          <li><a href="privacy.html">Gizlilik</a></li>
+          <li><a href="index.html#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>İletişim</h3>
+        <p><a class="footer-mail" href="mailto:iletisim.luluna@gmail.com">iletisim.luluna@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 LuLuna</span>
+      <span>Özel eğitim destekli öğrenme</span>
+    </div>
+  </footer>
+  <script src="js/theme.js"></script>
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const links = document.getElementById('navLinks');
+    if (btn && links) {
+      btn.addEventListener('click', () => links.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

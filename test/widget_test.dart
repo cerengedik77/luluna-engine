@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:luluna/app/app.dart';
+import 'package:luluna/data/models/auth_session.dart';
+import 'package:luluna/data/models/user_role.dart';
+import 'package:luluna/data/providers.dart';
+import 'package:luluna/data/repositories/auth_repository.dart';
+import 'package:luluna/data/repositories/profile_repository.dart';
+import 'package:luluna/features/onboarding/welcome_intro_screen.dart';
+
+const _kvkk = KvkkConsent(
+  privacyNotice: true,
+  dataProcessing: true,
+  healthData: true,
+  micCamera: true,
+);
+
+void main() {
+  overrides(SharedPreferences prefs, {bool skipWelcome = false}) => [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        if (skipWelcome)
+          welcomeGateProvider.overrideWith(
+            () => WelcomeGateNotifier(startPassed: true),
+          ),
+      ];
+
+  Future<void> seedReadyAuth(SharedPreferences prefs) async {
+    final auth = LocalAuthRepository(prefs);
+    await auth.registerEmail(email: 'student@test.com', password: 'secret1');
+    await auth.signInEmail(email: 'student@test.com', password: 'secret1');
+    await auth.updateKvkk(_kvkk);
+  }
+
+  testWidgets('ilk açılışta karşılama onboarding gösterilir', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(overrides: overrides(prefs), child: const LulunaApp()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Luluna’ya Hoş Geldiniz'), findsOneWidget);
+    expect(find.text('Devam'), findsOneWidget);
+
+    await tester.tap(find.text('Devam'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Veli Girişi'), findsOneWidget);
+    expect(find.text('Öğretmen Girişi'), findsOneWidget);
+    expect(prefs.getBool(WelcomeGateNotifier.prefsKey), isTrue);
+  });
+
+  testWidgets('ilk açılışta giriş yolu seçimi gösterilir', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: overrides(prefs, skipWelcome: true),
+        child: const LulunaApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Veli Girişi'), findsOneWidget);
+    expect(find.text('Öğretmen Girişi'), findsOneWidget);
+  });
+
+  testWidgets('giriş sonrası KVKK onayı ekranı açılır', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final auth = LocalAuthRepository(prefs);
+    await auth.registerEmail(email: 'a@test.com', password: 'secret1');
+    await auth.signInEmail(email: 'a@test.com', password: 'secret1');
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: overrides(prefs, skipWelcome: true),
+        child: const LulunaApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('KVKK'), findsWidgets);
+  });
+
+  testWidgets('öğrenci rolü sonrası öğrenci ana ekranı', (tester) async {
+    tester.view.physicalSize = const Size(800, 2000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await seedReadyAuth(prefs);
+    final session = LocalAuthRepository(prefs).loadSession();
+    expect(session, isNotNull);
+    await prefs.setBool('permissions_intro_seen_${session!.userId}', true);
+    await ProfileRepository(prefs, userId: session.userId)
+        .saveRole(UserRole.student);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: overrides(prefs, skipWelcome: true),
+        child: const LulunaApp(),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.textContaining('Merhaba'), findsOneWidget);
+    expect(find.text('Öğrenme'), findsOneWidget);
+  });
+}

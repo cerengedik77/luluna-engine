@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LuLuna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('luluna-theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-list" viewBox="0 0 24 24">
+      <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="3"/>
+      <path d="M12 8v8M8 12h8"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      <path d="M12 2v20"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 3v1.5M12 19.5V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.5M19.5 12H21M4.9 19.1l1.1-1.1M18 6l1.1-1.1"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="8" cy="8" r="3"/>
+      <circle cx="16.5" cy="9" r="2.4"/>
+      <path d="M2.5 19c.4-3 2.8-5 5.5-5s5.1 2 5.5 5"/>
+      <path d="M13.2 19c.3-2.2 1.9-3.6 3.8-3.6 1.9 0 3.5 1.4 3.8 3.6"/>
+    </symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24">
+      <rect x="6" y="4" width="12" height="17" rx="2"/>
+      <path d="M9 4.5V3h6v1.5M9 12l2 2 4-4"/>
+    </symbol>
+    <symbol id="i-type" viewBox="0 0 24 24">
+      <path d="M4 7V5h16v2M12 5v14M8 19h8"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24">
+      <path d="M8 4h5a2 2 0 1 1 0 4h1v4h4a2 2 0 1 1 0 4h-4v3H8v-3H4v-4h4V8H4V4h4z"/>
+    </symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24">
+      <circle cx="5" cy="19" r="1.5"/>
+      <circle cx="10" cy="14" r="1.5"/>
+      <circle cx="14.5" cy="9" r="1.5"/>
+      <circle cx="19" cy="5" r="1.5"/>
+      <path d="M6.4 17.6 8.8 15.2M11.3 12.6 13.2 10.4M15.8 7.7 17.7 6.2"/>
+    </symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24">
+      <path d="M14 4l6 6-8.5 8.5a4 4 0 0 1-5.6-5.6L14 4z"/>
+      <path d="M6.5 17.5c-1.5 1.2-2.8 1.8-4 1.6.3-1.5 1.2-2.8 2.5-4"/>
+    </symbol>
+    <symbol id="i-match" viewBox="0 0 24 24">
+      <circle cx="8" cy="12" r="5"/>
+      <circle cx="16" cy="12" r="5"/>
+    </symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24">
+      <circle cx="6" cy="7" r="2.2"/>
+      <circle cx="18" cy="7" r="2.2"/>
+      <circle cx="12" cy="17" r="2.2"/>
+      <path d="M7.8 8.4 10.4 15M16.2 8.4 13.6 15M8.2 7h7.6"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="7" height="7" rx="1.5"/>
+      <rect x="13" y="4" width="7" height="7" rx="1.5"/>
+      <rect x="4" y="13" width="7" height="7" rx="1.5"/>
+      <rect x="13" y="13" width="7" height="7" rx="1.5"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="9" y="3" width="6" height="11" rx="3"/>
+      <path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8"/>
+    </symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24">
+      <path d="M9 18h6M10 21h4"/>
+      <path d="M8 14a6 6 0 1 1 8 0c-.8.9-1.5 1.7-1.7 3H9.7c-.2-1.3-.9-2.1-1.7-3z"/>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+    </symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#anasayfa">
+        <span class="mark"><img src="assets/logo.png" alt="" width="44" height="44" /></span>
+        <span class="logo-word">LuLuna</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#anasayfa">Anasayfa</a>
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#roller">Kimler için</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <div class="nav-end">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Koyu temaya geç">
+          <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn-primary" href="#iletisim">Bize yazın</a>
+        <button class="menu-toggle" id="menuBtn" aria-label="Menüyü aç">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="anasayfa">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Öğrenci · Veli · Öğretmen</p>
+          <h1>Öğrenme sakinleşir, ilerleme elinizde kalır.</h1>
+          <p class="lede">
+            LuLuna, özel eğitim ihtiyacı olan çocuklar, aileleri ve öğretmenleri için geliştirilen bir öğrenme uygulamasıdır.
+            Çalışma, ödev ve takip tek üründe; her rolün kendi ekranı vardır.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ozellikler">Ürünü inceleyin</a>
+            <a class="btn btn-ghost" href="#iletisim">İletişime geçin</a>
+          </div>
+        </div>
+        <div class="device-stage reveal delay-2" aria-hidden="true">
+          <div class="phone float">
+            <div class="phone-screen">
+              <div class="phone-bar">
+                <img src="assets/logo.png" alt="" width="22" height="22" />
+                <span class="chip">Günlük Program</span>
+              </div>
+              <div class="phone-hello">Merhaba, Elif</div>
+              <div class="mod-row">
+                <div class="mod-ico"><svg><use href="#i-list"/></svg></div>
+                <div><strong>Ödevlerim</strong><span>Öğretmen ödevleri</span></div>
+              </div>
+              <div class="mod-row">
+                <div class="mod-ico"><svg><use href="#i-plus"/></svg></div>
+                <div><strong>Matematik</strong><span>Sayılar ve işlemler</span></div>
+              </div>
+              <div class="mod-row">
+                <div class="mod-ico"><svg><use href="#i-book"/></svg></div>
+                <div><strong>Türkçe</strong><span>Kelimeler ve kavramlar</span></div>
+              </div>
+              <div class="mod-row">
+                <div class="mod-ico"><svg><use href="#i-sun"/></svg></div>
+                <div><strong>Günlük yaşam</strong><span>Rutinler ve iletişim</span></div>
+              </div>
+              <div class="mod-row">
+                <div class="mod-ico"><svg><use href="#i-puzzle"/></svg></div>
+                <div><strong>Yapboz</strong><span>Parçaları yerleştir</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ozellikler">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Özellikler</p>
+          <h2>Üç rol, tek ürün.</h2>
+          <p>Öğrenci çalışır, veli takip eder, öğretmen yönetir. Hepsi aynı dilde.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card reveal">
+            <div class="ico"><svg><use href="#i-users"/></svg></div>
+            <h3>Üç ayrı giriş</h3>
+            <p>Öğrenci, veli ve öğretmen kendi ekranından ilerler. Roller birbirine karışmaz.</p>
+          </article>
+          <article class="card reveal delay-1">
+            <div class="ico"><svg><use href="#i-list"/></svg></div>
+            <h3>Ödev ve takip</h3>
+            <p>Öğretmen ödev verir, öğrenci Günlük Program’dan çalışır, veli ilerlemeyi görür.</p>
+          </article>
+          <article class="card reveal delay-2">
+            <div class="ico"><svg><use href="#i-type"/></svg></div>
+            <h3>Erişilebilir arayüz</h3>
+            <p>Yazı boyutu, kontrast ve sesli anlatım. İhtiyaca göre açılır.</p>
+          </article>
+          <article class="card reveal delay-3">
+            <div class="ico"><svg><use href="#i-moon"/></svg></div>
+            <h3>Sakin tasarım</h3>
+            <p>Az öğe, büyük düğmeler, yumuşak renkler. Dikkat dağılmaz.</p>
+          </article>
+        </div>
+
+        <div class="block" id="nasil">
+          <div class="subhead reveal">
+            <h3>Nasıl işler</h3>
+            <p>Hesabı açın, öğrenci çalışsın, aile ve öğretmen takip etsin.</p>
+          </div>
+          <div class="steps">
+            <article class="step reveal">
+              <div class="step-num">1</div>
+              <h3>Rolünüze girin</h3>
+              <p>Öğrenci, veli veya öğretmen. Herkes kendi akışından devam eder.</p>
+            </article>
+            <article class="step reveal delay-1">
+              <div class="step-num">2</div>
+              <h3>Öğrenci çalışır</h3>
+              <p>Ödevler ve öğrenme Günlük Program’da durur. Matematik, dil veya oyun: kısa oturumlar.</p>
+            </article>
+            <article class="step reveal delay-2">
+              <div class="step-num">3</div>
+              <h3>İlerleme görünür</h3>
+              <p>Veli özeti görür, öğretmen ödev ve rapor yönetir. Ev ile okul hizalanır.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="block" id="moduller">
+          <div class="subhead reveal">
+            <h3>Modüller</h3>
+            <p>Akademik, bilişsel ve günlük yaşam. Hepsi kısa oturumlarla.</p>
+          </div>
+          <div class="mod-grid">
+            <div class="mod-tile reveal"><span class="tile-ico"><svg><use href="#i-plus"/></svg></span><strong>Matematik</strong><small>Sayılar ve işlemler</small></div>
+            <div class="mod-tile reveal delay-1"><span class="tile-ico"><svg><use href="#i-book"/></svg></span><strong>Türkçe</strong><small>Kelimeler ve cümleler</small></div>
+            <div class="mod-tile reveal delay-2"><span class="tile-ico"><svg><use href="#i-puzzle"/></svg></span><strong>Yapboz</strong><small>Parçaları yerleştir</small></div>
+            <div class="mod-tile reveal"><span class="tile-ico"><svg><use href="#i-dots"/></svg></span><strong>Çizgi / Motor</strong><small>Çizgiyi takip et</small></div>
+            <div class="mod-tile reveal delay-1"><span class="tile-ico"><svg><use href="#i-brush"/></svg></span><strong>Boyama</strong><small>Şekilleri boya</small></div>
+            <div class="mod-tile reveal delay-2"><span class="tile-ico"><svg><use href="#i-match"/></svg></span><strong>Eşleştirme</strong><small>Gruplara ayır</small></div>
+            <div class="mod-tile reveal"><span class="tile-ico"><svg><use href="#i-nodes"/></svg></span><strong>Mantık / Veri</strong><small>Bak, düşün, bul</small></div>
+            <div class="mod-tile reveal delay-1"><span class="tile-ico"><svg><use href="#i-grid"/></svg></span><strong>Hafıza / Dikkat</strong><small>Kartları eşleştir</small></div>
+            <div class="mod-tile reveal delay-2"><span class="tile-ico"><svg><use href="#i-mic"/></svg></span><strong>Konuşma / Sosyal</strong><small>Dinle ve dene</small></div>
+            <div class="mod-tile reveal"><span class="tile-ico"><svg><use href="#i-sun"/></svg></span><strong>Günlük Yaşam</strong><small>Rutinler ve sohbet</small></div>
+            <div class="mod-tile reveal delay-1"><span class="tile-ico"><svg><use href="#i-bulb"/></svg></span><strong>Kavramlar</strong><small>Öğretmenin seçtikleri</small></div>
+            <div class="mod-tile reveal delay-2"><span class="tile-ico"><svg><use href="#i-folder"/></svg></span><strong>Yapay Zeka</strong><small>Onaylı öğretmen içerikleri</small></div>
+          </div>
+        </div>
+
+        <div class="block stats">
+          <div class="reveal"><strong>3</strong><span>Rol: öğrenci, veli, öğretmen</span></div>
+          <div class="reveal delay-1"><strong>12</strong><span>Alıştırma ve oyun modülü</span></div>
+          <div class="reveal delay-2"><strong>1</strong><span>Ürün: ev ve okul</span></div>
+          <div class="reveal delay-3"><strong>Sade</strong><span>Erişilebilir arayüz</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roller">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kimler için</p>
+          <h2>Üç paydaş, tek deneyim.</h2>
+          <p>Öğrenci öğrenir, veli görür, öğretmen yönetir.</p>
+        </div>
+        <div class="grid-2">
+          <div class="reveal">
+            <p class="eyebrow">Çocuk</p>
+            <h3>Kendi hızında, kısa oturumlar.</h3>
+            <p class="lede">Önce günlük ilerleme, ardından öğrenme ve ödevler. Büyük düğmeler, net yönergeler.</p>
+            <ul class="check-list">
+              <li>Matematik, Türkçe, yapboz, boyama</li>
+              <li>Hafıza, konuşma, günlük yaşam</li>
+              <li>Öğretmenin onayladığı kavram ve yapay zeka çalışmaları</li>
+            </ul>
+          </div>
+          <div class="panel-shot reveal delay-2">
+            <h4>Çocuk ekranı</h4>
+            <p>Günlük Program</p>
+            <div class="bar"><i></i></div>
+            <div class="mini-stat"><span>Bugün</span><strong>2 yıldız</strong></div>
+            <div class="mini-stat"><span>Öğrenme</span><strong>Aç</strong></div>
+            <div class="mini-stat"><span>Ödevler</span><strong>Bak</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-band">
+        <div class="wrap grid-2">
+          <div class="panel-shot reveal">
+            <h4>Veli ekranı</h4>
+            <p>Çocuğunu izle</p>
+            <div class="bar"><i style="width:58%"></i></div>
+            <div class="mini-stat"><span>Çocuğun ekranı</span><strong>Aç</strong></div>
+            <div class="mini-stat"><span>Çocuk profili</span><strong>Düzenle</strong></div>
+            <div class="mini-stat"><span>İlerleme</span><strong>Özet</strong></div>
+          </div>
+          <div class="reveal delay-2">
+            <p class="eyebrow">Veli</p>
+            <h3>Takip sizde, çalışma öğrencide.</h3>
+            <p class="lede">Veli panelinde oyun yok. Çocuğun ekranına geçiş, profil ve ilerleme özeti burada; çalışma öğrencinin oturumunda yapılır.</p>
+            <ul class="check-list">
+              <li>PIN ile çocuğun ekranına geçiş</li>
+              <li>Profil ve ses tonu ayarları</li>
+              <li>İlerleme özeti ve erişilebilirlik</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap grid-2 role-gap">
+        <div class="reveal">
+          <p class="eyebrow">Öğretmen</p>
+            <h3>Sınıfı tek yerden yönetin.</h3>
+            <p class="lede">Ödev atayın, kavram veya yapay zeka ile içerik hazırlayın, ilerlemeyi raporlarda görün.</p>
+          <ul class="check-list">
+            <li>Öğrenci listesi ve ödev atama</li>
+            <li>Rutin, kavram motoru ve yapay zeka ile soru</li>
+            <li>Öğrenci ilerleme raporları</li>
+          </ul>
+        </div>
+        <div class="panel-shot reveal delay-2">
+          <h4>Öğretmen ekranı</h4>
+          <div class="mini-stat"><span>Öğrenciler</span><strong>Liste</strong></div>
+          <div class="mini-stat"><span>Ödevler</span><strong>Ver</strong></div>
+          <div class="mini-stat"><span>Yapay zeka</span><strong>Soru</strong></div>
+          <div class="mini-stat"><span>Raporlar</span><strong>Özet</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hakkimizda">
+      <div class="wrap">
+        <div class="grid-2">
+          <div class="reveal">
+            <p class="eyebrow">Hakkımızda</p>
+            <h2>Ev ile okulu aynı üründe buluşturuyoruz.</h2>
+            <p class="lede">LuLuna, özel eğitimde kopuk kalan ev–okul döngüsünü sade bir uygulamada birleştirmek için kuruluyor. Öğrenci kendi temposunda çalışır; veli ve öğretmen aynı ilerlemeyi görür.</p>
+            <ul class="check-list">
+              <li>Kısa, odaklı öğrenme oturumları</li>
+              <li>Veli için takip, öğrenci için çalışma</li>
+              <li>Öğretmen için ödev, içerik ve rapor</li>
+              <li>Gizlilik ve erişilebilirlik baştan tasarlanır</li>
+            </ul>
+          </div>
+          <div class="about-panel reveal delay-2">
+            <article class="card">
+              <h3>Neden</h3>
+              <p>Özel eğitimde ev ve okul çoğu zaman ayrı araçlarla yürür. Biz tek ürün istiyoruz.</p>
+            </article>
+            <article class="card">
+              <h3>Nasıl</h3>
+              <p>Sakin arayüz, üç rol, ölçülebilir ilerleme. Telaş yok; netlik var.</p>
+            </article>
+            <article class="card">
+              <h3>Kime</h3>
+              <p>Özel eğitim ihtiyacı olan öğrenciler, aileleri ve öğretmenleri.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="subhead reveal">
+            <h3>Güven ve izinler</h3>
+          </div>
+          <div class="grid-3">
+            <article class="card reveal">
+              <h3>Amaç</h3>
+              <p>Öğrenme, ödev ve takip. Başka bir şey için veri toplanmaz.</p>
+            </article>
+            <article class="card reveal delay-1">
+              <h3>İzinler</h3>
+              <p>Mikrofon yalnızca konuşma etkinliklerinde istenir. Kamera zorunlu değildir. İstemezseniz kapalı kalır.</p>
+            </article>
+            <article class="card reveal delay-2">
+              <h3>Gizlilik</h3>
+              <p>Kullanım için gereken veriler tutulur. Ayrıntı gizlilik politikasında.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="block" id="sss" style="max-width:760px;margin-inline:auto">
+          <div class="subhead reveal">
+            <h3>Sık sorulanlar</h3>
+          </div>
+          <div class="faq">
+            <details class="reveal" open>
+              <summary>LuLuna nedir?</summary>
+              <p>Özel eğitim destekli bir öğrenme uygulamasıdır. Öğrenci çalışır, veli takip eder, öğretmen ödev ve rapor yönetir.</p>
+            </details>
+            <details class="reveal">
+              <summary>Roller nasıl ayrılıyor?</summary>
+              <p>Girişte öğrenci, veli veya öğretmen seçilir. Her rol kendi ekranına gider; veli panelinde oyun yoktur. Aile girişinde PIN ile çocuğun ekranına geçilir.</p>
+            </details>
+            <details class="reveal">
+              <summary>Çocuğun ekranında ne var?</summary>
+              <p>Günlük Program’da bugünkü yıldızlar, öğrenme modülleri ve ödevler yer alır. Nesne tanıma kamerası bu sürümde sunulmaz.</p>
+            </details>
+            <details class="reveal">
+              <summary>Çevrimdışı çalışır mı?</summary>
+              <p>Birçok alıştırma cihazda çalışır. Bağlantı kesilince de öğrenmeye devam edilebilir.</p>
+            </details>
+            <details class="reveal">
+              <summary>Ne zaman yayınlanır?</summary>
+              <p>Telefon ve tablet sürümü hazırlanıyor. Erken erişim veya iş birliği için iletişim formunu kullanabilirsiniz.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="iletisim">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">İletişim</p>
+          <h2>İş birliği, okul veya basın.</h2>
+          <p>Formu doldurun veya doğrudan e-posta yazın. Size dönüş yapalım.</p>
+        </div>
+        <div class="contact-grid">
+          <form class="card still reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <h3>Mesaj gönderin</h3>
+            <input type="hidden" name="form-name" value="contact" />
+            <p hidden><label>Bot <input name="bot-field" /></label></p>
+            <input name="name" type="text" placeholder="Ad Soyad" required />
+            <input name="email" type="email" placeholder="E-posta" required />
+            <textarea name="message" placeholder="Mesajınız" required></textarea>
+            <button class="btn btn-primary" type="submit">Gönder</button>
+          </form>
+          <aside class="card still contact-aside reveal delay-1">
+            <h3>İletişim bilgileri</h3>
+            <p>Okul, aile, basın veya gizlilik talepleri için aynı adres yeterlidir.</p>
+            <a class="contact-mail" href="mailto:iletisim.luluna@gmail.com">iletisim.luluna@gmail.com</a>
+            <ul class="check-list">
+              <li>Okul ve öğretmen iş birliği</li>
+              <li>Aile ve erken erişim</li>
+              <li>Gizlilik ve KVKK talepleri</li>
+            </ul>
+            <p class="contact-note"><a class="text-link" href="privacy.html">Gizlilik politikası</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:12px">
+          <span class="mark"><img src="assets/logo.png" alt="" width="44" height="44" /></span> LuLuna
+        </div>
+        <p>Öğrenci, veli ve öğretmen için özel eğitim destekli öğrenme.</p>
+      </div>
+      <div>
+        <h3>Keşfet</h3>
+        <ul>
+          <li><a href="#anasayfa">Anasayfa</a></li>
+          <li><a href="#ozellikler">Özellikler</a></li>
+          <li><a href="#roller">Kimler için</a></li>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bilgi</h3>
+        <ul>
+          <li><a href="privacy.html">Gizlilik</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>İletişim</h3>
+        <p><a class="footer-mail" href="mailto:iletisim.luluna@gmail.com">iletisim.luluna@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 LuLuna</span>
+      <span>Özel eğitim destekli öğrenme</span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const links = document.getElementById('navLinks');
+    const headerEl = document.querySelector('.site-header');
+
+    btn.addEventListener('click', () => links.classList.toggle('open'));
+
+    function navHeight() {
+      return headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 73;
+    }
+
+    function scrollToTarget(id, smooth) {
+      const behavior = smooth ? 'smooth' : 'auto';
+      if (!id || id === 'anasayfa') {
+        window.scrollTo({ top: 0, behavior });
+        return;
+      }
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = window.scrollY + el.getBoundingClientRect().top - navHeight();
+      window.scrollTo({ top: Math.max(0, Math.round(top)), behavior });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const id = decodeURIComponent(href.slice(1));
+        if (!document.getElementById(id)) return;
+        e.preventDefault();
+        links.classList.remove('open');
+        scrollToTarget(id, true);
+        history.pushState(null, '', href);
+      });
+    });
+
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      requestAnimationFrame(() => scrollToTarget(id, false));
+    }
+
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => io.observe(el));
+  </script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

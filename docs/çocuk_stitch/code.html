@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="tr" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Luluna - Veli Paneli</title>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              teal: '#00434b',
+              navy: '#0d2d3a',
+              softTeal: '#e6f3f4',
+              accentBlue: '#2a75d3',
+              pastelBlue: '#eef6ff',
+              pastelLavender: '#f3e8ff',
+              pastelMint: '#eafaf1',
+              pastelAmber: '#fef7ec',
+              surface: '#f6f8fa',
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'luluna-card': '0 8px 30px -4px rgba(0, 67, 75, 0.06), 0 2px 8px -2px rgba(0, 67, 75, 0.03)',
+            'luluna-elevated': '0 16px 36px -6px rgba(0, 67, 75, 0.12)',
+            'luluna-glow': '0 10px 24px -2px rgba(42, 117, 211, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="base-typography">
+    body {
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #0b1c24;
+    }
+    /* iOS smooth tap feedback */
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    /* Soft pulsing effect for learning status badge */
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.03); }
+    }
+    .status-pulse {
+      animation: pulse-subtle 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4 bg-slate-900 text-slate-800">
+<!-- BEGIN: MobileDeviceFrame -->
+<div class="relative w-full max-w-[420px] min-h-screen sm:min-h-[880px] sm:max-h-[920px] bg-[#f7f9fa] sm:rounded-[44px] overflow-hidden shadow-2xl flex flex-col justify-between border border-slate-200/50">
+<!-- Top Glow / Calm Ambiance Gradient Background -->
+<div class="absolute top-0 left-0 right-0 h-64 bg-gradient-to-b from-teal-50/70 via-sky-50/30 to-transparent pointer-events-none"></div>
+<!-- BEGIN: MainContentWrapper -->
+<div class="relative z-10 flex-1 flex flex-col px-5 pt-3 pb-6 overflow-y-auto">
+<!-- BEGIN: StatusBar -->
+
+<!-- END: StatusBar -->
+<!-- BEGIN: TopBar -->
+<header class="flex items-center justify-between py-2 mb-4" data-purpose="app-header">
+<!-- Logo and Active Badge -->
+<div class="flex items-center space-x-2.5">
+<div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-brand-teal to-teal-600 flex items-center justify-center text-white shadow-md shadow-teal-900/10">
+<!-- Gentle Luluna Butterfly/Leaf mark -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-teal-800 tracking-wider uppercase">Luluna</span>
+<h1 class="text-base font-bold text-slate-900 leading-tight">Veli Paneli</h1>
+</div>
+</div>
+<!-- Right Side: Active Student Status & Profile Avatar -->
+<div class="flex items-center space-x-2">
+<!-- Active Student Pill -->
+<div class="hidden xs:flex items-center space-x-1.5 px-2.5 py-1 bg-teal-50 border border-teal-100/80 rounded-full text-brand-teal text-xs font-medium">
+<span class="w-2 h-2 rounded-full bg-emerald-500 status-pulse"></span>
+<span class="">Ezgi</span>
+</div>
+<!-- Profile / Settings Icon Button -->
+<button aria-label="Kullanıcı Profili ve Ayarlar" class="w-10 h-10 rounded-full bg-white border border-slate-200/80 shadow-sm flex items-center justify-center text-slate-700 hover:text-brand-teal hover:border-teal-300 transition-all active:scale-95" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- END: TopBar -->
+<!-- BEGIN: GreetingBanner -->
+<section class="mb-5" data-purpose="welcome-greeting">
+<div class="flex items-center space-x-2 text-xs font-medium text-teal-700 mb-1">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-teal-600"></span>
+<span class="">Özel Eğitim Takip Portalı</span>
+</div>
+<h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Merhaba, Veli İnceleme</h2>
+<p class="text-xs text-slate-500 mt-1 leading-relaxed">
+          Ezgi'nin bireysel gelişim yolculuğunu takip edin ve öğrenci modunu başlatın.
+        </p>
+</section>
+<!-- END: GreetingBanner -->
+<!-- BEGIN: ChildScreenHeroSection (Primary Action) -->
+<section class="mb-5" data-purpose="child-screen-quick-launch">
+<div class="flex items-center justify-between mb-2 px-1">
+<h3 class="text-sm font-bold text-slate-800 tracking-tight">Çocuğun Ekranı</h3>
+<span class="text-xs font-semibold text-brand-accentBlue flex items-center">
+            Öğrenci Modu
+            <svg class="w-3.5 h-3.5 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</span>
+</div>
+<!-- Hero Card -->
+<div class="relative overflow-hidden rounded-3xl bg-white border border-teal-50 shadow-luluna-card p-5 group transition-all duration-300 hover:shadow-luluna-elevated">
+<!-- Subtle decorative background bubbles for sensory warmth -->
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-gradient-to-br from-sky-100/60 to-blue-50/20 pointer-events-none"></div>
+<div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-teal-50/50 pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<!-- Icon with gentle background -->
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-b from-[#e6f4fe] to-[#d8eeff] border border-sky-100/80 flex items-center justify-center text-brand-accentBlue shadow-inner mb-3.5 transform group-hover:scale-105 transition-transform duration-300">
+<!-- Academic Graduation Cap Icon matching reference -->
+<svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 14l9-5-9-5-9 5 9 5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+<path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+<path d="M12 14l-9-5m18 0v6.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<!-- Title & Subtitle -->
+<h4 class="text-lg font-bold text-slate-900 tracking-tight leading-snug">Ezgi Öğrenmeye Başlasın</h4>
+<p class="text-xs text-slate-500 mt-1 max-w-[260px] leading-relaxed">
+              Duyusal sakinlik odaklı arayüz ile bugünkü eğlenceli etkinliklere adım atın.
+            </p>
+<!-- Action Button -->
+<button class="mt-4 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-brand-teal to-[#0d5964] hover:from-[#00383f] hover:to-[#094d57] text-white font-bold text-sm tracking-wide shadow-md shadow-teal-950/15 flex items-center justify-center space-x-2 transition-all active:scale-[0.98]" type="button">
+<span class="">Hemen Başlat</span>
+<svg class="w-4 h-4 text-teal-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+</div>
+</div>
+</section>
+<!-- END: ChildScreenHeroSection -->
+<!-- BEGIN: ChildProfileSection -->
+<section class="mb-5" data-purpose="child-profile-overview">
+<div class="flex items-center justify-between mb-2 px-1">
+<h3 class="text-sm font-bold text-slate-800 tracking-tight">Çocuk Profili</h3>
+<button class="text-xs font-semibold text-teal-700 hover:text-teal-900 transition-colors" type="button">
+            Detaylar
+          </button>
+</div>
+<!-- Student Profile Card -->
+<div class="rounded-3xl bg-white border border-slate-100 shadow-luluna-card p-4 flex items-center justify-between hover:border-purple-100 transition-all">
+<div class="flex items-center space-x-3.5">
+<!-- Child Face Avatar with Lavender Hue (matching reference theme) -->
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-b from-[#f3e8ff] to-[#e9d5ff] border border-purple-200/60 flex items-center justify-center text-purple-700 shadow-inner flex-shrink-0"><svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="24" cy="24" rx="16" ry="17" fill="#FED7AA"></ellipse><path d="M11 20C11 11 16 7 24 7C32 7 37 11 37 20C37 21.5 35.5 22.5 34 21C31 18 29 17 24 17C19 17 17 18 14 21C12.5 22.5 11 21.5 11 20Z" fill="#7C3AED"></path><path d="M11 19C11 19 9 12 15 9C19 7 24 7 24 7C24 7 16 9 14 17L11 19Z" fill="#6D28D9"></path><circle cx="19" cy="24" r="2" fill="#4C1D95"></circle><circle cx="29" cy="24" r="2" fill="#4C1D95"></circle><circle cx="19.5" cy="23.5" r="0.6" fill="#FFFFFF"></circle><circle cx="29.5" cy="23.5" r="0.6" fill="#FFFFFF"></circle><ellipse cx="15.5" cy="27.5" rx="2" ry="1.2" fill="#F472B6" fill-opacity="0.55"></ellipse><ellipse cx="32.5" cy="27.5" rx="2" ry="1.2" fill="#F472B6" fill-opacity="0.55"></ellipse><path d="M21 28C22 30 26 30 27 28" stroke="#831843" stroke-width="1.8" stroke-linecap="round"></path><path d="M15 41C15 36.5 19 35 24 35C29 35 33 36.5 33 41" fill="#8B5CF6"></path><path d="M21 35C22 37 26 37 27 35" fill="#EDE9FE"></path></svg></div>
+<!-- Student Info Details -->
+<div>
+<div class="flex items-center space-x-2">
+<h4 class="text-base font-bold text-slate-900">Ezgi</h4>
+<span class="px-2 py-0.5 rounded-full bg-purple-50 text-[10px] font-semibold text-purple-700 border border-purple-100">
+                  Öğrenci
+                </span>
+</div>
+<p class="text-xs text-slate-500 mt-0.5">Bireysel Özel Eğitim Planı</p>
+<div class="flex items-center space-x-2 mt-1.5">
+<span class="inline-flex items-center text-[11px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
+                  1. Modül Aktif
+                </span>
+<span class="text-slate-300">•</span>
+<span class="text-[11px] text-emerald-600 font-medium flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1"></span>
+                  Giriş Hazır
+                </span>
+</div>
+</div>
+</div>
+<!-- Forward chevron -->
+<div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- END: ChildProfileSection -->
+<!-- BEGIN: ProgressSummarySection -->
+<section class="mb-4" data-purpose="learning-progress-summary">
+<div class="flex items-center justify-between mb-2 px-1">
+<h3 class="text-sm font-bold text-slate-800 tracking-tight">İlerleme Özeti</h3>
+<span class="text-[11px] text-slate-500 font-medium">Bu Hafta</span>
+</div>
+<!-- Progress Summary Interactive Card -->
+<div class="rounded-3xl bg-white border border-slate-100 shadow-luluna-card p-4 hover:border-emerald-100 transition-all">
+<div class="flex items-center space-x-3.5 mb-3.5">
+<!-- Mint Green Trend/Progress Icon (matching reference) -->
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-b from-[#e6f9f0] to-[#d1f5e2] border border-emerald-200/60 flex items-center justify-center text-emerald-600 shadow-inner flex-shrink-0">
+<!-- Upward Sparkle Analytics Graph Icon -->
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M6 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+</div>
+<!-- Title & Progress percentage -->
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="text-base font-bold text-slate-900 leading-tight">İlerlemeyi Gör</h4>
+<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+                  %78 Başarı
+                </span>
+</div>
+<p class="text-xs text-slate-500 mt-0.5 truncate">
+                Ezgi bu hafta 12 duyusal &amp; bilişsel görevi tamamladı.
+              </p>
+</div>
+</div>
+<!-- Progress Bar & Weekly Milestone Indicator -->
+<div class="bg-slate-50 rounded-2xl p-3 border border-slate-150/70">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="font-medium text-slate-600">Haftalık Tamamlanma</span>
+<span class="font-bold text-brand-teal">6 / 8 Etkinlik</span>
+</div>
+<div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full" style="width: 75%;"></div>
+</div>
+<!-- Quick Badges -->
+<div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-slate-200/60 text-[11px]">
+<div class="flex items-center space-x-1.5 text-slate-600">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="">Odaklanma: <strong>İyi</strong></span>
+</div>
+<div class="flex items-center space-x-1.5 text-slate-600">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="">Öğretmen Notu: <strong>Var</strong></span>
+</div>
+</div>
+</div>
+<!-- Card Button Link -->
+<button class="mt-3 w-full py-2.5 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-800 text-xs font-bold rounded-xl transition-colors flex items-center justify-center space-x-1.5 border border-emerald-200/60" type="button">
+<span class="">Ayrıntılı Gelişim Raporunu Aç</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- END: ProgressSummarySection -->
+<!-- BEGIN: EducatorNoteSnippet (Calm Reassurance) -->
+
+<!-- END: EducatorNoteSnippet -->
+</div>
+<!-- END: MainContentWrapper -->
+<!-- BEGIN: BottomNavigation -->
+
+<!-- END: BottomNavigation -->
+<!-- BEGIN: iOSHomeIndicator -->
+
+<!-- END: iOSHomeIndicator -->
+</div>
+<!-- END: MobileDeviceFrame -->
+
+
+
+
+</body></html>
