@@ -12,7 +12,10 @@ import '../domain/engine_stats.dart';
 import '../domain/indicators.dart';
 import '../domain/overload_detector.dart';
 import '../domain/session_planner.dart';
+import '../domain/skill_phase.dart';
 import '../domain/telemetry_event.dart';
+import '../domain/trial.dart';
+import '../domain/validation.dart';
 
 final telemetryRepositoryProvider = Provider<TelemetryRepository>((ref) {
   return TelemetryRepository(ref.watch(sharedPreferencesProvider));
@@ -66,7 +69,11 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
   final Set<String> _seenQuestionIds = {};
   final Map<String, int> _triesByQuestion = {};
   int _replaysForCurrent = 0;
+  bool _hintForCurrent = false;
+  int _waitMs = 0;
   String _category = '';
+  final Map<String, int> _moduleTries = {};
+  final Map<String, Set<String>> _moduleSeen = {};
 
   @override
   LiveEngineState build() => const LiveEngineState();
@@ -80,8 +87,11 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
     required String skill,
     required String difficulty,
     required List<ActivityAttempt> history,
+    int waitMs = 0,
   }) {
     if (state.active) endSession(completed: false);
+    _waitMs = waitMs;
+    _hintForCurrent = false;
     final baseline = PersonalBaseline.fromAttempts(history);
     _detector = OverloadDetector(baseline: baseline);
     _policy = AdaptationPolicy(baseline: baseline);
@@ -104,13 +114,17 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
         'skill': skill,
         'difficulty': difficulty,
         'personalBaseline': baseline.isPersonal,
+        'waitMs': waitMs,
       },
     );
   }
 
   void onQuestionShown(String questionId) {
     if (!state.active) return;
-    if (questionId != state.questionId) _replaysForCurrent = 0;
+    if (questionId != state.questionId) {
+      _replaysForCurrent = 0;
+      _hintForCurrent = false;
+    }
     state = state.copyWith(questionId: questionId);
     _record(TelemetryEventType.questionShown, questionId: questionId);
   }
@@ -127,6 +141,17 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
       TelemetryEventType.instructionReplayed,
       questionId: state.questionId,
     ));
+  }
+
+  /// Bekleme süresi dolup ipucu gösterildiğinde çağrılır.
+  void onHintShown() {
+    if (!state.active) return;
+    _hintForCurrent = true;
+    _record(
+      TelemetryEventType.hintShown,
+      questionId: state.questionId,
+      data: {'waitMs': _waitMs},
+    );
   }
 
   void onTap() {
@@ -160,6 +185,11 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
     final tryIndex = (_triesByQuestion[qid] ?? 0) + 1;
     _triesByQuestion[qid] = tryIndex;
     final novel = tryIndex == 1 ? !_seenQuestionIds.contains(qid) : null;
+    final prompt = _hintForCurrent
+        ? PromptLevel.hint
+        : _replaysForCurrent > 0
+            ? PromptLevel.replay
+            : PromptLevel.none;
     final event = _record(
       TelemetryEventType.answer,
       questionId: qid,
@@ -168,16 +198,76 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
         'latencyMs': attempt.durationMs,
         'tryIndex': tryIndex,
         'replays': _replaysForCurrent,
+        'prompt': prompt.name,
+        'stimulus': state.stimulus.name,
+        'waitMs': _waitMs,
+        'module': attempt.skill,
         'category': attempt.category,
         if (novel != null) 'novel': novel,
       },
     );
     _seenQuestionIds.add(qid);
+    // Yanlıştan sonra aynı soruda bekleme süresi yeniden başlar.
+    _hintForCurrent = false;
     _observe(
       event,
       answerCorrect: attempt.correct,
       latencyMs: attempt.durationMs,
     );
+  }
+
+  /// Soru oturumu dışındaki modüller (yapboz, çizgi, hafıza, günlük yaşam…)
+  /// cevaplarını aynı deneme formatında kaydeder. Oturum = modül + gün.
+  void recordModuleAttempt(ActivityAttempt attempt) {
+    if (attempt.studentId.isEmpty) return;
+    final d = attempt.attemptedAt;
+    final sessionId = 'mod_${attempt.skill}_${d.year}${d.month}${d.day}';
+    final key = '$sessionId|${attempt.questionId}';
+    final tryIndex = (_moduleTries[key] ?? 0) + 1;
+    _moduleTries[key] = attempt.correct ? 0 : tryIndex;
+    final seen = _moduleSeen.putIfAbsent(attempt.studentId, () {
+      final history = ref
+          .read(activityAttemptRepositoryProvider)
+          .forStudent(attempt.studentId)
+          .where((a) => a.id != attempt.id);
+      return {for (final a in history) a.questionId};
+    });
+    final novel = tryIndex == 1 ? !seen.contains(attempt.questionId) : null;
+    seen.add(attempt.questionId);
+    unawaited(_repo.record(TelemetryEvent(
+      type: TelemetryEventType.answer,
+      at: attempt.attemptedAt,
+      studentId: attempt.studentId,
+      sessionId: sessionId,
+      questionId: attempt.questionId,
+      data: {
+        'correct': attempt.correct,
+        'latencyMs': attempt.durationMs,
+        'tryIndex': tryIndex,
+        'prompt': PromptLevel.none.name,
+        'stimulus': StimulusLevel.normal.name,
+        'module': attempt.skill,
+        'category': attempt.category,
+        if (novel != null) 'novel': novel,
+      },
+    )));
+  }
+
+  /// Öğretmen, motorun bir oturum hakkındaki tespitini doğrular.
+  Future<void> labelSession({
+    required String studentId,
+    required String sessionId,
+    required bool agrees,
+  }) async {
+    await _repo.record(TelemetryEvent(
+      type: TelemetryEventType.teacherLabel,
+      at: DateTime.now(),
+      studentId: studentId,
+      sessionId: 'label',
+      data: {'target': sessionId, 'agrees': agrees},
+    ));
+    await _repo.flush(studentId);
+    ref.read(analyticsRefreshProvider.notifier).bump();
   }
 
   void onBreakTaken() {
@@ -287,5 +377,32 @@ final sessionPlanProvider =
     indicators: ref.watch(engineIndicatorsProvider(studentId)),
     approved: ref.watch(approvedSkillTiersProvider(studentId)),
     levelSuggestions: ref.watch(levelSuggestionsProvider(studentId)),
+  );
+});
+
+/// Ortak deneme formatında tüm denemeler (tüm modüller).
+final trialsProvider = Provider.family<List<Trial>, String>((ref, studentId) {
+  ref.watch(analyticsRefreshProvider);
+  return TrialBuilder.build(
+    attempts:
+        ref.watch(activityAttemptRepositoryProvider).forStudent(studentId),
+    events: ref.watch(telemetryRepositoryProvider).forStudent(studentId),
+  );
+});
+
+/// Her beceri alanının öğrenme aşaması.
+final skillPhasesProvider =
+    Provider.family<List<SkillPhaseStatus>, String>((ref, studentId) {
+  return const SkillPhaseEngine().evaluateAll(
+    ref.watch(trialsProvider(studentId)),
+  );
+});
+
+/// Motor tespitleri ve öğretmen etiketleri.
+final validationProvider =
+    Provider.family<ValidationSummary, String>((ref, studentId) {
+  ref.watch(analyticsRefreshProvider);
+  return ValidationBuilder.build(
+    ref.watch(telemetryRepositoryProvider).forStudent(studentId),
   );
 });

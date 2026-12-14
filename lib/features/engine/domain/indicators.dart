@@ -279,7 +279,10 @@ class IndicatorEngine {
         .toList();
     if (firstTries.length >= EngineIndicators.minAttempts) {
       final ok = firstTries
-          .where((e) => e.correct == true && e.replaysBefore == 0)
+          .where((e) =>
+              e.correct == true &&
+              e.replaysBefore == 0 &&
+              (e.data['prompt'] ?? 'none') == 'none')
           .length;
       return (ok / firstTries.length, firstTries.length);
     }

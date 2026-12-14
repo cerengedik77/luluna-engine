@@ -140,6 +140,39 @@ class EducationAccessibilityControls extends ConsumerWidget {
             ],
           ],
         ),
+        const SizedBox(height: 18),
+        Text(
+          'İpucu Bekleme Süresi',
+          style: textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: LulunaColors.onSurface,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          'Bu sürede cevap gelmezse doğru şık işaretlenir',
+          style: textTheme.bodySmall?.copyWith(
+            color: LulunaColors.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            for (final seconds in AccessibilitySettings.hintDelayOptions) ...[
+              if (seconds != AccessibilitySettings.hintDelayOptions.first)
+                const SizedBox(width: 8),
+              Expanded(
+                child: _SizeChip(
+                  label: seconds == 0 ? 'Kapalı' : '$seconds sn',
+                  selected: settings.hintDelaySeconds == seconds,
+                  onTap: () => notifier.update(
+                    settings.copyWith(hintDelaySeconds: seconds),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
       ],
     );
   }

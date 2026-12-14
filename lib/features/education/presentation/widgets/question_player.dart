@@ -17,12 +17,16 @@ class ChoiceQuestionView extends StatelessWidget {
     required this.onAnswer,
     this.enabled = true,
     this.progressLabel,
+    this.hintActive = false,
   });
 
   final EducationQuestion question;
   final ValueChanged<String> onAnswer;
   final bool enabled;
   final String? progressLabel;
+
+  /// Bekleme süresi dolduysa doğru şık belirgin bir çerçeveyle işaretlenir.
+  final bool hintActive;
 
   @override
   Widget build(BuildContext context) {
@@ -63,16 +67,43 @@ class ChoiceQuestionView extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         for (final choice in question.choices) ...[
-          EducationBigTile(
-            title: TurkishText.capitalize(choice),
-            onTap: enabled
-                ? () => onAnswer(TurkishText.capitalize(choice))
-                : () {},
-            trailing: const Icon(Icons.touch_app_outlined, size: 28),
+          _HintFrame(
+            active: hintActive &&
+                question.isCorrect(TurkishText.capitalize(choice)),
+            child: EducationBigTile(
+              title: TurkishText.capitalize(choice),
+              onTap: enabled
+                  ? () => onAnswer(TurkishText.capitalize(choice))
+                  : () {},
+              trailing: const Icon(Icons.touch_app_outlined, size: 28),
+            ),
           ),
           const SizedBox(height: 10),
         ],
       ],
+    );
+  }
+}
+
+/// İpucu: doğru şıkkın çevresinde sakin, kalın bir çerçeve.
+class _HintFrame extends StatelessWidget {
+  const _HintFrame({required this.active, required this.child});
+
+  final bool active;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!active) return child;
+    return Semantics(
+      label: 'İpucu',
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: LulunaColors.primary, width: 4),
+        ),
+        child: Padding(padding: const EdgeInsets.all(3), child: child),
+      ),
     );
   }
 }
@@ -310,12 +341,14 @@ class QuestionPlayer extends StatelessWidget {
     required this.onAnswer,
     this.enabled = true,
     this.progressLabel,
+    this.hintActive = false,
   });
 
   final EducationQuestion question;
   final ValueChanged<String> onAnswer;
   final bool enabled;
   final String? progressLabel;
+  final bool hintActive;
 
   @override
   Widget build(BuildContext context) {
@@ -333,6 +366,7 @@ class QuestionPlayer extends StatelessWidget {
       onAnswer: onAnswer,
       enabled: enabled,
       progressLabel: progressLabel,
+      hintActive: hintActive,
     );
   }
 }

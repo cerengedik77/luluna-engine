@@ -17,6 +17,8 @@ enum TelemetryEventType {
   adaptation,
   breakShown,
   breakTaken,
+  hintShown,
+  teacherLabel,
 }
 
 class TelemetryEvent {

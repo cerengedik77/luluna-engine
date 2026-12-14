@@ -31,6 +31,11 @@ final activityAttemptRepositoryProvider =
     onAppended: (attempt) async {
       unawaited(ref.read(educationProgressSyncProvider).pushAttempt(attempt));
       final area = SkillArea.values.asNameMap()[attempt.skill];
+      // Soru oturumu dışındaki modüller de ortak deneme formatına girer;
+      // matematik ve Türkçe oturumları motora kendileri bildirir.
+      if (area != SkillArea.mathematics && area != SkillArea.language) {
+        ref.read(liveEngineProvider.notifier).recordModuleAttempt(attempt);
+      }
       // Ödev yalnızca doğru tamamlamada bitsin — yanlış deneme kaydı ödevi kapatmasın.
       if (attempt.correct &&
           area != SkillArea.mathematics &&
@@ -379,6 +384,8 @@ class ActivitySessionNotifier extends Notifier<ActivitySessionState?> {
       difficulty: args.difficulty.name,
       history:
           ref.read(activityAttemptRepositoryProvider).forStudent(studentId),
+      waitMs:
+          ref.read(educationAccessibilityProvider).hintDelaySeconds * 1000,
     );
     live.onQuestionShown(engine.current.id);
   }

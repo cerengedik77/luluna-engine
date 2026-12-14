@@ -23,6 +23,7 @@ class TelemetryRepository {
     TelemetryEventType.sessionEnd,
     TelemetryEventType.earlyExit,
     TelemetryEventType.appPaused,
+    TelemetryEventType.teacherLabel,
   };
 
   Future<void> record(TelemetryEvent event) async {

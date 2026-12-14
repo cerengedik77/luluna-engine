@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme.dart';
+import '../../../data/models/skill_keys.dart';
+import '../../../data/models/skill_level.dart';
+import '../../../data/models/student_profile.dart';
 import '../../../data/providers.dart';
 import '../../assignments/domain/assignment_models.dart';
 import '../../assignments/domain/homework_catalog.dart';
@@ -11,6 +14,8 @@ import '../../assignments/presentation/assignment_providers.dart';
 import '../../notifications/presentation/notification_providers.dart';
 import '../domain/indicators.dart';
 import '../domain/session_planner.dart';
+import '../domain/skill_phase.dart';
+import '../domain/validation.dart';
 import 'engine_providers.dart';
 
 /// Öğretmen paneli: gelişim göstergeleri + sonraki seans önerisi.
@@ -28,14 +33,16 @@ class TeacherEngineSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final indicators = ref.watch(engineIndicatorsProvider(studentId));
     final plan = ref.watch(sessionPlanProvider(studentId));
+    final phases = ref.watch(skillPhasesProvider(studentId));
+    final validation = ref.watch(validationProvider(studentId));
     final text = Theme.of(context).textTheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _title(text, 'Gelişim Göstergeleri',
-            'Son ${indicators.windowDays} gün · eğitsel gözlem, tanı değildir'),
-        _Panel(child: _IndicatorList(indicators: indicators)),
+        _title(text, 'Beceri Aşamaları',
+            'Edinim → akıcılık → kalıcılık → genelleme'),
+        _Panel(child: _PhaseList(phases: phases)),
         const SizedBox(height: 24),
         _title(text, 'Sonraki Seans Önerisi',
             'Motor önerir; siz karar verirsiniz.'),
@@ -46,6 +53,23 @@ class TeacherEngineSection extends ConsumerWidget {
             studentName: studentName,
           ),
         ),
+        const SizedBox(height: 24),
+        _title(text, 'Gelişim Göstergeleri',
+            'Son ${indicators.windowDays} gün · eğitsel gözlem, tanı değildir'),
+        _Panel(child: _IndicatorList(indicators: indicators)),
+        const SizedBox(height: 24),
+        _title(text, 'Motor Doğrulaması',
+            'Motorun tespitini onaylayın ya da düzeltin.'),
+        _Panel(
+          child: _ValidationView(
+            summary: validation,
+            studentId: studentId,
+          ),
+        ),
+        const SizedBox(height: 24),
+        _title(text, 'İpucu Bekleme Süresi',
+            'Bu sürede cevap gelmezse doğru şık işaretlenir (bu cihaz).'),
+        const _Panel(child: _HintDelayPicker()),
       ],
     );
   }
@@ -418,5 +442,206 @@ abstract final class EngineFormat {
     final s = seconds % 60;
     if (m >= 10 || s == 0) return '$m dk';
     return '$m dk $s sn';
+  }
+}
+
+/// Alan kimliğinden okunur ad.
+String engineCategoryTitle(String skill, String category) {
+  final area = SkillArea.values.asNameMap()[skill];
+  if (area != null) {
+    for (final c in HomeworkCatalog.categoriesFor(area)) {
+      if (c.id == category) return c.title;
+    }
+  }
+  final key = SkillKeys.fromCategory(category);
+  if (key != null) return SkillKeys.label(key);
+  return category;
+}
+
+class _PhaseList extends StatelessWidget {
+  const _PhaseList({required this.phases});
+  final List<SkillPhaseStatus> phases;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    if (phases.isEmpty) {
+      return const Text('Henüz oyun verisi yok.');
+    }
+    final shown = phases.take(8).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var k = 0; k < shown.length; k++) ...[
+          if (k > 0) const Divider(height: 24),
+          _PhaseRow(status: shown[k], text: text),
+        ],
+      ],
+    );
+  }
+}
+
+class _PhaseRow extends StatelessWidget {
+  const _PhaseRow({required this.status, required this.text});
+  final SkillPhaseStatus status;
+  final TextTheme text;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = status;
+    final reached = s.completed ? 4 : s.phase.index + 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                engineCategoryTitle(s.skill, s.category),
+                style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+              ),
+            ),
+            Text(
+              s.completed ? 'Tamamlandı' : s.phase.label,
+              style: text.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: LulunaColors.primary,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            for (var i = 0; i < 4; i++) ...[
+              if (i > 0) const SizedBox(width: 4),
+              Expanded(
+                child: Container(
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: i < reached
+                        ? LulunaColors.primary
+                        : LulunaColors.outlineVariant,
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(
+          s.progress,
+          style: text.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          s.nextStep,
+          style: text.bodySmall?.copyWith(color: LulunaColors.onSurfaceVariant),
+        ),
+      ],
+    );
+  }
+}
+
+class _ValidationView extends ConsumerWidget {
+  const _ValidationView({required this.summary, required this.studentId});
+  final ValidationSummary summary;
+  final String studentId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = Theme.of(context).textTheme;
+    final agreement = summary.agreement;
+    final pending = summary.unlabeled.take(3).toList();
+    String two(int v) => v.toString().padLeft(2, '0');
+    String when(DateTime d) =>
+        '${two(d.day)}.${two(d.month)} ${two(d.hour)}:${two(d.minute)}';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          agreement == null
+              ? 'Henüz etiketlenmiş oturum yok.'
+              : 'Motor–öğretmen uyumu: %${(agreement * 100).round()} '
+                  '(${summary.labeled.length} oturum)',
+          style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        if (summary.verdicts.isEmpty) ...[
+          const SizedBox(height: 4),
+          Text(
+            'Bu cihazda tamamlanmış oturum yok.',
+            style: text.bodySmall?.copyWith(
+              color: LulunaColors.onSurfaceVariant,
+            ),
+          ),
+        ],
+        for (final v in pending) ...[
+          const SizedBox(height: 12),
+          Text(
+            '${when(v.start)} · ${engineCategoryTitle('', v.category)}',
+            style: text.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            v.overload
+                ? 'Motor: yüklenme yaşandı, uyaran azaltıldı. Doğru mu?'
+                : 'Motor: yüklenme yaşanmadı. Doğru mu?',
+            style: text.bodySmall,
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              OutlinedButton(
+                onPressed: () => ref
+                    .read(liveEngineProvider.notifier)
+                    .labelSession(
+                      studentId: studentId,
+                      sessionId: v.sessionId,
+                      agrees: true,
+                    ),
+                child: const Text('Doğru'),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton(
+                onPressed: () => ref
+                    .read(liveEngineProvider.notifier)
+                    .labelSession(
+                      studentId: studentId,
+                      sessionId: v.sessionId,
+                      agrees: false,
+                    ),
+                child: const Text('Yanlış'),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _HintDelayPicker extends ConsumerWidget {
+  const _HintDelayPicker();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(educationAccessibilityProvider);
+    final notifier = ref.read(educationAccessibilityProvider.notifier);
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final seconds in AccessibilitySettings.hintDelayOptions)
+          ChoiceChip(
+            label: Text(seconds == 0 ? 'Kapalı' : '$seconds sn'),
+            selected: settings.hintDelaySeconds == seconds,
+            onSelected: (_) => notifier.update(
+              settings.copyWith(hintDelaySeconds: seconds),
+            ),
+          ),
+      ],
+    );
   }
 }

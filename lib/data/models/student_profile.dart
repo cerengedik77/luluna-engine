@@ -9,7 +9,12 @@ class AccessibilitySettings {
     this.soundEnabled = true,
     this.highContrast = false,
     this.reducedDistractionMode = true,
+    this.hintDelaySeconds = defaultHintDelaySeconds,
   });
+
+  /// Sabit bekleme süreli ipucu için varsayılan süre (sn). 0 = kapalı.
+  static const defaultHintDelaySeconds = 5;
+  static const hintDelayOptions = <int>[0, 3, 5, 8];
 
   final bool voiceInstructions;
   final bool animationEnabled;
@@ -18,6 +23,9 @@ class AccessibilitySettings {
   final bool highContrast;
   final bool reducedDistractionMode;
 
+  /// Cevap gelmezse ipucunun gösterileceği süre (sn). 0 = ipucu kapalı.
+  final int hintDelaySeconds;
+
   AccessibilitySettings copyWith({
     bool? voiceInstructions,
     bool? animationEnabled,
@@ -25,6 +33,7 @@ class AccessibilitySettings {
     bool? soundEnabled,
     bool? highContrast,
     bool? reducedDistractionMode,
+    int? hintDelaySeconds,
   }) {
     return AccessibilitySettings(
       voiceInstructions: voiceInstructions ?? this.voiceInstructions,
@@ -34,6 +43,7 @@ class AccessibilitySettings {
       highContrast: highContrast ?? this.highContrast,
       reducedDistractionMode:
           reducedDistractionMode ?? this.reducedDistractionMode,
+      hintDelaySeconds: hintDelaySeconds ?? this.hintDelaySeconds,
     );
   }
 
@@ -44,6 +54,7 @@ class AccessibilitySettings {
     'soundEnabled': soundEnabled,
     'highContrast': highContrast,
     'reducedDistractionMode': reducedDistractionMode,
+    'hintDelaySeconds': hintDelaySeconds,
   };
 
   factory AccessibilitySettings.fromMap(Map<String, dynamic> map) {
@@ -54,6 +65,8 @@ class AccessibilitySettings {
       soundEnabled: map['soundEnabled'] as bool? ?? true,
       highContrast: map['highContrast'] as bool? ?? false,
       reducedDistractionMode: map['reducedDistractionMode'] as bool? ?? true,
+      hintDelaySeconds: (map['hintDelaySeconds'] as num?)?.toInt() ??
+          defaultHintDelaySeconds,
     );
   }
 }

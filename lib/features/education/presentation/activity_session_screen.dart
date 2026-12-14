@@ -55,6 +55,46 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
   var _busy = false;
   String? _lastSpokenQuestionId;
 
+  // Sabit bekleme süreli ipucu.
+  Timer? _hintTimer;
+  String? _hintArmedFor;
+  var _hintActive = false;
+
+  @override
+  void dispose() {
+    _hintTimer?.cancel();
+    super.dispose();
+  }
+
+  /// Soru (ya da yanlıştan sonra aynı sorunun yeni denemesi) gösterildiğinde
+  /// bekleme süresini başlatır; süre dolarsa doğru şık işaretlenir.
+  void _armHint() {
+    final session = ref.read(activitySessionProvider);
+    final q = session?.currentOrNull;
+    if (q == null || session == null || session.engine == null) return;
+    final key = '${q.id}#${session.engine!.wrongCount}';
+    if (_hintArmedFor == key) return;
+    _hintArmedFor = key;
+    _hintTimer?.cancel();
+    if (_hintActive) setState(() => _hintActive = false);
+    final seconds =
+        ref.read(educationAccessibilityProvider).hintDelaySeconds;
+    if (seconds <= 0) return;
+    _hintTimer = Timer(Duration(seconds: seconds), () {
+      if (!mounted || _busy) return;
+      if (ref.read(liveEngineProvider).breakVisible) return;
+      final still = ref.read(activitySessionProvider)?.currentOrNull;
+      if (still?.id != q.id) return;
+      setState(() => _hintActive = true);
+      ref.read(liveEngineProvider.notifier).onHintShown();
+    });
+  }
+
+  void _disarmHint() {
+    _hintTimer?.cancel();
+    _hintActive = false;
+  }
+
   /// Seviye seçimli kategorilerde (matematik, dil backlog) çip göster;
   /// 5N1K gibi flat oturumlarda gösterme.
   bool get _showDifficultyChip {
@@ -124,6 +164,7 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
 
   Future<void> _onAnswer(String answer) async {
     if (_busy) return;
+    _disarmHint();
     setState(() => _busy = true);
     final asked = ref.read(activitySessionProvider)?.currentOrNull;
     final eval =
@@ -211,7 +252,10 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
         session.isReady &&
         !session.preparing) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        unawaited(_speakCurrentIfNeeded());
+        // Bekleme süresi yönerge okunduktan sonra başlar.
+        unawaited(_speakCurrentIfNeeded().then((_) {
+          if (mounted && !_busy) _armHint();
+        }));
       });
     }
 
@@ -340,6 +384,7 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
                             question: liveQuestion,
                             onAnswer: _onAnswer,
                             enabled: !_busy,
+                            hintActive: _hintActive,
                             progressLabel:
                                 'Soru ${(session.index < session.total ? session.index : session.total - 1) + 1} / ${session.total}',
                           ),
