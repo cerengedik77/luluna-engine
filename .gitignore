@@ -64,3 +64,6 @@ app.*.map.json
 # Ham sayı tanıma kaynakları
 /easy_*/
 /hard*/
+
+# Supabase CLI yerel durum dosyaları (proje kimliği, bağlantı adresi)
+supabase/.temp/
