@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme.dart';
 import '../../../app/widgets/luluna_ui.dart';
 import '../../../core/auth_error_mapper.dart';
+import '../../../data/models/student_profile.dart';
 import '../../../data/providers.dart';
 
 /// Veli panelinde öğretmenle paylaşılacak davet kodu.
@@ -191,20 +192,51 @@ Future<void> showTeacherRedeemInviteSheet({
   required BuildContext context,
   required WidgetRef ref,
 }) async {
-  final controller = TextEditingController();
-  var busy = false;
-  String? error;
-
-  await showModalBottomSheet<void>(
+  final student = await showModalBottomSheet<StudentProfile>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (ctx) {
-      return StatefulBuilder(
-        builder: (ctx, setLocal) {
-          return Padding(
+    builder: (_) => const _TeacherRedeemSheet(),
+  );
+  // Pencere tamamen kapandıktan sonra listeyi yenile; çağıran ekran
+  // bu arada kapanmışsa hiçbir şey yapma.
+  if (student == null || !context.mounted) return;
+  ref.invalidate(teacherStudentsProvider);
+  showLulunaSnack(
+    context,
+    message: '${student.name} sınıfınıza eklendi',
+    icon: Icons.check_circle_rounded,
+  );
+}
+
+/// Öğretmenin davet koduyla öğrenci bağladığı pencere.
+///
+/// Yazı kutusunun denetleyicisi pencereyle birlikte yaşar ve pencerenin
+/// kapanış animasyonu bittikten sonra serbest bırakılır.
+class _TeacherRedeemSheet extends ConsumerStatefulWidget {
+  const _TeacherRedeemSheet();
+
+  @override
+  ConsumerState<_TeacherRedeemSheet> createState() =>
+      _TeacherRedeemSheetState();
+}
+
+class _TeacherRedeemSheetState extends ConsumerState<_TeacherRedeemSheet> {
+  final _controller = TextEditingController();
+  var _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
             padding: EdgeInsets.only(
-              bottom: MediaQuery.viewInsetsOf(ctx).bottom,
+              bottom: MediaQuery.viewInsetsOf(context).bottom,
             ),
             child: DecoratedBox(
               decoration: const BoxDecoration(
@@ -233,7 +265,7 @@ Future<void> showTeacherRedeemInviteSheet({
                       const SizedBox(height: 16),
                       Text(
                         'Öğrenci bağla',
-                        style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w800,
                             ),
                       ),
@@ -241,24 +273,24 @@ Future<void> showTeacherRedeemInviteSheet({
                       Text(
                         'Velinin verdiği 6 haneli kodu girin. '
                         'İstediğiniz kadar öğrenci ekleyebilirsiniz.',
-                        style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: LulunaColors.onSurfaceVariant,
                             ),
                       ),
                       const SizedBox(height: 16),
                       TextField(
-                        controller: controller,
+                        controller: _controller,
                         textCapitalization: TextCapitalization.characters,
                         decoration: const InputDecoration(
                           labelText: 'Davet kodu',
                           hintText: 'Örn. K7M2PQ',
                         ),
-                        enabled: !busy,
+                        enabled: !_busy,
                       ),
-                      if (error != null) ...[
+                      if (_error != null) ...[
                         const SizedBox(height: 8),
                         Text(
-                          error!,
+                          _error!,
                           style: const TextStyle(
                             color: LulunaColors.error,
                             fontWeight: FontWeight.w600,
@@ -267,31 +299,26 @@ Future<void> showTeacherRedeemInviteSheet({
                       ],
                       const SizedBox(height: 16),
                       FilledButton(
-                        onPressed: busy
+                        onPressed: _busy
                             ? null
                             : () async {
-                                setLocal(() {
-                                  busy = true;
-                                  error = null;
+                                setState(() {
+                                  _busy = true;
+                                  _error = null;
                                 });
                                 try {
                                   final student = await ref
                                       .read(studentInviteRepositoryProvider)
-                                      .redeemAsTeacher(controller.text);
-                                  ref.invalidate(teacherStudentsProvider);
-                                  if (ctx.mounted) Navigator.pop(ctx);
-                                  if (context.mounted) {
-                                    showLulunaSnack(
-                                      context,
-                                      message:
-                                          '${student.name} sınıfınıza eklendi',
-                                      icon: Icons.check_circle_rounded,
-                                    );
-                                  }
+                                      .redeemAsTeacher(_controller.text);
+                                  if (!context.mounted) return;
+                                  // Klavyeyi kapat, sonucu çağırana döndür.
+                                  FocusScope.of(context).unfocus();
+                                  Navigator.pop(context, student);
                                 } catch (e) {
-                                  setLocal(() {
-                                    busy = false;
-                                    error = e is StateError || e is ArgumentError
+                                  if (!mounted) return;
+                                  setState(() {
+                                    _busy = false;
+                                    _error = e is StateError || e is ArgumentError
                                         ? e.toString().replaceFirst(
                                               RegExp(r'^[^:]+:\s*'),
                                               '',
@@ -304,7 +331,7 @@ Future<void> showTeacherRedeemInviteSheet({
                           backgroundColor: LulunaColors.button,
                           minimumSize: const Size.fromHeight(48),
                         ),
-                        child: busy
+                        child: _busy
                             ? const SizedBox(
                                 width: 22,
                                 height: 22,
@@ -321,11 +348,7 @@ Future<void> showTeacherRedeemInviteSheet({
               ),
             ),
           );
-        },
-      );
-    },
-  );
-  controller.dispose();
+  }
 }
 
 /// Velinin profil ekranından veya istediği an davet kodunu görüp oluşturabilmesi için bottom sheet.
