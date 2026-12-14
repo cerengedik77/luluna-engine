@@ -183,7 +183,18 @@ final currentStudentProfileProvider = FutureProvider.autoDispose((ref) async {
 final studentInviteRepositoryProvider = Provider<StudentInviteRepository>((ref) {
   final client = ref.watch(supabaseClientProvider);
   if (client != null) return SupabaseStudentInviteRepository(client);
-  return LocalStudentInviteRepository(ref.watch(sharedPreferencesProvider));
+  return LocalStudentInviteRepository(
+    ref.watch(sharedPreferencesProvider),
+    // Yerel modda çocuğun denemeleri velinin oturum kimliğiyle kaydedilir;
+    // öğretmen bağlandığında aynı kimliği görmeli.
+    studentRecordId: () {
+      final auth = ref.read(authStateProvider);
+      return FamilyLinking.studentRecordId(
+        authUserId: auth?.userId ?? '',
+        email: auth?.email,
+      );
+    },
+  );
 });
 
 final parentInviteCodeProvider = FutureProvider.autoDispose<String?>((ref) async {

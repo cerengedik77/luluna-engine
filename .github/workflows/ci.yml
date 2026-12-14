@@ -61,10 +61,22 @@ jobs:
       - name: Android APK (test sürümü)
         run: |
           sed -i '/^org.gradle.java.home/d' android/gradle.properties
+          mkdir -p dist
+          # 1) Öğretmen girişi açık test sürümü (yerel / demo mod)
+          flutter build apk --debug --dart-define=ENABLE_TEACHER=true
+          cp build/app/outputs/flutter-apk/app-debug.apk dist/luluna-test-ogretmen-acik.apk
+          # 2) Mağaza ayarlarıyla test sürümü (öğretmen girişi kapalı)
           flutter build apk --debug
+          cp build/app/outputs/flutter-apk/app-debug.apk dist/luluna-test-magaza-ayari.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: luluna-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: luluna-test-ogretmen-acik
+          path: dist/luluna-test-ogretmen-acik.apk
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luluna-test-magaza-ayari
+          path: dist/luluna-test-magaza-ayari.apk
           retention-days: 14

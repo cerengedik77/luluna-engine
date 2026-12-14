@@ -114,9 +114,13 @@ class SupabaseStudentInviteRepository implements StudentInviteRepository {
 
 /// Demo Mode — kod ve bağlantılar SharedPreferences’ta.
 class LocalStudentInviteRepository implements StudentInviteRepository {
-  LocalStudentInviteRepository(this._prefs);
+  LocalStudentInviteRepository(this._prefs, {this.studentRecordId});
 
   final SharedPreferences _prefs;
+
+  /// Çocuğun denemelerinin kaydedildiği kimlik (veli oturumu). Verilmezse
+  /// eski davranış: isimden türetilen kimlik.
+  final String Function()? studentRecordId;
   static const _codeKey = 'local_invite_code_v1';
   static const _studentKey = 'local_invite_student_v1';
   static const _linksKey = 'local_teacher_links_v1';
@@ -133,7 +137,10 @@ class LocalStudentInviteRepository implements StudentInviteRepository {
   ) async {
     var code = _prefs.getString(_codeKey);
     code ??= _genCode();
-    final studentId = 'local-student-${profile.name.hashCode.abs()}';
+    final recordId = studentRecordId?.call() ?? '';
+    final studentId = recordId.isNotEmpty
+        ? recordId
+        : 'local-student-${profile.name.hashCode.abs()}';
     await _prefs.setString(_codeKey, code);
     await _prefs.setString(
       _studentKey,
