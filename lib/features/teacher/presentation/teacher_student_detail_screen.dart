@@ -18,6 +18,7 @@ import '../../analytics/presentation/analytics_providers.dart';
 import '../../analytics/presentation/teacher_reports_screen.dart';
 import '../../education/domain/level_suggestion.dart';
 import '../../education/presentation/activity_session_controller.dart';
+import '../../engine/presentation/teacher_engine_section.dart';
 
 /// Öğrenci / çocuk detay — performans + hatalar.
 /// [forParent] true iken seviye onayı gizlenir (veli görünümü).
@@ -282,6 +283,11 @@ class TeacherStudentDetailScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
           ],
+          const SizedBox(height: 12),
+          TeacherEngineSection(
+            studentId: studentId,
+            studentName: displayName,
+          ),
         ],
             ],
           ),

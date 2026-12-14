@@ -12,7 +12,12 @@ import '../../../app/widgets/luluna_try_again.dart';
 import '../../../app/widgets/luluna_ui.dart';
 import '../../../data/models/education_question.dart';
 import '../../../data/models/skill_level.dart';
+import '../../../data/models/student_profile.dart';
 import '../../../data/providers.dart';
+import '../../engine/domain/adaptation_policy.dart';
+import '../../engine/presentation/calm_break_overlay.dart';
+import '../../engine/presentation/engine_providers.dart';
+import '../../engine/presentation/telemetry_capture.dart';
 import '../../language/data/language_categories.dart';
 import '../domain/activity_models.dart';
 import 'activity_session_controller.dart';
@@ -78,7 +83,12 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
     }
     if (_lastSpokenQuestionId == q.id) return;
     _lastSpokenQuestionId = q.id;
-    final text = q.questionText.trim();
+    await _speak(q.questionText);
+    ref.read(liveEngineProvider.notifier).onInstructionSpoken();
+  }
+
+  Future<void> _speak(String raw) async {
+    final text = raw.trim();
     if (text.isEmpty) return;
     try {
       final tone = ref.read(appStateProvider).profile?.voiceTone;
@@ -86,6 +96,21 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
       if (tone != null) await speech.configureTone(tone);
       await speech.speak(text);
     } catch (_) {}
+  }
+
+  /// Yönergeyi yeniden dinletir. [byChild] false ise motorun sakin tekrarıdır
+  /// ve yönerge takibi göstergesine sayılmaz.
+  Future<void> _replayInstruction({bool byChild = true}) async {
+    final q = ref.read(activitySessionProvider)?.currentOrNull;
+    final accessibility = ref.read(educationAccessibilityProvider);
+    if (q == null) return;
+    if (!accessibility.voiceInstructions || !accessibility.soundEnabled) {
+      return;
+    }
+    if (byChild) {
+      ref.read(liveEngineProvider.notifier).onInstructionReplayed();
+    }
+    await _speak(q.questionText);
   }
 
   ActivityLaunchArgs _launchArgs() => ActivityLaunchArgs(
@@ -107,9 +132,22 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
     setState(() => _busy = false);
     if (eval == null || asked == null) return;
 
+    final live = ref.read(liveEngineProvider);
+    final calm = live.stimulus != StimulusLevel.normal;
+
     // Doğru cevapta panel açma — doğrudan sonraki soruya geç.
     if (eval.correct) {
-      unawaited(HapticFeedback.mediumImpact());
+      if (!calm) unawaited(HapticFeedback.mediumImpact());
+      return;
+    }
+
+    // Uyaran azaltıldıysa: titreşim ve açılır pencere yok; gerekirse
+    // yönerge sakin biçimde yeniden dinletilir.
+    if (calm) {
+      ref.read(activitySessionProvider.notifier).clearFeedback();
+      if (live.decision.replayInstruction && !live.breakVisible) {
+        unawaited(_replayInstruction(byChild: false));
+      }
       return;
     }
 
@@ -162,6 +200,9 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
   Widget build(BuildContext context) {
     final session = ref.watch(activitySessionProvider);
     final accessibility = ref.watch(educationAccessibilityProvider);
+    final live = ref.watch(liveEngineProvider);
+    final calm = live.stimulus != StimulusLevel.normal;
+    final canSpeak = accessibility.voiceInstructions && accessibility.soundEnabled;
     final liveQuestion = session?.currentOrNull;
 
     if (liveQuestion != null &&
@@ -186,7 +227,37 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
           ref.read(activitySessionProvider.notifier).reset();
           lulunaGoBack(context, fallbackLocation: widget.exitRoute);
         },
-        body: session == null || session.preparing || !session.isReady
+        body: TelemetryCapture(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              _content(
+                session: session,
+                liveQuestion: liveQuestion,
+                accessibility: accessibility,
+                calm: calm,
+                canSpeak: canSpeak,
+              ),
+              if (live.breakVisible)
+                CalmBreakOverlay(
+                  onReady: () =>
+                      ref.read(liveEngineProvider.notifier).onBreakTaken(),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _content({
+    required ActivitySessionState? session,
+    required EducationQuestion? liveQuestion,
+    required AccessibilitySettings accessibility,
+    required bool calm,
+    required bool canSpeak,
+  }) {
+    return session == null || session.preparing || !session.isReady
             ? Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
@@ -231,7 +302,7 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
                           24,
                         ),
                         children: [
-                          if (_showDifficultyChip) ...[
+                          if (_showDifficultyChip && !calm) ...[
                             Align(
                               alignment: Alignment.centerRight,
                               child: SkillTierChip(tier: widget.difficulty),
@@ -246,9 +317,22 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
                             minHeight: 8,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          if (accessibility.voiceInstructions) ...[
+                          if (canSpeak) ...[
                             const SizedBox(height: 12),
-                            const VoiceGuidanceHint(enabled: true),
+                            Row(
+                              children: [
+                                if (!calm)
+                                  const VoiceGuidanceHint(enabled: true),
+                                const Spacer(),
+                                TextButton.icon(
+                                  onPressed: _busy
+                                      ? null
+                                      : () => unawaited(_replayInstruction()),
+                                  icon: const Icon(Icons.replay, size: 20),
+                                  label: const Text('Tekrar Dinle'),
+                                ),
+                              ],
+                            ),
                           ],
                           const SizedBox(height: 20),
                           QuestionPlayer(
@@ -260,9 +344,7 @@ class _ActivitySessionScreenState extends ConsumerState<ActivitySessionScreen> {
                                 'Soru ${(session.index < session.total ? session.index : session.total - 1) + 1} / ${session.total}',
                           ),
                         ],
-                      ),
-      ),
-    );
+                      );
   }
 }
 

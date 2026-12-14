@@ -1,0 +1,400 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../app/theme.dart';
+import '../../../data/providers.dart';
+import '../../assignments/domain/assignment_models.dart';
+import '../../assignments/domain/homework_catalog.dart';
+import '../../assignments/presentation/assignment_providers.dart';
+import '../../notifications/presentation/notification_providers.dart';
+import '../domain/indicators.dart';
+import '../domain/session_planner.dart';
+import 'engine_providers.dart';
+
+/// Öğretmen paneli: gelişim göstergeleri + sonraki seans önerisi.
+class TeacherEngineSection extends ConsumerWidget {
+  const TeacherEngineSection({
+    super.key,
+    required this.studentId,
+    required this.studentName,
+  });
+
+  final String studentId;
+  final String studentName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final indicators = ref.watch(engineIndicatorsProvider(studentId));
+    final plan = ref.watch(sessionPlanProvider(studentId));
+    final text = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _title(text, 'Gelişim Göstergeleri',
+            'Son ${indicators.windowDays} gün · eğitsel gözlem, tanı değildir'),
+        _Panel(child: _IndicatorList(indicators: indicators)),
+        const SizedBox(height: 24),
+        _title(text, 'Sonraki Seans Önerisi',
+            'Motor önerir; siz karar verirsiniz.'),
+        _Panel(
+          child: _PlanView(
+            plan: plan,
+            studentId: studentId,
+            studentName: studentName,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _title(TextTheme text, String title, String subtitle) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: text.titleMedium?.copyWith(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              color: LulunaColors.onSurface,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            subtitle,
+            style: text.bodyMedium?.copyWith(
+              fontSize: 15,
+              color: LulunaColors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Panel extends StatelessWidget {
+  const _Panel({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: LulunaColors.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: LulunaColors.outlineVariant),
+      ),
+      child: Padding(padding: const EdgeInsets.all(16), child: child),
+    );
+  }
+}
+
+class _IndicatorList extends StatelessWidget {
+  const _IndicatorList({required this.indicators});
+  final EngineIndicators indicators;
+
+  @override
+  Widget build(BuildContext context) {
+    final i = indicators;
+    if (i.attemptCount == 0) {
+      return const Text('Henüz yeterli oyun verisi yok.');
+    }
+    String pct(double? v) => v == null ? '—' : '%${(v * 100).round()}';
+    String sec(double? ms) =>
+        ms == null ? '—' : '${(ms / 1000).toStringAsFixed(1)} sn';
+    String mins(double? m) => m == null ? '—' : '${m.round()} dk';
+
+    final trend = i.reactionTrendPct;
+    final trendText = trend == null
+        ? null
+        : trend <= -5
+            ? 'hızlanıyor (%${trend.abs().round()})'
+            : trend >= 5
+                ? 'yavaşlıyor (%${trend.round()})'
+                : 'sabit';
+
+    final ratio = i.generalizationRatio;
+    final rows = <_Row>[
+      if (i.sessionCount != null)
+        _Row(
+          'Tablette geçen süre',
+          '${mins(i.activeMinutes)} aktif · ${mins(i.idleMinutes)} duraksama',
+          '${i.sessionCount} oturum (bu cihaz)',
+        ),
+      _Row(
+        'Tepki hızı',
+        sec(i.reactionMedianMs),
+        trendText == null ? 'Cevap süresi medyanı' : 'Eğilim: $trendText',
+      ),
+      _Row(
+        'Yönerge takibi',
+        pct(i.instructionFollowingRate),
+        'İlk denemede, yönerge tekrarı olmadan doğru '
+            '(${i.instructionSample} soru)',
+      ),
+      _Row(
+        'Genelleme',
+        ratio == null ? '—' : pct(ratio),
+        ratio == null
+            ? 'Yeni ve tanıdık örneklerde en az '
+                '${EngineIndicators.minGeneralizationSample} deneme gerekiyor'
+            : 'Yeni örneklerde ${pct(i.novelAccuracy)}, '
+                'tanıdıklarda ${pct(i.familiarAccuracy)}',
+      ),
+      _Row(
+        'Hata örüntüsü',
+        pct(i.errorRate),
+        [
+          'En uzun yanlış serisi: ${i.longestErrorStreak}',
+          if (i.impulsiveErrorShare != null)
+            'düşünmeden verilen: ${pct(i.impulsiveErrorShare)}',
+        ].join(' · '),
+      ),
+      if (i.focusMinutesMedian != null)
+        _Row(
+          'Dikkat süresi',
+          mins(i.focusMinutesMedian),
+          'Oturum başından ilk dağılmaya kadar (medyan)',
+        ),
+      if (i.sessionCount != null)
+        _Row(
+          'Uyaran azaltma',
+          '${i.overloadEpisodes} kez',
+          '${i.breaksTaken} mola alındı',
+        ),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!i.hasEnoughData)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              '${i.attemptCount} deneme var; göstergeler '
+              '${EngineIndicators.minAttempts} denemeden sonra güvenilir olur.',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: LulunaColors.onSurfaceVariant,
+                  ),
+            ),
+          ),
+        for (var k = 0; k < rows.length; k++) ...[
+          if (k > 0) const Divider(height: 20),
+          rows[k],
+        ],
+      ],
+    );
+  }
+}
+
+class _Row extends StatelessWidget {
+  const _Row(this.label, this.value, this.detail);
+  final String label;
+  final String value;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                detail,
+                style: text.bodySmall?.copyWith(
+                  color: LulunaColors.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        Text(
+          value,
+          style: text.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: LulunaColors.primary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PlanView extends ConsumerWidget {
+  const _PlanView({
+    required this.plan,
+    required this.studentId,
+    required this.studentName,
+  });
+
+  final SessionPlan plan;
+  final String studentId;
+  final String studentName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Önerilen süre: ${plan.suggestedMinutes} dk · '
+          'Uyaran: ${plan.suggestedStimulus.label}',
+          style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 12),
+        if (plan.isEmpty)
+          const Text('Henüz öneri yok.'),
+        for (final item in plan.items) ...[
+          _PlanItemTile(
+            item: item,
+            studentId: studentId,
+            studentName: studentName,
+          ),
+          const SizedBox(height: 10),
+        ],
+        for (final note in plan.notes)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.info_outline,
+                  size: 18,
+                  color: LulunaColors.onSurfaceVariant,
+                ),
+                const SizedBox(width: 6),
+                Expanded(child: Text(note, style: text.bodySmall)),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _PlanItemTile extends ConsumerStatefulWidget {
+  const _PlanItemTile({
+    required this.item,
+    required this.studentId,
+    required this.studentName,
+  });
+
+  final SessionPlanItem item;
+  final String studentId;
+  final String studentName;
+
+  @override
+  ConsumerState<_PlanItemTile> createState() => _PlanItemTileState();
+}
+
+class _PlanItemTileState extends ConsumerState<_PlanItemTile> {
+  var _busy = false;
+  var _assigned = false;
+
+  String get _categoryTitle {
+    for (final c in HomeworkCatalog.categoriesFor(widget.item.area)) {
+      if (c.id == widget.item.category) return c.title;
+    }
+    return widget.item.category;
+  }
+
+  bool get _assignable =>
+      HomeworkCatalog.isQuestionSession(widget.item.area) &&
+      HomeworkCatalog.categoriesFor(widget.item.area)
+          .any((c) => c.id == widget.item.category);
+
+  Future<void> _assign() async {
+    setState(() => _busy = true);
+    final item = widget.item;
+    final teacherId = ref.read(authStateProvider)?.userId ?? 'demo-teacher-1';
+    final assignment = HomeworkAssignment(
+      id: _newId(),
+      teacherId: teacherId,
+      title: '${item.goal.label}: $_categoryTitle',
+      skill: item.area,
+      category: item.category,
+      difficulty: item.difficulty,
+      questionCount: 10,
+      studentIds: [widget.studentId],
+      createdAt: DateTime.now(),
+    );
+    await ref.read(assignmentRepositoryProvider).upsert(assignment);
+    await ref.read(assignmentCloudSyncProvider).push(assignment);
+    ref.read(assignmentRefreshProvider.notifier).bump();
+    await notifyHomeworkAssigned(read: ref.read, assignment: assignment);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _assigned = true;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${widget.studentName} için ödev atandı')),
+    );
+  }
+
+  static String _newId() {
+    final r = Random.secure();
+    String h(int n) =>
+        List.generate(n, (_) => r.nextInt(16).toRadixString(16)).join();
+    return '${h(8)}-${h(4)}-4${h(3)}-'
+        '${(8 + r.nextInt(4)).toRadixString(16)}${h(3)}-${h(12)}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final item = widget.item;
+    final text = Theme.of(context).textTheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: LulunaColors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${item.goal.label} · $_categoryTitle · ${item.difficulty.label}',
+              style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 4),
+            Text(item.reason, style: text.bodySmall),
+            if (_assignable) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: _busy || _assigned ? null : _assign,
+                  icon: Icon(
+                    _assigned ? Icons.check : Icons.assignment_outlined,
+                    size: 18,
+                  ),
+                  label: Text(_assigned ? 'Atandı' : 'Ödev Olarak Ata'),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

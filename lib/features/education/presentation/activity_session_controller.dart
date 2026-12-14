@@ -15,6 +15,7 @@ import '../../notifications/presentation/notification_providers.dart';
 import '../../language/data/language_categories.dart';
 import '../../language/data/language_question_generator.dart';
 import '../../mathematics/data/math_question_generator.dart';
+import '../../engine/presentation/engine_providers.dart';
 import '../data/activity_attempt_repository.dart';
 import '../data/curriculum_question_repository.dart';
 import '../data/student_skill_level_repository.dart';
@@ -205,6 +206,7 @@ class ActivitySessionNotifier extends Notifier<ActivitySessionState?> {
         studentId: studentId,
         questions: preset.map((q) => q.withShuffledChoices()).toList(),
       )..markQuestionStarted();
+      _startEngine(studentId, args, engine);
       state = ActivitySessionState(
         engine: engine,
         startedAt: DateTime.now(),
@@ -282,6 +284,7 @@ class ActivitySessionNotifier extends Notifier<ActivitySessionState?> {
       studentId: studentId,
       questions: questions,
     )..markQuestionStarted();
+    _startEngine(studentId, args, engine);
     state = ActivitySessionState(
       engine: engine,
       startedAt: DateTime.now(),
@@ -297,6 +300,13 @@ class ActivitySessionNotifier extends Notifier<ActivitySessionState?> {
     final engine = current.engine!;
     final eval = engine.submit(answer);
     await ref.read(activityAttemptRepositoryProvider).append(eval.attempt);
+    final live = ref.read(liveEngineProvider.notifier);
+    live.onAnswer(eval.attempt);
+    if (eval.finished) {
+      live.endSession(completed: true);
+    } else if (eval.correct) {
+      live.onQuestionShown(engine.current.id);
+    }
     if (eval.finished) {
       final result = engine.result();
       final event = ActivitySessionEvent.fromResult(
@@ -349,7 +359,29 @@ class ActivitySessionNotifier extends Notifier<ActivitySessionState?> {
     );
   }
 
-  void reset() => state = null;
+  void reset() {
+    // Oturum bitmeden çıkıldıysa motor bunu erken çıkış olarak kaydeder.
+    ref.read(liveEngineProvider.notifier).endSession(completed: false);
+    state = null;
+  }
+
+  /// LuLuna motorunu bu oturum için başlatır (olay kaydı + uyarlama).
+  void _startEngine(
+    String studentId,
+    ActivityLaunchArgs args,
+    ActivityEngine engine,
+  ) {
+    final live = ref.read(liveEngineProvider.notifier);
+    live.startSession(
+      studentId: studentId,
+      category: args.category,
+      skill: args.skill.name,
+      difficulty: args.difficulty.name,
+      history:
+          ref.read(activityAttemptRepositoryProvider).forStudent(studentId),
+    );
+    live.onQuestionShown(engine.current.id);
+  }
 }
 
 final activitySessionProvider =

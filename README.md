@@ -2,6 +2,8 @@
 
 Özel eğitim destekli öğrenme platformu (Flutter + Riverpod + Supabase).
 
+> **luluna-engine:** Bu depo, LulunaAPP kaynak kodu üzerine kurulan **LuLuna motoru** (davranış analitiği, uyaran uyarlaması, öğretmen göstergeleri ve seans önerisi) sürümüdür. Ayrıntılar: [`docs/MOTOR_FAZ1.md`](docs/MOTOR_FAZ1.md). Her gönderimde GitHub Actions testleri çalıştırır ve indirilebilir bir test APK'sı üretir.
+
 - **Öğrenci / Veli / Öğretmen** rolleri
 - Matematik, Türkçe, puzzle (+ mevcut: çizgi, boyama, günlük yaşam — MVP sonrası backlog)
 - AI içerik pipeline (mock-first), ödev, raporlar
