@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/app_features.dart';
 import '../core/env.dart';
+import '../features/engine/data/attempt_meta_store.dart';
 import '../features/family/data/student_invite_repository.dart';
 import 'models/auth_session.dart';
 import 'models/child_profile.dart';
@@ -133,9 +134,11 @@ final educationDemoRepositoryProvider = educationRepositoryProvider;
 final educationProgressSyncProvider = Provider<EducationProgressSync>((ref) {
   final client = ref.watch(supabaseClientProvider);
   if (client == null) return const NoopEducationProgressSync();
+  final meta = AttemptMetaStore(ref.watch(sharedPreferencesProvider));
   return SupabaseEducationProgressSync(
     client,
     ref.watch(sharedPreferencesProvider),
+    trialFields: meta.cloudFields,
   );
 });
 

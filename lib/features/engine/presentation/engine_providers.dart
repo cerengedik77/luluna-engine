@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/providers.dart';
 import '../../analytics/presentation/analytics_refresh.dart';
+import '../../consent/pilot_consent.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
+import '../data/attempt_meta_store.dart';
 import '../data/telemetry_repository.dart';
 import '../domain/adaptation_policy.dart';
 import '../domain/engine_stats.dart';
@@ -19,6 +21,10 @@ import '../domain/validation.dart';
 
 final telemetryRepositoryProvider = Provider<TelemetryRepository>((ref) {
   return TelemetryRepository(ref.watch(sharedPreferencesProvider));
+});
+
+final attemptMetaStoreProvider = Provider<AttemptMetaStore>((ref) {
+  return AttemptMetaStore(ref.watch(sharedPreferencesProvider));
 });
 
 /// Oturum sırasında motorun anlık durumu.
@@ -72,6 +78,7 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
   bool _hintForCurrent = false;
   int _waitMs = 0;
   String _category = '';
+  String _skill = '';
   final Map<String, int> _moduleTries = {};
   final Map<String, Set<String>> _moduleSeen = {};
 
@@ -79,6 +86,11 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
   LiveEngineState build() => const LiveEngineState();
 
   TelemetryRepository get _repo => ref.read(telemetryRepositoryProvider);
+
+  /// Veli gelişim takibine rıza vermediyse olaylar kaydedilmez; oturum içi
+  /// uyarlama yine bellekte çalışır.
+  bool get _behavioralAllowed =>
+      behavioralDataAllowed(ref.read(pilotConsentProvider));
 
   /// Oturum başında çağrılır. [history] çocuğun önceki denemeleri.
   void startSession({
@@ -101,6 +113,7 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
     _triesByQuestion.clear();
     _replaysForCurrent = 0;
     _category = category;
+    _skill = skill;
     final sessionId = 'es_${DateTime.now().microsecondsSinceEpoch}';
     state = LiveEngineState(
       active: true,
@@ -190,6 +203,9 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
         : _replaysForCurrent > 0
             ? PromptLevel.verbal
             : PromptLevel.independent;
+    unawaited(
+      ref.read(attemptMetaStoreProvider).put(attempt.id, prompt: prompt),
+    );
     final event = _record(
       TelemetryEventType.answer,
       questionId: qid,
@@ -222,6 +238,13 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
   /// cevaplarını aynı deneme formatında kaydeder. Oturum = modül + gün.
   void recordModuleAttempt(ActivityAttempt attempt) {
     if (attempt.studentId.isEmpty) return;
+    // Modül ekranı motor oturumu açtıysa cevap o oturumun parçasıdır.
+    if (state.active &&
+        state.studentId == attempt.studentId &&
+        _skill == attempt.skill) {
+      onAnswer(attempt);
+      return;
+    }
     final d = attempt.attemptedAt;
     final sessionId = 'mod_${attempt.skill}_${d.year}${d.month}${d.day}';
     final key = '$sessionId|${attempt.questionId}';
@@ -236,6 +259,10 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
     });
     final novel = tryIndex == 1 ? !seen.contains(attempt.questionId) : null;
     seen.add(attempt.questionId);
+    unawaited(ref
+        .read(attemptMetaStoreProvider)
+        .put(attempt.id, prompt: PromptLevel.independent));
+    if (!_behavioralAllowed) return;
     unawaited(_repo.record(TelemetryEvent(
       type: TelemetryEventType.answer,
       at: attempt.attemptedAt,
@@ -285,9 +312,11 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
     );
   }
 
-  /// Oturum bitince ya da çocuk erken çıkınca çağrılır.
-  void endSession({required bool completed}) {
+  /// Oturum bitince ya da çocuk erken çıkınca çağrılır. [sessionId]
+  /// verilirse yalnızca o oturum hâlâ etkinse kapatılır.
+  void endSession({required bool completed, String? sessionId}) {
     if (!state.active) return;
+    if (sessionId != null && sessionId != state.sessionId) return;
     _record(
       completed ? TelemetryEventType.sessionEnd : TelemetryEventType.earlyExit,
       data: {
@@ -350,7 +379,7 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
       questionId: questionId,
       data: data,
     );
-    unawaited(_repo.record(event));
+    if (_behavioralAllowed) unawaited(_repo.record(event));
     return event;
   }
 }

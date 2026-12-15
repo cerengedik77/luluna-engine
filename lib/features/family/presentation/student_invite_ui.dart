@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/theme.dart';
 import '../../../app/widgets/luluna_ui.dart';
 import '../../../core/auth_error_mapper.dart';
 import '../../../data/models/student_profile.dart';
+import '../../consent/pilot_consent.dart';
 import '../../../data/providers.dart';
 
 /// Veli panelinde öğretmenle paylaşılacak davet kodu.
@@ -102,6 +106,20 @@ class ParentInviteCodeCard extends ConsumerWidget {
                         const SizedBox(height: 10),
                         ElevatedButton.icon(
                           onPressed: () async {
+                            if (!teacherSharingAllowed(
+                              ref.read(pilotConsentProvider),
+                            )) {
+                              showLulunaSnack(
+                                context,
+                                message: 'Öğretmenle paylaşım için önce '
+                                    'Pilot Uygulama Rızası verin.',
+                                icon: Icons.info_outline_rounded,
+                              );
+                              unawaited(
+                                context.push('/onboarding/pilot-consent'),
+                              );
+                              return;
+                            }
                             final profile = ref.read(appStateProvider).profile;
                             if (profile != null) {
                               try {

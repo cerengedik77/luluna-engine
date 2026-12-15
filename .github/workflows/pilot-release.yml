@@ -1,0 +1,118 @@
+name: Pilot sürümü (Android)
+
+# Buluta bağlı, öğretmen girişi açık, imzalı Android sürümü üretir.
+# Gerekli GitHub Secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL, SUPABASE_ANON_KEY                 (zorunlu)
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+#   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD         (Play'e yüklemek için zorunlu)
+#   GOOGLE_WEB_CLIENT_ID                            (isteğe bağlı: Google ile giriş)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - name: Gerekli ayarları kontrol et
+        id: check
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::warning::SUPABASE_URL / SUPABASE_ANON_KEY secret'ları eklenmemiş; pilot sürümü derlenmedi."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::warning::İmza anahtarı secret'ları yok; sürüm test imzasıyla derlenecek (Play'e yüklenemez, yalnızca doğrudan kurulum)."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        if: steps.check.outputs.ready == 'true'
+        with:
+          channel: stable
+          flutter-version: 3.38.9
+          cache: true
+
+      - name: Pilot yapılandırması
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          cfg = {
+              "ENABLE_TEACHER": "true",
+              "SUPABASE_URL": os.environ["SUPABASE_URL"].strip(),
+              "SUPABASE_ANON_KEY": os.environ["SUPABASE_ANON_KEY"].strip(),
+              "GOOGLE_WEB_CLIENT_ID": os.environ.get("GOOGLE_WEB_CLIENT_ID", "").strip(),
+              "GOOGLE_IOS_CLIENT_ID": "",
+          }
+          os.makedirs("config", exist_ok=True)
+          with open("config/pilot.json", "w") as f:
+              json.dump(cfg, f)
+          EOF
+          sed -i '/^org.gradle.java.home/d' android/gradle.properties
+
+      - name: İmza anahtarı
+        if: steps.check.outputs.ready == 'true' && steps.check.outputs.signed == 'true'
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > android/app/upload-keystore.jks
+          {
+            echo "storeFile=upload-keystore.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+
+      - name: Derle (AAB + APK)
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          flutter pub get
+          BUILD_NUMBER=$((1000 + ${{ github.run_number }}))
+          flutter build appbundle --release \
+            --dart-define-from-file=config/pilot.json \
+            --build-number=$BUILD_NUMBER
+          flutter build apk --release \
+            --dart-define-from-file=config/pilot.json \
+            --build-number=$BUILD_NUMBER
+          mkdir -p dist
+          cp build/app/outputs/bundle/release/app-release.aab dist/luluna-pilot.aab
+          cp build/app/outputs/flutter-apk/app-release.apk dist/luluna-pilot.apk
+          echo "Sürüm kodu: $BUILD_NUMBER" > dist/SURUM.txt
+
+      - name: Gizli dosyaları temizle
+        if: always()
+        run: rm -f android/app/upload-keystore.jks android/key.properties config/pilot.json
+
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          name: luluna-pilot-android
+          path: dist/
+          retention-days: 30

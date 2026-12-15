@@ -38,10 +38,20 @@ class NoopEducationProgressSync implements EducationProgressSync {
 }
 
 class SupabaseEducationProgressSync implements EducationProgressSync {
-  SupabaseEducationProgressSync(this._client, this._prefs);
+  SupabaseEducationProgressSync(this._client, this._prefs, {this.trialFields});
 
   final SupabaseClient _client;
   final SharedPreferences _prefs;
+
+  /// Deneme formatı v2 alanları (skill_id, goal_id, prompt_level, context,
+  /// source). Bulutta migration 014 yoksa bir kez denenir, sonra atlanır.
+  final Map<String, Object?> Function(ActivityAttempt attempt)? trialFields;
+  static bool _v2Unsupported = false;
+
+  static bool _isMissingColumn(PostgrestException e) =>
+      e.code == 'PGRST204' ||
+      e.code == '42703' ||
+      e.message.toLowerCase().contains('column');
   final Map<String, String> _studentIdCache = {};
 
   static const _queueKey = 'education_progress_queue_v1';
@@ -150,11 +160,26 @@ class SupabaseEducationProgressSync implements EducationProgressSync {
       deviationScore: attempt.deviationScore,
       clientId: attempt.id.isEmpty ? null : attempt.id,
     );
-    await _upsertByClientId(
-      table: 'attempt_answers',
-      clientId: attempt.id,
-      body: body,
-    );
+    final extra = _v2Unsupported ? null : trialFields?.call(attempt);
+    try {
+      await _upsertByClientId(
+        table: 'attempt_answers',
+        clientId: attempt.id,
+        body: extra == null ? body : {...body, ...extra},
+      );
+    } on PostgrestException catch (e) {
+      if (extra == null || !_isMissingColumn(e)) rethrow;
+      _v2Unsupported = true;
+      debugPrint(
+        'attempt_answers v2 sütunları yok (migration 014 uygulanmamış): '
+        '${e.message}',
+      );
+      await _upsertByClientId(
+        table: 'attempt_answers',
+        clientId: attempt.id,
+        body: body,
+      );
+    }
     return true;
   }
 

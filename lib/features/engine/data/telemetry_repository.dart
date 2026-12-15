@@ -63,6 +63,14 @@ class TelemetryRepository {
     await _prefs.remove('$_prefix$studentId');
   }
 
+  /// Rıza geri çekildiğinde bu cihazdaki tüm olay kayıtlarını siler.
+  Future<void> clearAll() async {
+    _pending.clear();
+    for (final key in _prefs.getKeys().toList()) {
+      if (key.startsWith(_prefix)) await _prefs.remove(key);
+    }
+  }
+
   List<TelemetryEvent> _load(String studentId) {
     final raw = _prefs.getString('$_prefix$studentId');
     if (raw == null || raw.isEmpty) return const [];

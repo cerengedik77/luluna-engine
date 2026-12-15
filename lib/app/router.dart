@@ -33,6 +33,9 @@ import '../features/mathematics/data/math_categories.dart';
 import '../features/mathematics/presentation/math_hub_screen.dart';
 import '../features/memory/presentation/memory_hub_screen.dart';
 import '../features/onboarding/child_profile_screen.dart';
+import '../features/consent/pilot_consent.dart';
+import '../features/consent/pilot_consent_screen.dart';
+import '../features/engine/presentation/engine_module_scope.dart';
 import '../features/onboarding/kvkk_consent_screen.dart';
 import '../features/onboarding/permissions_intro_screen.dart';
 import '../features/onboarding/role_selection_screen.dart';
@@ -58,6 +61,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(welcomeGateProvider, (_, _) => refresh.value++);
   ref.listen(familySurfaceProvider, (_, _) => refresh.value++);
   ref.listen(passwordRecoveryProvider, (_, _) => refresh.value++);
+  ref.listen(pilotConsentProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
@@ -74,6 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final onForgotPassword = loc == '/auth/forgot-password';
       final onResetPassword = loc == '/auth/reset-password';
       final onConsent = loc == '/onboarding/consent';
+      final onPilotConsent = loc == '/onboarding/pilot-consent';
       final onRole = loc == '/onboarding/role';
       final onChildProfile = loc == '/onboarding/profile';
       final onPermissions = loc == '/onboarding/permissions';
@@ -140,6 +145,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         if (app.profile == null && !onChildProfile && !onRole && !onInfo) {
           return '/onboarding/profile';
         }
+        // Pilot: veli güncel rıza metnine karar vermeden devam edilmez.
+        if (app.profile != null &&
+            pilotConsentPending(ref.read(pilotConsentProvider))) {
+          if (onPilotConsent || onInfo) return null;
+          return '/onboarding/pilot-consent';
+        }
+        if (onPilotConsent) return null;
         final childSurface =
             ref.read(familySurfaceProvider) == FamilySurface.child;
         if (childSurface) {
@@ -255,6 +267,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/onboarding/profile',
         builder: (context, state) => const ChildProfileScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding/pilot-consent',
+        builder: (context, state) => const PilotConsentScreen(),
       ),
       GoRoute(
         path: '/onboarding/permissions',
@@ -380,13 +396,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/student/daily-life/aac',
-        builder: (context, state) => const AacBoardScreen(),
+        builder: (context, state) => const EngineModuleScope(
+          skill: SkillArea.communication,
+          category: 'aac',
+          child: AacBoardScreen(),
+        ),
       ),
       GoRoute(
         path: '/student/daily-life/:id',
         builder: (context, state) {
           final id = state.pathParameters['id'] ?? 'restaurant';
-          return ScenarioPlayScreen(scenarioId: id);
+          return EngineModuleScope(
+            skill: SkillArea.dailyLife,
+            category: 'scenario',
+            child: ScenarioPlayScreen(scenarioId: id),
+          );
         },
       ),
       GoRoute(
@@ -398,7 +422,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final n = int.tryParse(state.pathParameters['pieces'] ?? '') ?? 4;
           final pieces = n == 6 ? 6 : 4;
-          return PuzzlePlayScreen(pieceCount: pieces);
+          return EngineModuleScope(
+            skill: SkillArea.puzzle,
+            category: 'puzzle',
+            child: PuzzlePlayScreen(pieceCount: pieces),
+          );
         },
       ),
       GoRoute(
@@ -410,7 +438,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final name = state.pathParameters['kind'] ?? 'letter';
           final kind = TracingActivityKind.fromRoute(name);
-          return TracingPlayScreen(kind: kind);
+          return EngineModuleScope(
+            skill: SkillArea.tracing,
+            category: 'tracing',
+            child: TracingPlayScreen(kind: kind),
+          );
         },
       ),
       GoRoute(
@@ -421,8 +453,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/student/coloring/:figure',
         builder: (context, state) {
           final id = state.pathParameters['figure'] ?? 'daire';
-          return ColoringScreen(
-            figureIndex: CanvasPalette.indexForId(id),
+          return EngineModuleScope(
+            skill: SkillArea.coloring,
+            category: 'coloring',
+            child: ColoringScreen(
+              figureIndex: CanvasPalette.indexForId(id),
+            ),
           );
         },
       ),
@@ -436,7 +472,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           final tierName = state.pathParameters['tier'] ?? 'easy';
           final tier =
               SkillTier.values.asNameMap()[tierName] ?? SkillTier.easy;
-          return CategorizationPlayScreen(tier: tier);
+          return EngineModuleScope(
+            skill: SkillArea.visualPerception,
+            category: 'categorization',
+            child: CategorizationPlayScreen(tier: tier),
+          );
         },
       ),
       GoRoute(
@@ -452,9 +492,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final steps =
               int.tryParse(state.pathParameters['steps'] ?? '') ?? 3;
-          return CognitionPlayScreen(
-            activity: CognitionActivity.eventOrder,
-            eventSteps: steps == 4 ? 4 : 3,
+          return EngineModuleScope(
+            skill: SkillArea.visualPerception,
+            category: 'eventOrder',
+            child: CognitionPlayScreen(
+              activity: CognitionActivity.eventOrder,
+              eventSteps: steps == 4 ? 4 : 3,
+            ),
           );
         },
       ),
@@ -467,7 +511,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           }
           final activity = CognitionActivity.values.asNameMap()[name] ??
               CognitionActivity.pattern;
-          return CognitionPlayScreen(activity: activity);
+          return EngineModuleScope(
+            skill: SkillArea.visualPerception,
+            category: 'cognition',
+            child: CognitionPlayScreen(activity: activity),
+          );
         },
       ),
       GoRoute(
@@ -480,7 +528,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           final name = state.pathParameters['mode'] ?? 'match';
           final mode =
               MemoryMode.values.asNameMap()[name] ?? MemoryMode.match;
-          return MemoryPlayScreen(mode: mode);
+          return EngineModuleScope(
+            skill: SkillArea.visualPerception,
+            category: 'memory',
+            child: MemoryPlayScreen(mode: mode),
+          );
         },
       ),
       GoRoute(
@@ -493,7 +545,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           final name = state.pathParameters['module'] ?? 'pronunciation';
           final module = SocialSpeechModule.values.asNameMap()[name] ??
               SocialSpeechModule.pronunciation;
-          return SocialSpeechPlayScreen(module: module);
+          return EngineModuleScope(
+            skill: SkillArea.communication,
+            category: 'speech',
+            child: SocialSpeechPlayScreen(module: module),
+          );
         },
       ),
       GoRoute(

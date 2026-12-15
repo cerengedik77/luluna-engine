@@ -8,6 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../consent/pilot_consent.dart';
 import '../../../app/navigation.dart';
 import '../../../app/theme.dart';
 import '../../../app/widgets/education_hub_ui.dart';
@@ -629,6 +630,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     title: 'Öğretmen Davet Kodu',
                     icon: Icons.key_rounded,
                     onTap: () => showParentInviteCodeSheet(context: context),
+                  ),
+                if (pilotConsentRequired())
+                  _NavRow(
+                    title: 'Pilot Uygulama Rızası',
+                    icon: Icons.verified_user_outlined,
+                    onTap: () => context.push('/onboarding/pilot-consent'),
                   ),
               ],
               _ExpandRow(

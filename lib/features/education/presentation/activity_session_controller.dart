@@ -29,13 +29,13 @@ final activityAttemptRepositoryProvider =
   return ActivityAttemptRepository(
     ref.watch(sharedPreferencesProvider),
     onAppended: (attempt) async {
-      unawaited(ref.read(educationProgressSyncProvider).pushAttempt(attempt));
       final area = SkillArea.values.asNameMap()[attempt.skill];
       // Soru oturumu dışındaki modüller de ortak deneme formatına girer;
       // matematik ve Türkçe oturumları motora kendileri bildirir.
       if (area != SkillArea.mathematics && area != SkillArea.language) {
         ref.read(liveEngineProvider.notifier).recordModuleAttempt(attempt);
       }
+      unawaited(ref.read(educationProgressSyncProvider).pushAttempt(attempt));
       // Ödev yalnızca doğru tamamlamada bitsin — yanlış deneme kaydı ödevi kapatmasın.
       if (attempt.correct &&
           area != SkillArea.mathematics &&
@@ -304,9 +304,10 @@ class ActivitySessionNotifier extends Notifier<ActivitySessionState?> {
     }
     final engine = current.engine!;
     final eval = engine.submit(answer);
-    await ref.read(activityAttemptRepositoryProvider).append(eval.attempt);
+    // Motor önce görür: ipucu düzeyi buluta giden kayda eklenebilsin.
     final live = ref.read(liveEngineProvider.notifier);
     live.onAnswer(eval.attempt);
+    await ref.read(activityAttemptRepositoryProvider).append(eval.attempt);
     if (eval.finished) {
       live.endSession(completed: true);
     } else if (eval.correct) {
