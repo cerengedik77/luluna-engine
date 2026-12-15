@@ -92,10 +92,12 @@ class _EmptyHomework extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    // Kısa ekranlarda (yatay telefon, küçük tablet penceresi) taşmasın.
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(32, 16, 32, 40),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const EducationModuleIcon(

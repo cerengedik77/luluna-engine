@@ -43,7 +43,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Luluna’ya Hoş Geldiniz'), findsOneWidget);
+    expect(find.text('LuLuna’ya Hoş Geldiniz'), findsOneWidget);
     expect(find.text('Devam'), findsOneWidget);
 
     await tester.tap(find.text('Devam'));

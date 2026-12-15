@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:luluna/features/daily_life/data/scenario_catalog.dart';
@@ -19,10 +18,12 @@ void main() {
       expect(again.steps.first.type, ScenarioStepType.npcSpeak);
     });
 
-    test('assets/scenarios/restaurant.json yüklenir', () async {
-      final raw =
-          await rootBundle.loadString('assets/scenarios/restaurant.json');
-      final map = jsonDecode(raw) as Map<String, dynamic>;
+    // Senaryolar artık uygulama içi katalogda (ScenarioCatalog); ayrı JSON
+    // dosyası kaldırıldı. Katalogdaki restoran senaryosu JSON'a dönüşüp geri
+    // okunabilmeli ve ödeme adımını içermeli.
+    test('restoran senaryosu JSON olarak yüklenir', () async {
+      final map = jsonDecode(jsonEncode(ScenarioCatalog.restaurant.toMap()))
+          as Map<String, dynamic>;
       final s = DailyLifeScenario.fromMap(map);
       expect(s.id, 'restaurant');
       expect(s.steps.any((e) => e.type == ScenarioStepType.paymentChoice), isTrue);

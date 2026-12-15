@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/models/skill_level.dart';
 import '../../../data/providers.dart';
+import '../../education/presentation/activity_session_controller.dart';
 import 'calm_break_overlay.dart';
 import 'engine_providers.dart';
 import 'telemetry_capture.dart';

@@ -66,7 +66,8 @@ jobs:
       # raporlanır ama APK üretimini durdurmaz.
       - name: Tüm testler (bilgi amaçlı)
         continue-on-error: true
-        run: flutter test
+        # Eski arayüz testleri geliştirme ayarlarıyla (öğretmen girişi açık) yazılmış.
+        run: flutter test --dart-define=ENABLE_TEACHER=true
 
       # gradle.properties içindeki Windows'a özel Java yolu (geliştirici
       # bilgisayarı için) CI'da kaldırılır; depodaki dosya değişmez.
