@@ -63,9 +63,10 @@ class SupabaseAssignmentCloudSync implements AssignmentCloudSync {
         'question_count': assignment.questionCount,
         'due_at': assignment.dueAt?.toIso8601String(),
         'created_at': assignment.createdAt.toIso8601String(),
-        'embedded_questions': assignment.hasCustomQuestions
-            ? [for (final q in assignment.customQuestions) q.toMap()]
-            : null,
+        // Sütun boş olamaz: hazır içerikte boş liste.
+        'embedded_questions': [
+          for (final q in assignment.customQuestions) q.toMap(),
+        ],
       });
       for (final sid in assignment.studentIds.where(_isUuid)) {
         await _client.from('assignment_students').upsert({
@@ -154,7 +155,8 @@ class SupabaseAssignmentCloudSync implements AssignmentCloudSync {
         for (final l in links)
           if (l['status'] == 'completed') l['student_id']?.toString() ?? '',
       ]..removeWhere((e) => e.isEmpty),
-      if (r['embedded_questions'] is List)
+      if (r['embedded_questions'] is List &&
+          (r['embedded_questions'] as List).isNotEmpty)
         'customQuestions': r['embedded_questions'],
     });
   }
