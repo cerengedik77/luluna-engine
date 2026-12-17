@@ -13,6 +13,7 @@ import '../../../data/providers.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
 import '../domain/tracing_analyzer.dart';
+import '../../../data/models/family_linking.dart';
 
 class TracingHubScreen extends StatelessWidget {
   const TracingHubScreen({super.key});
@@ -170,7 +171,7 @@ class _TracingPlayScreenState extends ConsumerState<TracingPlayScreen> {
   Future<void> _record(PathTracingResult result) async {
     final profile = ref.read(currentStudentProfileProvider).asData?.value;
     final studentId =
-        profile?.id ?? ref.read(authStateProvider)?.userId ?? 'demo-student';
+        profile?.id ?? FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId);
     final now = DateTime.now();
     final attempt = ActivityAttempt(
       id: 'trace_${now.millisecondsSinceEpoch}',

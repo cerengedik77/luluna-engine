@@ -16,6 +16,7 @@ import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
 import '../../placement/presentation/tier_gate.dart';
 import '../data/categorization_catalog.dart';
+import '../../../data/models/family_linking.dart';
 
 class CategorizationHubScreen extends ConsumerWidget {
   const CategorizationHubScreen({super.key});
@@ -129,7 +130,7 @@ class _CategorizationPlayScreenState
     if (ok) _recorded = true;
     final profile = ref.read(currentStudentProfileProvider).asData?.value;
     final studentId =
-        profile?.id ?? ref.read(authStateProvider)?.userId ?? 'demo-student';
+        profile?.id ?? FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId);
     final now = DateTime.now();
     await ref.read(activityAttemptRepositoryProvider).append(
           ActivityAttempt(

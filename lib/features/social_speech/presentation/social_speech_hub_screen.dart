@@ -12,6 +12,7 @@ import '../../dialogue/presentation/dialogue_runner_widget.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
 import '../data/social_dialogue_catalog.dart';
+import '../../../data/models/family_linking.dart';
 
 final speechRecognitionProvider = Provider<SpeechRecognitionService>((ref) {
   return PlatformSpeechRecognitionService(
@@ -85,7 +86,7 @@ class _SocialSpeechPlayScreenState
   }) async {
     final profile = ref.read(currentStudentProfileProvider).asData?.value;
     final studentId =
-        profile?.id ?? ref.read(authStateProvider)?.userId ?? 'demo-student';
+        profile?.id ?? FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId);
     final now = DateTime.now();
     await ref.read(activityAttemptRepositoryProvider).append(
           ActivityAttempt(

@@ -270,7 +270,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/onboarding/profile',
-        builder: (context, state) => const ChildProfileScreen(),
+        builder: (context, state) => ChildProfileScreen(
+          initialName: state.uri.queryParameters['name'],
+        ),
       ),
       GoRoute(
         path: '/onboarding/pilot-consent',

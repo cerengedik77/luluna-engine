@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/env.dart';
 import '../models/education_question.dart';
+import '../models/family_linking.dart';
 import '../models/skill_level.dart';
 import '../models/student_profile.dart';
 import '../../features/education/domain/question_selection.dart';
@@ -29,24 +30,29 @@ class SupabaseEducationRepository implements EducationRepository {
   static bool _isUuid(String id) => _uuidRe.hasMatch(id);
 
   Future<String?> _resolveStudentUuid(String studentId) async {
-    if (!_isUuid(studentId)) return null;
+    final split = FamilyLinking.splitRecordId(studentId);
+    if (!_isUuid(split.profileId)) return null;
     final cached = _studentUuidCache[studentId];
     if (cached != null) return cached;
     try {
-      final byId = await _client
-          .from('students')
-          .select('id')
-          .eq('id', studentId)
-          .maybeSingle();
-      if (byId != null && byId['id'] != null) {
-        final id = byId['id'].toString();
-        _studentUuidCache[studentId] = id;
-        return id;
+      if (split.childKey.isEmpty) {
+        final byId = await _client
+            .from('students')
+            .select('id')
+            .eq('id', studentId)
+            .maybeSingle();
+        if (byId != null && byId['id'] != null) {
+          final id = byId['id'].toString();
+          _studentUuidCache[studentId] = id;
+          return id;
+        }
       }
       final byProfile = await _client
           .from('students')
           .select('id')
-          .eq('profile_id', studentId)
+          .eq('profile_id', split.profileId)
+          .eq('child_key', split.childKey)
+          .limit(1)
           .maybeSingle();
       if (byProfile != null && byProfile['id'] != null) {
         final id = byProfile['id'].toString();
@@ -61,12 +67,15 @@ class SupabaseEducationRepository implements EducationRepository {
 
   @override
   Future<StudentProfile?> studentByUserId(String userId) async {
-    if (userId.isEmpty || !_isUuid(userId)) return null;
+    final split = FamilyLinking.splitRecordId(userId);
+    if (userId.isEmpty || !_isUuid(split.profileId)) return null;
     try {
       final row = await _client
           .from('students')
           .select(_studentSelect)
-          .eq('profile_id', userId)
+          .eq('profile_id', split.profileId)
+          .eq('child_key', split.childKey)
+          .limit(1)
           .maybeSingle();
       if (row == null) return null;
       return EducationRowMapper.studentFromRow(

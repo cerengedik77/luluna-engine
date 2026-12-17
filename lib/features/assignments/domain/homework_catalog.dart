@@ -49,6 +49,52 @@ abstract final class HomeworkCatalog {
     };
   }
 
+  /// Bir modül denemesinin kategorisini, ödevde seçilen kategoriye çevirir
+  /// (ör. hafıza oyunundaki 'match' denemesi 'memory' ödevini karşılar).
+  static String hubOf(String category) {
+    final c = category.toLowerCase();
+    if (c == 'match' || c == 'flash' || c.contains('memory')) return 'memory';
+    if (const {
+          'patterncomplete',
+          'oddone',
+          'eventorder',
+          'dataread',
+          'tally',
+          'cognition',
+        }.contains(c)) {
+      return 'cognition';
+    }
+    if (c.contains('categor')) return 'categorization';
+    if (const {'pronunciation', 'communication', 'emotion', 'speech', 'social'}
+        .contains(c)) {
+      return 'speech';
+    }
+    if (c.startsWith('routine') || c.contains('scenario')) return 'scenario';
+    if (c.contains('aac')) return 'aac';
+    return category;
+  }
+
+  /// Bu deneme bu ödevin alanına mı ait?
+  static bool attemptFits({
+    required SkillArea assignedSkill,
+    required String assignedCategory,
+    required String attemptSkill,
+    required String attemptCategory,
+  }) {
+    if (assignedCategory.isNotEmpty &&
+        (attemptCategory == assignedCategory ||
+            hubOf(attemptCategory) == assignedCategory)) {
+      return true;
+    }
+    if (attemptSkill == assignedSkill.name) {
+      // Aynı alanda tek kategori varsa ya da kategori belirtilmemişse yeter.
+      return assignedCategory.isEmpty ||
+          categoriesFor(assignedSkill).length <= 1 ||
+          assignedCategory == attemptSkill;
+    }
+    return false;
+  }
+
   static String? studentRoute({
     required SkillArea skill,
     required String category,

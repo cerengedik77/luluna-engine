@@ -14,10 +14,11 @@ import '../../analytics/presentation/analytics_refresh.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
 import '../domain/placement.dart';
+import '../../../data/models/family_linking.dart';
 
 /// Oyunların kullandığı öğrenci kimliği (profil varsa profil, yoksa oturum).
 final placementStudentIdProvider = Provider.autoDispose<String>((ref) {
-  final authId = ref.watch(authStateProvider)?.userId ?? 'demo-student';
+  final authId = FamilyLinking.childIdFor(ref.watch(authStateProvider)?.userId);
   final profileId = ref.watch(currentStudentProfileProvider).asData?.value?.id;
   return (profileId != null && profileId.isNotEmpty) ? profileId : authId;
 });

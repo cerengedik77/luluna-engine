@@ -16,6 +16,7 @@ import '../../../data/providers.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
 import '../../placement/presentation/tier_gate.dart';
+import '../../../data/models/family_linking.dart';
 
 enum MemoryMode {
   match('Kart Eşleştirme'),
@@ -177,7 +178,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     }
     final profile = ref.read(currentStudentProfileProvider).asData?.value;
     final studentId =
-        profile?.id ?? ref.read(authStateProvider)?.userId ?? 'demo-student';
+        profile?.id ?? FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId);
     final now = DateTime.now();
     await ref.read(activityAttemptRepositoryProvider).append(
           ActivityAttempt(

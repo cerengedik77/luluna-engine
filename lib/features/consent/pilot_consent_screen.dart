@@ -6,6 +6,7 @@ import '../../app/theme.dart';
 import '../../app/widgets/luluna_ui.dart';
 import '../../core/env.dart';
 import '../engine/presentation/engine_providers.dart';
+import 'kvkk_text.dart';
 import 'pilot_consent.dart';
 
 /// Pilot uygulaması ve gelişim motoru için velinin açık rıza ekranı.
@@ -96,7 +97,8 @@ class _PilotConsentScreenState extends ConsumerState<PilotConsentScreen> {
               style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 10),
-            point('Veri sorumlusu', 'LuLuna. İletişim ve tam metin: '
+            point('Veri sorumlusu', 'LuLuna (pilot aşamasındaki girişim). '
+                'İletişim: ${KvkkText.contactEmail}. Tam metin: '
                 '${Env.privacyPolicyUrl}'),
             point(
               'İşlenen veriler',
@@ -112,7 +114,8 @@ class _PilotConsentScreenState extends ConsumerState<PilotConsentScreen> {
             point(
               'Saklama',
               'Dokunma ve duraksama kayıtları yalnızca bu cihazda tutulur. '
-                  'Cevaplar ve özet göstergeler şifreli bulut sunucusunda saklanır.',
+                  'Cevaplar ve göstergeler Almanya’daki (Frankfurt, AB) Supabase '
+                  'sunucularında şifreli saklanır; hesabınızı silince silinir.',
             ),
             point(
               'Aktarım',
@@ -123,7 +126,10 @@ class _PilotConsentScreenState extends ConsumerState<PilotConsentScreen> {
             point(
               'Haklarınız',
               'KVKK 11. madde kapsamında verilere erişme, düzeltme, silme ve '
-                  'rızanızı geri çekme hakkınız vardır.',
+                  'rızanızı geri çekme hakkınız vardır. Gelişim takibi ya da '
+                  'öğretmenle paylaşım kapalıysa yeni cevaplar buluta '
+                  'gönderilmez, yalnızca bu cihazda kalır. Daha önce '
+                  'kaydedilenlerin silinmesini ayrıca isteyebilirsiniz.',
             ),
             const SizedBox(height: 8),
             const Divider(),

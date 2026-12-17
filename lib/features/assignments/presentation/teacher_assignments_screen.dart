@@ -29,6 +29,7 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final list = ref.watch(teacherAssignmentsProvider);
+    ref.watch(teacherCloudRefreshProvider);
     final textTheme = Theme.of(context).textTheme;
 
     return EducationChromeScaffold(

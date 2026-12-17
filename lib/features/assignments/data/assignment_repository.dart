@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/models/skill_level.dart';
 import '../domain/assignment_models.dart';
+import '../domain/homework_catalog.dart';
 
 class AssignmentRepository {
   AssignmentRepository(this._prefs);
@@ -146,12 +147,47 @@ class AssignmentRepository {
   }
 
   /// Belirli bir ödevi bu öğrenci için tamamlandı işaretler.
-  Future<void> markCompletedById(String id, String studentId) async {
+  /// [aliases]: aynı çocuğun diğer kimlikleri (veli oturumu, bulut kaydı).
+  Future<bool> markCompletedById(
+    String id,
+    String studentId, {
+    Set<String> aliases = const {},
+  }) async {
     final all = [...loadAll()];
     final i = all.indexWhere((e) => e.id == id);
-    if (i < 0) return;
-    _stampCompleted(all, i, studentId);
+    if (i < 0) return false;
+    _stampCompleted(all, i, {studentId, ...aliases});
     await saveAll(all);
+    return true;
+  }
+
+  /// Buluttan gelen durumla birleştirir: yeni ödevleri ekler, tamamlanan
+  /// öğrencileri işler. Cihazdaki tamamlanma kaydı silinmez.
+  Future<bool> mergeRemote(List<HomeworkAssignment> remote) async {
+    if (remote.isEmpty) return false;
+    final all = [...loadAll()];
+    var changed = false;
+    for (final r in remote) {
+      final i = all.indexWhere((e) => e.id == r.id);
+      if (i < 0) {
+        all.insert(0, r);
+        changed = true;
+        continue;
+      }
+      final local = all[i];
+      final done = {...local.completedStudentIds, ...r.completedStudentIds};
+      final ids = {...local.studentIds, ...r.studentIds};
+      if (done.length != local.completedStudentIds.length ||
+          ids.length != local.studentIds.length) {
+        all[i] = local.copyWith(
+          completedStudentIds: done.toList(),
+          studentIds: ids.toList(),
+        );
+        changed = true;
+      }
+    }
+    if (changed) await saveAll(all);
+    return changed;
   }
 
   Future<void> delete(String id) async {
@@ -175,65 +211,87 @@ class AssignmentRepository {
         studentId,
       ).where((e) => !e.isCompletedBy(studentId)).toList();
 
-  /// Oturum bitince eşleşen açık ödevleri tamamlandı işaretle.
+  static bool _assignedToAny(HomeworkAssignment a, Set<String> ids) =>
+      ids.any((id) => id.isNotEmpty && a.isAssignedTo(id));
+
+  static bool _completedByAny(HomeworkAssignment a, Set<String> ids) =>
+      ids.any((id) => id.isNotEmpty && a.isCompletedBy(id));
+
+  /// Soru oturumu bitince eşleşen açık ödevleri tamamlandı işaretle.
+  /// Soru bankası ödevdeki sayıdan az soru verebildiği için oturumun
+  /// bitmesi yeterlidir; sayı şartı aranmaz.
   Future<List<String>> markCompletedMatching({
     required String studentId,
     required String skillName,
     required String category,
     required String difficulty,
     required int questionCount,
+    Set<String> aliases = const {},
   }) async {
+    final ids = {studentId, ...aliases};
     final all = [...loadAll()];
     final completedIds = <String>[];
     for (var i = 0; i < all.length; i++) {
       final a = all[i];
-      if (!a.isAssignedTo(studentId) || a.isCompletedBy(studentId)) continue;
+      if (a.hasCustomQuestions) continue;
+      if (!_assignedToAny(a, ids) || _completedByAny(a, ids)) continue;
       if (a.skill.name != skillName) continue;
       if (a.category != category) continue;
       if (a.difficulty.name != difficulty) continue;
-      if (a.questionCount > 1 && questionCount < a.questionCount) continue;
-      _stampCompleted(all, i, studentId);
+      _stampCompleted(all, i, ids);
       completedIds.add(a.id);
     }
     if (completedIds.isNotEmpty) await saveAll(all);
     return completedIds;
   }
 
-  /// Soru dışı etkinlik ödevi: aynı beceri + kategori (veya hub id) yeter.
+  /// Soru dışı etkinlik ödevi: aynı alan ve kategori (veya modül) yeter.
   Future<List<String>> markCompletedBySkill({
     required String studentId,
     required String skillName,
     String? category,
+    Set<String> aliases = const {},
   }) async {
+    final ids = {studentId, ...aliases};
     final all = [...loadAll()];
     final completedIds = <String>[];
     for (var i = 0; i < all.length; i++) {
       final a = all[i];
-      if (!a.isAssignedTo(studentId) || a.isCompletedBy(studentId)) continue;
-      if (a.skill.name != skillName) continue;
-      if (category != null &&
-          a.category.isNotEmpty &&
-          a.category != category &&
-          a.category != skillName) {
+      if (a.hasCustomQuestions) continue;
+      if (HomeworkCatalog.isQuestionSession(a.skill)) continue;
+      if (!_assignedToAny(a, ids) || _completedByAny(a, ids)) continue;
+      if (!HomeworkCatalog.attemptFits(
+        assignedSkill: a.skill,
+        assignedCategory: a.category,
+        attemptSkill: skillName,
+        attemptCategory: category ?? '',
+      )) {
         continue;
       }
-      _stampCompleted(all, i, studentId);
+      _stampCompleted(all, i, ids);
       completedIds.add(a.id);
     }
     if (completedIds.isNotEmpty) await saveAll(all);
     return completedIds;
   }
 
+  /// Çocuğun bütün kimliklerini ve ödevde kayıtlı olan karşılığını işler;
+  /// böylece hem çocuk hem öğretmen ekranı ödevi tamamlandı görür.
   void _stampCompleted(
     List<HomeworkAssignment> all,
     int i,
-    String studentId,
+    Set<String> ids,
   ) {
     final a = all[i];
+    final clean = ids.where((e) => e.isNotEmpty).toSet();
     final nextCompleted = {
       ...a.completedStudentIds,
-      studentId,
-      ...a.studentIds.where((id) => id.startsWith('demo-student')),
+      ...clean,
+      ...a.studentIds.where(
+        (sid) =>
+            sid.startsWith('demo-student') ||
+            clean.any((id) => AssignmentMatching.isForStudent(id, [sid])),
+      ),
     }.toList();
     all[i] = a.copyWith(completedStudentIds: nextCompleted);
   }

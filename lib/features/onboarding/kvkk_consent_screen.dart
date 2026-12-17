@@ -8,6 +8,7 @@ import '../../app/widgets/luluna_ui.dart';
 import '../../core/auth_error_mapper.dart';
 import '../../data/models/auth_session.dart';
 import '../../data/providers.dart';
+import '../consent/kvkk_text.dart';
 
 /// İlk giriş sonrası KVKK / aydınlatma açık rızası (bir kez).
 class KvkkConsentScreen extends ConsumerStatefulWidget {
@@ -19,13 +20,17 @@ class KvkkConsentScreen extends ConsumerStatefulWidget {
 
 class _KvkkConsentScreenState extends ConsumerState<KvkkConsentScreen> {
   var _accepted = false;
+  var _health = false;
+  var _transfer = false;
+  var _mic = false;
   var _busy = false;
-  var _textExpanded = false;
+  var _textExpanded = true;
   String? _error;
 
   Future<void> _continue() async {
-    if (!_accepted) {
-      setState(() => _error = 'Devam etmek için onay kutusunu işaretleyin.');
+    if (!_accepted || !_health || !_transfer) {
+      setState(() => _error =
+          'Devam etmek için ilk üç kutuyu işaretleyin. Mikrofon isteğe bağlıdır.');
       return;
     }
     setState(() {
@@ -36,8 +41,8 @@ class _KvkkConsentScreenState extends ConsumerState<KvkkConsentScreen> {
       final kvkk = KvkkConsent(
         privacyNotice: true,
         dataProcessing: true,
-        healthData: true,
-        micCamera: true,
+        healthData: _health,
+        micCamera: _mic,
         consentedAt: DateTime.now(),
       );
       await ref.read(authStateProvider.notifier).updateKvkk(kvkk);
@@ -52,7 +57,7 @@ class _KvkkConsentScreenState extends ConsumerState<KvkkConsentScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final canSubmit = _accepted && !_busy;
+    final canSubmit = _accepted && _health && _transfer && !_busy;
 
     return EducationChromeScaffold(
       title: 'Açık Rıza',
@@ -89,53 +94,25 @@ class _KvkkConsentScreenState extends ConsumerState<KvkkConsentScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              LulunaCard(
-                elevated: false,
-                padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Checkbox(
-                      value: _accepted,
-                      onChanged: (v) => setState(() => _accepted = v ?? false),
-                      activeColor: LulunaColors.button,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 8, bottom: 6),
-                        child: RichText(
-                          text: TextSpan(
-                            style: textTheme.bodyMedium?.copyWith(
-                              fontSize: 13,
-                              height: 1.4,
-                              color: const Color(0xFF334155),
-                            ),
-                            children: const [
-                              TextSpan(
-                                text: 'Aydınlatma metnini okudum / okuma fırsatım oldu. ',
-                                style: TextStyle(fontWeight: FontWeight.w700),
-                              ),
-                              TextSpan(
-                                text: 'Hesap, profil, ilerleme ve (izin verirsem) mikrofon verilerimin öğrenme için işlenmesine ',
-                              ),
-                              TextSpan(
-                                text: 'açık rıza veriyorum.',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF253974),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+              _ConsentTick(
+                value: _accepted,
+                text: KvkkText.noticeAck,
+                onChanged: (v) => setState(() => _accepted = v),
+              ),
+              _ConsentTick(
+                value: _health,
+                text: KvkkText.healthConsent,
+                onChanged: (v) => setState(() => _health = v),
+              ),
+              _ConsentTick(
+                value: _transfer,
+                text: KvkkText.transferConsent,
+                onChanged: (v) => setState(() => _transfer = v),
+              ),
+              _ConsentTick(
+                value: _mic,
+                text: KvkkText.micConsent,
+                onChanged: (v) => setState(() => _mic = v),
               ),
               if (_error != null) ...[
                 const SizedBox(height: 8),
@@ -324,33 +301,38 @@ class _KvkkConsentScreenState extends ConsumerState<KvkkConsentScreen> {
 
                 // Özet maddeler
                 const _BulletPoint(
-                  title: 'Öğrenci Gelişim Takibi',
+                  title: 'Ne kaydediliyor',
                   description:
-                      'Özel eğitim programı kapsamındaki bireysel ilerleme, etkinlik performansları ve rozet kayıtları güvenle tutulur.',
+                      'Hesap bilgileri, çocuk profili ve etkinliklerdeki cevaplar '
+                      '(doğru/yanlış, süre, ipucu). Uygulama tanı koymaz.',
                 ),
                 const SizedBox(height: 12),
                 const _BulletPoint(
-                  title: 'Mikrofon ve Ses İzni',
+                  title: 'Kim görüyor',
                   description:
-                      'Yalnızca telaffuz, dil terapisi ve konuşma egzersizlerinde anlık geri bildirim için kullanılır; ham ses kaydı depolanmaz.',
+                      'Siz ve davet kodunu verdiğiniz öğretmen. Reklam veya satış '
+                      'için kullanılmaz.',
                 ),
                 const SizedBox(height: 12),
                 const _BulletPoint(
-                  title: 'Üçüncü Taraflar',
+                  title: 'Nerede saklanıyor',
                   description:
-                      'Bilgileriniz asla ticari reklam, pazarlama amacıyla üçüncü şahıs veya kurumlarla paylaşılmaz.',
+                      'Almanya’daki (Frankfurt, AB) Supabase sunucularında, şifreli. '
+                      'Bu yurt dışına aktarımdır; açık rızanızı istiyoruz.',
                 ),
                 const SizedBox(height: 12),
                 const _BulletPoint(
-                  title: 'Veri Güvenliği ve Saklama',
+                  title: 'Mikrofon',
                   description:
-                      'Tüm verileriniz şifreli bulut altyapısında barındırılır. Dilediğiniz zaman profilinizden verilerinizin silinmesini talep edebilirsiniz.',
+                      'İsteğe bağlı. Ses tanımayı telefonun kendi hizmeti yapar '
+                      '(Google/Apple); LuLuna ses kaydı saklamaz.',
                 ),
                 const SizedBox(height: 12),
                 const _BulletPoint(
-                  title: 'Pedagojik İçerik Uyarlaması',
+                  title: 'Haklarınız',
                   description:
-                      'Sunulan etkinlikler tamamen çocuğun gelişim seviyesine uyarlanır; veriler harici ticari amaçlarla kullanılmaz.',
+                      'Verilerinizi görebilir, düzeltebilir, sildirebilir ve '
+                      'rızanızı geri çekebilirsiniz: ${KvkkText.contactEmail}',
                 ),
 
                 // Genişletildiğinde tam hukuki aydınlatma metni
@@ -449,31 +431,58 @@ class _KvkkFullLegalText extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('1. Veri Sorumlusunun Kimliği', style: headingStyle),
-        const SizedBox(height: 4),
-        Text(
-          'LuLuna olarak, 6698 sayılı KVKK kapsamında kişisel verileriniz veri sorumlusu '
-          'sıfatıyla işlenmektedir. Amacımız, özel eğitime gereksinim duyan bireyler için '
-          'öğrenme süreçlerini şeffaf, güvenli ve pedagojik olarak sunmaktır.',
-          style: bodyStyle,
-        ),
-        const SizedBox(height: 10),
-        Text('2. İşlenen Veriler ve Amaçları', style: headingStyle),
-        const SizedBox(height: 4),
-        Text(
-          'Hesap bilgileri, çocuk profil tercihleri, öğrenme modu, başarı yüzdeleri ve '
-          'yalnızca izin verilen egzersizlerde anlık telaffuz doğrulaması için mikrofon verisi işlenir.',
-          style: bodyStyle,
-        ),
-        const SizedBox(height: 10),
-        Text('3. Veri Güvenliği ve Haklarınız', style: headingStyle),
-        const SizedBox(height: 4),
-        Text(
-          'Verileriniz güvenli sunucularda tutulur; KVKK m.11 kapsamındaki tüm haklarınızı '
-          'Profil sayfasındaki Hesap ve Veri menüsünden ya da iletisim.luluna@gmail.com adresinden kullanabilirsiniz.',
-          style: bodyStyle,
-        ),
+        for (final (title, body) in KvkkText.sections) ...[
+          Text(title, style: headingStyle),
+          const SizedBox(height: 4),
+          Text(body, style: bodyStyle),
+          const SizedBox(height: 10),
+        ],
+        Text('Metin sürümü: ${KvkkText.version}', style: bodyStyle),
       ],
+    );
+  }
+}
+
+/// Tek bir onay satırı.
+class _ConsentTick extends StatelessWidget {
+  const _ConsentTick({
+    required this.value,
+    required this.text,
+    required this.onChanged,
+  });
+
+  final bool value;
+  final String text;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => onChanged(!value),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Checkbox(
+            value: value,
+            onChanged: (v) => onChanged(v ?? false),
+            activeColor: LulunaColors.button,
+            visualDensity: VisualDensity.compact,
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 10, bottom: 6),
+              child: Text(
+                text,
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  height: 1.35,
+                  color: Color(0xFF334155),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

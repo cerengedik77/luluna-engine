@@ -19,6 +19,7 @@ import '../data/puzzle_catalog.dart';
 import '../domain/puzzle_board.dart';
 import '../domain/puzzle_jigsaw.dart';
 import 'puzzle_widgets.dart';
+import '../../../data/models/family_linking.dart';
 
 class PuzzleHubScreen extends ConsumerWidget {
   const PuzzleHubScreen({super.key});
@@ -177,7 +178,7 @@ class _PuzzlePlayScreenState extends ConsumerState<PuzzlePlayScreen> {
   }) async {
     final profile = ref.read(currentStudentProfileProvider).asData?.value;
     final studentId =
-        profile?.id ?? ref.read(authStateProvider)?.userId ?? 'demo-student';
+        profile?.id ?? FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId);
     final now = DateTime.now();
     final attempt = ActivityAttempt(
       id: 'puzzle_${now.millisecondsSinceEpoch}',

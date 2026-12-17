@@ -15,6 +15,7 @@ import '../../family/presentation/family_pin_sheet.dart';
 import '../../family/presentation/family_session_providers.dart';
 import '../../placement/presentation/placement_screen.dart';
 import 'student_modules_grid.dart';
+import '../../../data/models/family_linking.dart';
 
 /// Öğrenci ana ekranı — ödevler + öğrenme modülleri.
 class StudentHomeScreen extends ConsumerWidget {
@@ -24,6 +25,7 @@ class StudentHomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authStateProvider);
     final app = ref.watch(appStateProvider);
+    ref.watch(homeworkCloudPullProvider);
     final accessibility = ref.watch(educationAccessibilityProvider);
     final profileAsync = ref.watch(currentStudentProfileProvider);
     final openHomework = ref.watch(studentOpenAssignmentsProvider);
@@ -168,7 +170,7 @@ class StudentHomeScreen extends ConsumerWidget {
   ({int count}) _todayProgress(WidgetRef ref) {
     ref.watch(analyticsRefreshProvider);
     ref.watch(skillLevelRefreshProvider);
-    final authId = ref.watch(authStateProvider)?.userId ?? '';
+    final authId = FamilyLinking.childIdFor(ref.watch(authStateProvider)?.userId, fallback: '');
     final profileId =
         ref.watch(currentStudentProfileProvider).asData?.value?.id ?? '';
     final now = DateTime.now();

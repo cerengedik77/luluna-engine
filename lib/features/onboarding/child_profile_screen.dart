@@ -13,7 +13,10 @@ import '../../data/repositories/family_session_repository.dart';
 import '../family/presentation/family_session_providers.dart';
 
 class ChildProfileScreen extends ConsumerStatefulWidget {
-  const ChildProfileScreen({super.key});
+  const ChildProfileScreen({super.key, this.initialName});
+
+  /// Yeni çocuk eklenirken velinin yazdığı ad.
+  final String? initialName;
 
   @override
   ConsumerState<ChildProfileScreen> createState() =>
@@ -115,7 +118,8 @@ class _ChildProfileScreenState extends ConsumerState<ChildProfileScreen> {
   void initState() {
     super.initState();
     final existing = ref.read(appStateProvider).profile;
-    _nameController = TextEditingController(text: existing?.name ?? '');
+    _nameController =
+        TextEditingController(text: existing?.name ?? widget.initialName ?? '');
     _triggers = [...?existing?.triggers];
     _calmingItems = [...?existing?.calmingItems];
     _voiceTone = existing?.voiceTone ?? VoiceTone.compassionate;

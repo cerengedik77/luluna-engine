@@ -149,3 +149,31 @@ abstract final class AssignmentMatching {
     return false;
   }
 }
+
+/// Çocuğun ödev listesinden açtığı ödev. Modül ekranları ödev kimliğini
+/// taşımadığı için, o modülde doğru tamamlanan ilk etkinlik bu ödevi kapatır.
+abstract final class ActiveHomework {
+  static String? id;
+  static DateTime? openedAt;
+
+  static void open(String assignmentId) {
+    id = assignmentId;
+    openedAt = DateTime.now();
+  }
+
+  /// Açık ve 3 saatten eski olmayan ödev kimliği.
+  static String? get current {
+    final at = openedAt;
+    if (id == null || at == null) return null;
+    if (DateTime.now().difference(at) > const Duration(hours: 3)) {
+      clear();
+      return null;
+    }
+    return id;
+  }
+
+  static void clear() {
+    id = null;
+    openedAt = null;
+  }
+}

@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../features/analytics/domain/analytics_models.dart';
 import '../../features/education/domain/activity_models.dart';
+import '../models/family_linking.dart';
 import '../repositories/education_row_mapper.dart';
 
 /// Aktivite denemelerini buluta yazma + hydrate + offline kuyruk.
@@ -38,7 +39,16 @@ class NoopEducationProgressSync implements EducationProgressSync {
 }
 
 class SupabaseEducationProgressSync implements EducationProgressSync {
-  SupabaseEducationProgressSync(this._client, this._prefs, {this.trialFields});
+  SupabaseEducationProgressSync(
+    this._client,
+    this._prefs, {
+    this.trialFields,
+    this.metaSink,
+  });
+
+  /// Buluttan gelen denemelerin ipucu düzeyi / ortam / kaynak alanları
+  /// (öğretmen cihazı BEP ve MEB formunu bunlarla hesaplar).
+  final Future<void> Function(Map<String, Map<String, String>> meta)? metaSink;
 
   final SupabaseClient _client;
   final SharedPreferences _prefs;
@@ -77,22 +87,29 @@ class SupabaseEducationProgressSync implements EducationProgressSync {
           return id;
         }
       }
-      final byProfile = await _client
-          .from('students')
-          .select('id')
-          .eq('profile_id', localStudentId)
-          .maybeSingle();
+      final split = FamilyLinking.splitRecordId(localStudentId);
+      final byProfile = !_uuidRe.hasMatch(split.profileId)
+          ? null
+          : await _client
+              .from('students')
+              .select('id')
+              .eq('profile_id', split.profileId)
+              .eq('child_key', split.childKey)
+              .limit(1)
+              .maybeSingle();
       if (byProfile != null && byProfile['id'] != null) {
         final id = byProfile['id'].toString();
         _studentIdCache[localStudentId] = id;
         return id;
       }
       final uid = _client.auth.currentUser?.id;
-      if (uid != null && uid != localStudentId) {
+      if (uid != null && split.profileId != uid) {
         final linked = await _client
             .from('students')
             .select('id')
             .eq('profile_id', uid)
+            .eq('child_key', FamilyLinking.activeChildKey)
+            .limit(1)
             .maybeSingle();
         if (linked != null && linked['id'] != null) {
           final id = linked['id'].toString();
@@ -266,63 +283,83 @@ class SupabaseEducationProgressSync implements EducationProgressSync {
   Future<({List<ActivityAttempt> attempts, List<ActivitySessionEvent> sessions})>
       pullProgress() async {
     final uid = _client.auth.currentUser?.id;
-    if (uid == null) {
-      return (
-        attempts: <ActivityAttempt>[],
-        sessions: <ActivitySessionEvent>[],
-      );
-    }
+    final attempts = <ActivityAttempt>[];
+    final sessions = <ActivitySessionEvent>[];
+    if (uid == null) return (attempts: attempts, sessions: sessions);
     try {
       await flushQueue();
 
+      // 1) Bu hesaptaki seçili çocuk (veli/çocuk cihazı).
       final studentRow = await _client
           .from('students')
           .select('id')
           .eq('profile_id', uid)
+          .eq('child_key', FamilyLinking.activeChildKey)
+          .limit(1)
           .maybeSingle();
-      final studentUuid = studentRow?['id']?.toString();
-      if (studentUuid == null) {
-        return (
-          attempts: <ActivityAttempt>[],
-          sessions: <ActivitySessionEvent>[],
-        );
+      final ownUuid = studentRow?['id']?.toString();
+      final localId = FamilyLinking.studentRecordId(authUserId: uid);
+      final targets = <String, String>{
+        if (ownUuid != null) ownUuid: localId,
+      };
+
+      // 2) Öğretmene bağlı öğrenciler (öğretmen cihazı). Denemeler öğrencinin
+      // bulut kimliğiyle yazılır; öğretmen ekranları bu kimliği kullanır.
+      try {
+        final links = await _client
+            .from('teacher_student')
+            .select('student_id')
+            .eq('teacher_id', uid);
+        for (final r in links as List) {
+          final sid = (r as Map)['student_id']?.toString();
+          if (sid != null && sid.isNotEmpty) targets.putIfAbsent(sid, () => sid);
+        }
+      } catch (e) {
+        debugPrint('pullProgress teacher links: $e');
       }
 
-      final sessionRows = await _client
-          .from('activity_attempts')
-          .select()
-          .eq('student_id', studentUuid)
-          .order('finished_at', ascending: false)
-          .limit(500);
-
-      final answerRows = await _client
-          .from('attempt_answers')
-          .select()
-          .eq('student_id', studentUuid)
-          .order('attempted_at', ascending: false)
-          .limit(2000);
-
-      final sessions = <ActivitySessionEvent>[
-        for (final row in sessionRows as List)
-          EducationRowMapper.sessionFromRow(
+      final meta = <String, Map<String, String>>{};
+      for (final entry in targets.entries) {
+        final sessionRows = await _client
+            .from('activity_attempts')
+            .select()
+            .eq('student_id', entry.key)
+            .order('finished_at', ascending: false)
+            .limit(500);
+        final answerRows = await _client
+            .from('attempt_answers')
+            .select()
+            .eq('student_id', entry.key)
+            .order('attempted_at', ascending: false)
+            .limit(2000);
+        for (final row in sessionRows as List) {
+          sessions.add(EducationRowMapper.sessionFromRow(
             Map<String, dynamic>.from(row as Map),
-            fallbackStudentId: uid,
-          ),
-      ];
-      final attempts = <ActivityAttempt>[
-        for (final row in answerRows as List)
-          EducationRowMapper.attemptFromRow(
-            Map<String, dynamic>.from(row as Map),
-            fallbackStudentId: uid,
-          ),
-      ];
+            fallbackStudentId: entry.value,
+          ));
+        }
+        for (final row in answerRows as List) {
+          final m = Map<String, dynamic>.from(row as Map);
+          final a = EducationRowMapper.attemptFromRow(
+            m,
+            fallbackStudentId: entry.value,
+          );
+          attempts.add(a);
+          final prompt = m['prompt_level'] as String?;
+          if (prompt != null) {
+            meta[a.id] = {
+              'prompt': prompt,
+              'context': m['context'] as String? ?? 'app',
+              'source': m['source'] as String? ?? 'game',
+            };
+          }
+        }
+      }
+      if (meta.isNotEmpty) await metaSink?.call(meta);
       return (attempts: attempts, sessions: sessions);
     } catch (e) {
       debugPrint('pullProgress: $e');
-      return (
-        attempts: <ActivityAttempt>[],
-        sessions: <ActivitySessionEvent>[],
-      );
+      return (attempts: attempts, sessions: sessions);
     }
   }
 }

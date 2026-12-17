@@ -64,10 +64,13 @@ class _CustomHomeworkScreenState extends ConsumerState<CustomHomeworkScreen> {
       return;
     }
     if (_index + 1 >= a.customQuestions.length) {
-      await ref
-          .read(assignmentRepositoryProvider)
-          .markCompletedById(a.id, studentId);
+      await ref.read(assignmentRepositoryProvider).markCompletedById(
+            a.id,
+            studentId,
+            aliases: childIdentityIds(ref.read),
+          );
       ref.read(assignmentRefreshProvider.notifier).bump();
+      unawaited(pushHomeworkCompletion(ref.read, [a.id]));
       unawaited(notifyHomeworkCompleted(read: ref.read, ids: [a.id]));
       unawaited(refreshHomeworkReminders(read: ref.read));
       if (mounted) setState(() => _done = true);

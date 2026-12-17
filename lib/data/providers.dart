@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../features/family/data/child_registry.dart';
+
 import '../core/app_features.dart';
 import '../core/env.dart';
 import '../features/engine/data/attempt_meta_store.dart';
@@ -91,7 +93,32 @@ final supabaseClientProvider = Provider<SupabaseClient?>((ref) {
   return Supabase.instance.client;
 });
 
+/// Velinin seçili çocuğu. Değişince profil ve öğrenci kimliği yeniden okunur.
+final activeChildProvider =
+    NotifierProvider<ActiveChildNotifier, String>(ActiveChildNotifier.new);
+
+class ActiveChildNotifier extends Notifier<String> {
+  String _prefKey(String uid) => 'active_child_v1_$uid';
+
+  @override
+  String build() {
+    final uid = ref.watch(authStateProvider.select((s) => s?.userId)) ?? '';
+    final key =
+        ref.watch(sharedPreferencesProvider).getString(_prefKey(uid)) ?? '';
+    FamilyLinking.activeChildKey = key;
+    return key;
+  }
+
+  Future<void> select(String key) async {
+    final uid = ref.read(authStateProvider)?.userId ?? '';
+    await ref.read(sharedPreferencesProvider).setString(_prefKey(uid), key);
+    FamilyLinking.activeChildKey = key;
+    state = key;
+  }
+}
+
 final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
+  ref.watch(activeChildProvider);
   final userId = ref.watch(authStateProvider.select((s) => s?.userId));
   return ProfileRepository(
     ref.watch(sharedPreferencesProvider),
@@ -139,6 +166,7 @@ final educationProgressSyncProvider = Provider<EducationProgressSync>((ref) {
     client,
     ref.watch(sharedPreferencesProvider),
     trialFields: meta.cloudFields,
+    metaSink: meta.putAllMissing,
   );
 });
 
@@ -175,6 +203,7 @@ extension AccessibilitySettingsUi on AccessibilitySettings {
 }
 
 final currentStudentProfileProvider = FutureProvider.autoDispose((ref) async {
+  ref.watch(activeChildProvider);
   final auth = ref.watch(authStateProvider);
   final uid = FamilyLinking.studentRecordId(
     authUserId: auth?.userId ?? '',
@@ -516,6 +545,15 @@ class AppStateNotifier extends Notifier<AppState> {
   Future<void> saveProfile(ChildProfile profile) async {
     await ref.read(profileRepositoryProvider).saveProfile(profile);
     state = AppState(role: state.role, profile: profile);
+    // Çocuk listesindeki adı güncel tut (birden çok çocuklu veli).
+    final uid = ref.read(authStateProvider)?.userId ?? '';
+    final registry = ChildRegistry(ref.read(sharedPreferencesProvider), uid);
+    final key = FamilyLinking.activeChildKey;
+    await registry.rename(
+      key,
+      profile.name.trim(),
+      firstChildName: key.isEmpty ? profile.name.trim() : '',
+    );
     if (state.role == UserRole.parent &&
         ref.read(supabaseClientProvider) != null) {
       await ref

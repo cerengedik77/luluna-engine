@@ -63,12 +63,15 @@ jobs:
           test/meb_form_test.dart
           lib/data/models/skill_keys.dart
           test/placement_bep_test.dart
+          test/homework_completion_test.dart
+          lib/features/onboarding
+          lib/data/models/family_linking.dart
 
       - name: Analiz (tüm proje, bilgi amaçlı)
         run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
 
       - name: Motor ve düzeltme testleri (zorunlu)
-        run: flutter test test/engine_core_test.dart test/engine_phase_test.dart test/teacher_redeem_sheet_test.dart test/skill_map_test.dart test/pilot_consent_test.dart test/placement_bep_test.dart test/meb_form_test.dart
+        run: flutter test test/engine_core_test.dart test/engine_phase_test.dart test/teacher_redeem_sheet_test.dart test/skill_map_test.dart test/pilot_consent_test.dart test/placement_bep_test.dart test/meb_form_test.dart test/homework_completion_test.dart
 
       # Orijinal LulunaAPP kodunda 10 test zaten başarısız (karşılama, giriş,
       # müfredat tekrarı, eksik senaryo dosyası). Düzeltilene kadar sonuç
@@ -87,9 +90,10 @@ jobs:
           # 1) Öğretmen girişi açık test sürümü (yerel / demo mod)
           flutter build apk --debug --dart-define=ENABLE_TEACHER=true
           cp build/app/outputs/flutter-apk/app-debug.apk dist/luluna-test-ogretmen-acik.apk
-          # 2) Mağaza ayarlarıyla test sürümü (öğretmen girişi kapalı)
-          flutter build apk --debug
-          cp build/app/outputs/flutter-apk/app-debug.apk dist/luluna-test-magaza-ayari.apk
+          # 2) Pilot bulut sürümü: veli ve öğretmen farklı cihaz/ağda.
+          # Anon anahtar istemci içindir; veriyi RLS kuralları korur.
+          flutter build apk --debug --dart-define-from-file=config/pilot-cloud.json
+          cp build/app/outputs/flutter-apk/app-debug.apk dist/luluna-pilot-bulut.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -99,6 +103,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: luluna-test-magaza-ayari
-          path: dist/luluna-test-magaza-ayari.apk
+          name: luluna-pilot-bulut
+          path: dist/luluna-pilot-bulut.apk
           retention-days: 14

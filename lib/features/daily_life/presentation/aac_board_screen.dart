@@ -12,6 +12,7 @@ import '../../../data/models/skill_level.dart';
 import '../../../data/providers.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
+import '../../../data/models/family_linking.dart';
 
 class AacBoardScreen extends ConsumerStatefulWidget {
   const AacBoardScreen({super.key});
@@ -71,7 +72,7 @@ class _AacBoardScreenState extends ConsumerState<AacBoardScreen> {
     }
     final profile = ref.read(currentStudentProfileProvider).asData?.value;
     final studentId =
-        profile?.id ?? ref.read(authStateProvider)?.userId ?? 'demo-student';
+        profile?.id ?? FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId);
     final now = DateTime.now();
     await ref.read(activityAttemptRepositoryProvider).append(
           ActivityAttempt(

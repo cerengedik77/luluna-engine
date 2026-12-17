@@ -16,6 +16,7 @@ import '../../education/presentation/activity_session_controller.dart';
 import '../data/scenario_catalog.dart';
 import '../domain/scenario_engine.dart';
 import '../domain/scenario_models.dart';
+import '../../../data/models/family_linking.dart';
 
 class ScenarioPlayScreen extends ConsumerStatefulWidget {
   const ScenarioPlayScreen({super.key, required this.scenarioId});
@@ -124,7 +125,7 @@ class _ScenarioPlayScreenState extends ConsumerState<ScenarioPlayScreen> {
     _recorded = true;
     final profile = ref.read(currentStudentProfileProvider).asData?.value;
     final studentId =
-        profile?.id ?? ref.read(authStateProvider)?.userId ?? 'demo-student';
+        profile?.id ?? FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId);
     final now = DateTime.now();
     await ref.read(activityAttemptRepositoryProvider).append(
           ActivityAttempt(

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../data/models/child_profile.dart';
+import '../../../data/models/family_linking.dart';
 import '../../../data/models/student_profile.dart';
 
 class StudentInviteResult {
@@ -44,13 +45,28 @@ class SupabaseStudentInviteRepository implements StudentInviteRepository {
   Future<StudentInviteResult> ensureParentChildInvite(
     ChildProfile profile,
   ) async {
-    final rows = await _client.rpc(
-      'ensure_parent_child_invite',
-      params: {
-        'p_child_name': profile.name.trim(),
-        'p_profile_json': profile.toMap(),
-      },
-    );
+    dynamic rows;
+    try {
+      rows = await _client.rpc(
+        'ensure_parent_child_invite_v2',
+        params: {
+          'p_child_key': FamilyLinking.activeChildKey,
+          'p_child_name': profile.name.trim(),
+          'p_profile_json': profile.toMap(),
+        },
+      );
+    } on PostgrestException catch (e) {
+      // Eski veritabanı (migration 016 yok): tek çocuklu eski fonksiyon.
+      if (FamilyLinking.activeChildKey.isNotEmpty) rethrow;
+      debugPrint('ensure_parent_child_invite_v2: $e');
+      rows = await _client.rpc(
+        'ensure_parent_child_invite',
+        params: {
+          'p_child_name': profile.name.trim(),
+          'p_profile_json': profile.toMap(),
+        },
+      );
+    }
     final list = rows is List ? rows : const [];
     if (list.isEmpty) {
       throw StateError('Davet kodu oluşturulamadı.');
@@ -68,10 +84,20 @@ class SupabaseStudentInviteRepository implements StudentInviteRepository {
     final uid = _client.auth.currentUser?.id;
     if (uid == null) return null;
     try {
+      final student = await _client
+          .from('students')
+          .select('id')
+          .eq('profile_id', uid)
+          .eq('child_key', FamilyLinking.activeChildKey)
+          .limit(1)
+          .maybeSingle();
+      final sid = student?['id']?.toString();
+      if (sid == null) return null;
       final row = await _client
           .from('student_invite_codes')
           .select('code')
-          .eq('parent_id', uid)
+          .eq('student_id', sid)
+          .limit(1)
           .maybeSingle();
       return (row?['code'] as String?)?.toUpperCase();
     } catch (e) {
@@ -121,8 +147,11 @@ class LocalStudentInviteRepository implements StudentInviteRepository {
   /// Çocuğun denemelerinin kaydedildiği kimlik (veli oturumu). Verilmezse
   /// eski davranış: isimden türetilen kimlik.
   final String Function()? studentRecordId;
-  static const _codeKey = 'local_invite_code_v1';
-  static const _studentKey = 'local_invite_student_v1';
+  static String get _codeKey =>
+      'local_invite_code_v1${FamilyLinking.childSuffix}';
+  static String get _studentKey =>
+      'local_invite_student_v1${FamilyLinking.childSuffix}';
+  static const _allStudentsKey = 'local_invite_students_v2';
   static const _linksKey = 'local_teacher_links_v1';
 
   static String _genCode() {
@@ -142,15 +171,18 @@ class LocalStudentInviteRepository implements StudentInviteRepository {
         ? recordId
         : 'local-student-${profile.name.hashCode.abs()}';
     await _prefs.setString(_codeKey, code);
-    await _prefs.setString(
-      _studentKey,
-      jsonEncode({
-        'id': studentId,
-        'name': profile.name.trim(),
-        'code': code,
-        'profile': profile.toMap(),
-      }),
-    );
+    final entry = {
+      'id': studentId,
+      'name': profile.name.trim(),
+      'code': code,
+      'profile': profile.toMap(),
+    };
+    await _prefs.setString(_studentKey, jsonEncode(entry));
+    // Aynı cihazda birden çok çocuğun kodu: öğretmen hangisini girerse o.
+    final all = _allLocalInvites()
+      ..removeWhere((e) => e['code'] == code || e['id'] == studentId)
+      ..add(entry);
+    await _prefs.setString(_allStudentsKey, jsonEncode(all));
     return StudentInviteResult(
       studentId: studentId,
       inviteCode: code,
@@ -164,17 +196,21 @@ class LocalStudentInviteRepository implements StudentInviteRepository {
   @override
   Future<StudentProfile> redeemAsTeacher(String code) async {
     final normalized = code.trim().toUpperCase();
+    final candidates = [..._allLocalInvites()];
     final raw = _prefs.getString(_studentKey);
-    if (raw == null || raw.isEmpty) {
+    if (raw != null && raw.isNotEmpty) {
+      candidates.add(Map<String, dynamic>.from(jsonDecode(raw) as Map));
+    }
+    if (candidates.isEmpty) {
       throw StateError(
         'Bu cihazda bu kod yok. Bulut modunda velinin ürettiği kodu kullanın.',
       );
     }
-    final map = Map<String, dynamic>.from(jsonDecode(raw) as Map);
-    final stored = (map['code'] as String? ?? '').toUpperCase();
-    if (stored != normalized) {
-      throw StateError('Kod geçersiz. Veliden aldığınız kodu kontrol edin.');
-    }
+    final map = candidates.firstWhere(
+      (e) => (e['code'] as String? ?? '').toUpperCase() == normalized,
+      orElse: () =>
+          throw StateError('Kod geçersiz. Veliden aldığınız kodu kontrol edin.'),
+    );
     final student = StudentProfile(
       id: map['id'] as String? ?? 'local-student',
       name: map['name'] as String? ?? 'Öğrenci',
@@ -192,6 +228,19 @@ class LocalStudentInviteRepository implements StudentInviteRepository {
       );
     }
     return student;
+  }
+
+  List<Map<String, dynamic>> _allLocalInvites() {
+    final raw = _prefs.getString(_allStudentsKey);
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      return [
+        for (final e in jsonDecode(raw) as List)
+          Map<String, dynamic>.from(e as Map),
+      ];
+    } catch (_) {
+      return [];
+    }
   }
 
   @override

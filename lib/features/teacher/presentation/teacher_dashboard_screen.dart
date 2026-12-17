@@ -57,6 +57,7 @@ class TeacherDashboardScreen extends ConsumerWidget {
     final studentsAsync = ref.watch(teacherStudentsProvider);
     final overview = ref.watch(teacherAnalyticsOverviewProvider);
     final assignments = ref.watch(teacherAssignmentsProvider);
+    ref.watch(teacherCloudRefreshProvider);
     final accessibility = ref.watch(educationAccessibilityProvider);
     final textTheme = Theme.of(context).textTheme;
     final reduce = accessibility.reducedDistractionMode;

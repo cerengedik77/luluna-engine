@@ -22,6 +22,7 @@ import '../data/data_question_factory.dart';
 import '../data/pattern_catalog.dart';
 import 'cognition_token.dart';
 import '../../placement/presentation/tier_gate.dart';
+import '../../../data/models/family_linking.dart';
 
 enum CognitionActivity {
   pattern('Örüntü Tamamla'),
@@ -228,7 +229,7 @@ class _CognitionPlayScreenState extends ConsumerState<CognitionPlayScreen> {
         _sequence = null;
         final profile = ref.read(currentStudentProfileProvider).asData?.value;
         final studentId =
-            profile?.id ?? ref.read(authStateProvider)?.userId ?? '';
+            profile?.id ?? FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId, fallback: '');
         final attempts = ref
             .read(activityAttemptRepositoryProvider)
             .forStudent(studentId);
@@ -271,7 +272,7 @@ class _CognitionPlayScreenState extends ConsumerState<CognitionPlayScreen> {
     }
     final profile = ref.read(currentStudentProfileProvider).asData?.value;
     final studentId =
-        profile?.id ?? ref.read(authStateProvider)?.userId ?? 'demo-student';
+        profile?.id ?? FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId);
     final now = DateTime.now();
     await ref.read(activityAttemptRepositoryProvider).append(
           ActivityAttempt(

@@ -19,6 +19,7 @@ import '../../analytics/presentation/teacher_reports_screen.dart';
 import '../../education/domain/level_suggestion.dart';
 import '../../education/presentation/activity_session_controller.dart';
 import '../../engine/presentation/teacher_engine_section.dart';
+import '../../assignments/presentation/assignment_providers.dart';
 
 /// Öğrenci / çocuk detay — performans + hatalar.
 /// [forParent] true iken seviye onayı gizlenir (veli görünümü).
@@ -39,6 +40,7 @@ class TeacherStudentDetailScreen extends ConsumerWidget {
     final async = forParent
         ? null
         : ref.watch(teacherStudentsProvider);
+    if (!forParent) ref.watch(teacherCloudRefreshProvider);
     final accessibility = ref.watch(educationAccessibilityProvider);
     final approved = forParent
         ? const <String, SkillTier>{}

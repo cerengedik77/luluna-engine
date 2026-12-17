@@ -33,6 +33,14 @@ class StudentHomeworkScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final accessibility = ref.watch(educationAccessibilityProvider);
     final openHomework = ref.watch(studentOpenAssignmentsProvider);
+    // Öğretmenin başka cihazdan verdiği ödevleri ve durumları al.
+    ref.watch(homeworkCloudPullProvider);
+    final openIds = {for (final a in openHomework) a.id};
+    final since = DateTime.now().subtract(const Duration(days: 14));
+    final completedHomework = [
+      for (final a in ref.watch(studentAssignmentsProvider))
+        if (!openIds.contains(a.id) && a.createdAt.isAfter(since)) a,
+    ];
     final reduce = accessibility.reducedDistractionMode;
 
     return EducationAccessibilityScope(
@@ -57,6 +65,11 @@ class StudentHomeworkScreen extends ConsumerWidget {
                         height: MediaQuery.sizeOf(context).height * 0.55,
                         child: _EmptyHomework(reduce: reduce),
                       ),
+                      if (completedHomework.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                          child: _CompletedList(items: completedHomework),
+                        ),
                     ],
                   )
                 : ListView(
@@ -76,11 +89,77 @@ class StudentHomeworkScreen extends ConsumerWidget {
                           reduce: reduce,
                         ),
                       ),
+                      if (completedHomework.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+                          child: _CompletedList(items: completedHomework),
+                        ),
                     ],
                   ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Son iki haftada bitirilen ödevler: çocuk yaptığını görsün.
+class _CompletedList extends StatelessWidget {
+  const _CompletedList({required this.items});
+
+  final List<HomeworkAssignment> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Tamamladıkların',
+          style: textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: LulunaColors.onSurface,
+          ),
+        ),
+        const SizedBox(height: 10),
+        for (final a in items) ...[
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE7F6EC),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.check_circle_rounded,
+                  color: Color(0xFF1B7F3B),
+                  size: 26,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    a.title,
+                    style: textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: LulunaColors.onSurface,
+                    ),
+                  ),
+                ),
+                Text(
+                  'Tamamlandı',
+                  style: textTheme.labelLarge?.copyWith(
+                    color: const Color(0xFF1B7F3B),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ],
     );
   }
 }
@@ -209,7 +288,9 @@ class _HomeworkList extends StatelessWidget {
             reduce: reduce,
             onTap: () {
               final route = StudentHomeworkScreen.routeFor(items[i]);
-              if (route != null) context.push(route);
+              if (route == null) return;
+              ActiveHomework.open(items[i].id);
+              context.push(route);
             },
           ),
           if (i != items.length - 1) const SizedBox(height: 12),

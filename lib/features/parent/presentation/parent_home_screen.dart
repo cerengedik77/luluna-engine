@@ -18,6 +18,7 @@ import '../../engine/presentation/engine_providers.dart';
 import '../../engine/presentation/teacher_engine_section.dart';
 import '../../meb_form/domain/meb_form_models.dart';
 import '../../meb_form/presentation/meb_form_providers.dart';
+import '../../family/presentation/child_switcher.dart';
 import '../../family/presentation/family_pin_sheet.dart';
 import '../../family/presentation/student_invite_ui.dart';
 import '../../feedback/presentation/feedback_sheet.dart';
@@ -327,6 +328,10 @@ class _ParentHomeScreenState extends ConsumerState<ParentHomeScreen> {
                       reduce: reduce,
                       textTheme: textTheme,
                     ),
+                    const SizedBox(height: 20),
+                    const _SectionLabel(title: 'Çocuklarım'),
+                    const SizedBox(height: 8),
+                    const ChildSwitcher(),
                     const SizedBox(height: 20),
                     const _SectionLabel(title: 'Çocuğun Ekranı'),
                     const SizedBox(height: 8),

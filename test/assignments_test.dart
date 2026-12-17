@@ -61,7 +61,7 @@ void main() {
       expect(repo.forStudent('auth-uid').first.isCompletedBy('auth-uid'), isTrue);
     });
 
-    test('yetersiz soru sayısında tamamlanmaz', () async {
+    test('soru bankası daha az soru verse de biten oturum ödevi kapatır', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       final repo = AssignmentRepository(prefs);
@@ -85,8 +85,8 @@ void main() {
         difficulty: 'easy',
         questionCount: 5,
       );
-      expect(done, isEmpty);
-      expect(repo.openForStudent('s1').length, 1);
+      expect(done, ['hw2']);
+      expect(repo.openForStudent('s1'), isEmpty);
     });
 
     test('etkinlik ödevi markCompletedBySkill kategoriyle eşleşir', () async {

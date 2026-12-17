@@ -57,6 +57,22 @@ class AttemptMetaStore {
 
   Map<String, String>? get(String attemptId) => _all[attemptId];
 
+  /// Buluttan gelen alanları ekler (cihazda olanın üstüne yazmaz).
+  Future<void> putAllMissing(Map<String, Map<String, String>> entries) async {
+    final all = _all;
+    var changed = false;
+    for (final e in entries.entries) {
+      if (e.key.isEmpty || all.containsKey(e.key)) continue;
+      all[e.key] = e.value;
+      changed = true;
+    }
+    if (!changed) return;
+    while (all.length > maxEntries) {
+      all.remove(all.keys.first);
+    }
+    await _prefs.setString(_key, jsonEncode(all));
+  }
+
   /// Bulut satırına eklenecek v2 alanları (`attempt_answers`, migration 014).
   Map<String, Object?> cloudFields(ActivityAttempt attempt) {
     final meta = get(attempt.id);

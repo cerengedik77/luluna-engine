@@ -9,6 +9,7 @@ import '../../education/presentation/activity_session_controller.dart';
 import 'calm_break_overlay.dart';
 import 'engine_providers.dart';
 import 'telemetry_capture.dart';
+import '../../../data/models/family_linking.dart';
 
 /// Soru oturumu dışındaki bir modül ekranını (yapboz, çizgi, hafıza, günlük
 /// yaşam, iletişim…) LuLuna motoruna bağlar: ekran açılınca oturum başlar,
@@ -40,7 +41,7 @@ class _EngineModuleScopeState extends ConsumerState<EngineModuleScope> {
     // Sağlayıcılar çizim sırasında değiştirilmez; ilk kareden sonra başlat.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final authId = ref.read(authStateProvider)?.userId ?? '';
+      final authId = FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId, fallback: '');
       final profileId =
           ref.read(currentStudentProfileProvider).asData?.value?.id;
       final studentId =

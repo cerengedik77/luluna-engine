@@ -25,6 +25,9 @@ import '../domain/level_suggestion.dart';
 import '../domain/question_selection.dart';
 import '../../placement/domain/placement.dart';
 import '../../assignments/domain/assignment_models.dart';
+import '../../assignments/domain/homework_catalog.dart';
+import '../../consent/pilot_consent.dart';
+import '../../../data/models/family_linking.dart';
 
 final activityAttemptRepositoryProvider =
     Provider<ActivityAttemptRepository>((ref) {
@@ -42,19 +45,49 @@ final activityAttemptRepositoryProvider =
           area != SkillArea.language) {
         ref.read(liveEngineProvider.notifier).recordModuleAttempt(attempt);
       }
-      unawaited(ref.read(educationProgressSyncProvider).pushAttempt(attempt));
+      // Veli gelişim takibine ve öğretmenle paylaşıma rıza vermediyse deneme
+      // buluta gönderilmez (cihazda kalır).
+      final consent = ref.read(pilotConsentProvider);
+      if (behavioralDataAllowed(consent) && teacherSharingAllowed(consent)) {
+        unawaited(ref.read(educationProgressSyncProvider).pushAttempt(attempt));
+      }
       // Ödev yalnızca doğru tamamlamada bitsin — yanlış deneme kaydı ödevi kapatmasın.
       if (!special &&
           attempt.correct &&
           area != SkillArea.mathematics &&
           area != SkillArea.language) {
-        final done =
-            await ref.read(assignmentRepositoryProvider).markCompletedBySkill(
-                  studentId: attempt.studentId,
-                  skillName: attempt.skill,
-                  category: attempt.category,
-                );
+        final repo = ref.read(assignmentRepositoryProvider);
+        final aliases = childIdentityIds(ref.read);
+        final done = <String>[];
+        // Çocuk ödevi listeden açtıysa o ödev kapanır.
+        final active = ActiveHomework.current;
+        if (active != null) {
+          final a = repo.loadAll().where((e) => e.id == active).firstOrNull;
+          if (a != null &&
+              !a.hasCustomQuestions &&
+              HomeworkCatalog.attemptFits(
+                assignedSkill: a.skill,
+                assignedCategory: a.category,
+                attemptSkill: attempt.skill,
+                attemptCategory: attempt.category,
+              ) &&
+              await repo.markCompletedById(
+                active,
+                attempt.studentId,
+                aliases: aliases,
+              )) {
+            done.add(active);
+            ActiveHomework.clear();
+          }
+        }
+        done.addAll(await repo.markCompletedBySkill(
+          studentId: attempt.studentId,
+          skillName: attempt.skill,
+          category: attempt.category,
+          aliases: aliases,
+        ));
         ref.read(assignmentRefreshProvider.notifier).bump();
+        unawaited(pushHomeworkCompletion(ref.read, done));
         unawaited(refreshHomeworkReminders(read: ref.read));
         unawaited(notifyHomeworkCompleted(read: ref.read, ids: done));
       }
@@ -209,7 +242,7 @@ class ActivitySessionNotifier extends Notifier<ActivitySessionState?> {
   ActivitySessionState? build() => null;
 
   Future<void> start(ActivityLaunchArgs args) async {
-    final authId = ref.read(authStateProvider)?.userId ?? 'demo-student';
+    final authId = FamilyLinking.childIdFor(ref.read(authStateProvider)?.userId);
     final profileId =
         ref.read(currentStudentProfileProvider).asData?.value?.id;
     final studentId =
@@ -334,15 +367,33 @@ class ActivitySessionNotifier extends Notifier<ActivitySessionState?> {
       );
       await ref.read(activitySessionRepositoryProvider).append(event);
       ref.read(analyticsRefreshProvider.notifier).bump();
-      final done =
-          await ref.read(assignmentRepositoryProvider).markCompletedMatching(
-                studentId: engine.studentId,
-                skillName: result.skill,
-                category: result.category,
-                difficulty: result.difficulty,
-                questionCount: result.total,
-              );
+      final repo = ref.read(assignmentRepositoryProvider);
+      final aliases = childIdentityIds(ref.read);
+      final done = <String>[];
+      // Ödevden açılan oturum: kimlikle kapat (eşleşme aranmaz).
+      final hwId = current.assignmentId;
+      if (hwId != null &&
+          hwId.isNotEmpty &&
+          await repo.markCompletedById(
+            hwId,
+            engine.studentId,
+            aliases: aliases,
+          )) {
+        done.add(hwId);
+        if (ActiveHomework.current == hwId) ActiveHomework.clear();
+      }
+      for (final id in await repo.markCompletedMatching(
+        studentId: engine.studentId,
+        skillName: result.skill,
+        category: result.category,
+        difficulty: result.difficulty,
+        questionCount: result.total,
+        aliases: aliases,
+      )) {
+        if (!done.contains(id)) done.add(id);
+      }
       ref.read(assignmentRefreshProvider.notifier).bump();
+      unawaited(pushHomeworkCompletion(ref.read, done));
       unawaited(refreshHomeworkReminders(read: ref.read));
       unawaited(notifyHomeworkCompleted(read: ref.read, ids: done));
       state = ActivitySessionState(

@@ -23,7 +23,7 @@ class PilotConsent {
   });
 
   /// Metin değişince sürüm artar ve rıza yeniden sorulur.
-  static const currentVersion = 'pilot-2026-12';
+  static const currentVersion = 'pilot-2026-12-18';
 
   final String textVersion;
   final bool behavioralData;

@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/child_profile.dart';
+import '../models/family_linking.dart';
 import '../models/user_role.dart';
 
 /// Rol ve çocuk profili kalıcılığı — yerel SharedPreferences + Supabase senkronizasyonu.
@@ -29,13 +30,17 @@ class ProfileRepository {
   Future<void> clearRole() => _prefs.remove(_k(_roleKey));
 
   ChildProfile? loadProfile() {
-    final json = _prefs.getString(_k(_profileKey));
+    final json =
+        _prefs.getString('${_k(_profileKey)}${FamilyLinking.childSuffix}');
     if (json == null) return null;
     return ChildProfile.fromJson(json);
   }
 
   Future<void> saveProfile(ChildProfile profile) async {
-    await _prefs.setString(_k(_profileKey), profile.toJson());
+    await _prefs.setString(
+      '${_k(_profileKey)}${FamilyLinking.childSuffix}',
+      profile.toJson(),
+    );
   }
 
   /// Supabase `profiles.role` — yeni cihazda rol geri yükleme.
@@ -67,6 +72,8 @@ class ProfileRepository {
           .from('students')
           .select('name, preferences, accessibility')
           .eq('profile_id', uid)
+          .eq('child_key', FamilyLinking.activeChildKey)
+          .limit(1)
           .maybeSingle();
 
       if (row != null && row['name'] != null) {
