@@ -4,9 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/navigation.dart';
 import '../../../app/widgets/education_hub_ui.dart';
+import '../../../data/models/skill_keys.dart';
 import '../../../data/models/skill_level.dart';
 import '../../../data/providers.dart';
+import '../../placement/domain/placement.dart';
+import '../../placement/presentation/placement_screen.dart';
 import '../domain/activity_models.dart';
+import 'activity_session_controller.dart';
 
 class CategoryHubScreen extends ConsumerWidget {
   const CategoryHubScreen({
@@ -96,10 +100,35 @@ class DifficultySelectScreen extends ConsumerWidget {
   final String categoryId;
   final String routePrefix;
 
+  /// Açık olan en yüksek seviye. Seviye kaydı yoksa hepsi açık.
+  /// Kayıtlı seviyede son 10 ilk denemenin %80'i doğruysa bir üstü açılır.
+  int _maxOpenTier(WidgetRef ref) {
+    final key = SkillKeys.fromCategory(categoryId);
+    if (key == null) return SkillTier.values.length - 1;
+    final studentId = ref.watch(placementStudentIdProvider);
+    final approved = ref.watch(approvedSkillTiersProvider(studentId))[key];
+    if (approved == null) return SkillTier.values.length - 1;
+    final recent = [
+      for (final a in ref
+          .watch(activityAttemptRepositoryProvider)
+          .forStudent(studentId)
+          .reversed)
+        if (a.category == categoryId &&
+            a.difficulty == approved.name &&
+            !isPlacementAttempt(a))
+          a,
+    ].take(10).toList();
+    final ok = recent.where((a) => a.correct).length;
+    final unlocked = recent.length >= 10 && ok >= 8;
+    final max = approved.index + (unlocked ? 1 : 0);
+    return max.clamp(0, SkillTier.values.length - 1);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final accessibility = ref.watch(educationAccessibilityProvider);
     final reduce = accessibility.reducedDistractionMode;
+    final maxOpen = _maxOpenTier(ref);
 
     return EducationHubPage(
       title: title,
@@ -115,15 +144,27 @@ class DifficultySelectScreen extends ConsumerWidget {
         for (var i = 0; i < SkillTier.values.length; i++) ...[
           EducationCategoryRow(
             title: SkillTier.values[i].label,
-            icon: switch (SkillTier.values[i]) {
-              SkillTier.easy => Icons.looks_one_rounded,
-              SkillTier.medium => Icons.looks_two_rounded,
-              SkillTier.hard => Icons.looks_3_rounded,
-            },
+            icon: i > maxOpen
+                ? Icons.lock_outline_rounded
+                : switch (SkillTier.values[i]) {
+                    SkillTier.easy => Icons.looks_one_rounded,
+                    SkillTier.medium => Icons.looks_two_rounded,
+                    SkillTier.hard => Icons.looks_3_rounded,
+                  },
             accent: EducationAccent.at(i),
-            onTap: () => context.push(
-              '$routePrefix/$categoryId/${SkillTier.values[i].name}',
-            ),
+            chipLabel: i > maxOpen ? 'Kilitli' : null,
+            onTap: i > maxOpen
+                ? () => ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Bu seviye, önceki seviyede başarı artınca ya da '
+                          'öğretmen açınca açılır.',
+                        ),
+                      ),
+                    )
+                : () => context.push(
+                      '$routePrefix/$categoryId/${SkillTier.values[i].name}',
+                    ),
           ),
           if (i != SkillTier.values.length - 1) const SizedBox(height: 14),
         ],

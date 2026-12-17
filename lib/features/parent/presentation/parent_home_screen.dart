@@ -12,6 +12,10 @@ import '../../../data/providers.dart';
 import '../../account/presentation/profile_screen.dart';
 import '../../analytics/presentation/analytics_providers.dart';
 import '../../education/presentation/activity_session_controller.dart';
+import '../../engine/domain/bep_metrics.dart';
+import '../../engine/domain/skill_map.dart';
+import '../../engine/presentation/engine_providers.dart';
+import '../../engine/presentation/teacher_engine_section.dart';
 import '../../family/presentation/family_pin_sheet.dart';
 import '../../family/presentation/student_invite_ui.dart';
 import '../../feedback/presentation/feedback_sheet.dart';
@@ -398,6 +402,24 @@ class _ParentHomeScreenState extends ConsumerState<ParentHomeScreen> {
                       reduce: reduce,
                       onTap: () => context.push(_parentChildRoute()),
                       onEditWeeklyGoal: _pickWeeklyGoal,
+                    ),
+                    const SizedBox(height: 20),
+                    _SectionLabel(
+                      title: 'Bu Ay Neler Çalışılıyor',
+                      trailing: Text(
+                        'Evde Deneyin',
+                        style: textTheme.labelMedium?.copyWith(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                          color: const Color(0xFF64748B),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _LearningGoalsCard(
+                      studentId: matchingAttempts.isNotEmpty
+                          ? matchingAttempts.last.studentId
+                          : (educationId ?? authId),
                     ),
               ],
             ),
@@ -1525,6 +1547,70 @@ class _WeeklyGoalOptionCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+
+/// Veli için sade hedef özeti: ne çalışılıyor, nerede, evde ne yapılabilir.
+class _LearningGoalsCard extends ConsumerWidget {
+  const _LearningGoalsCard({required this.studentId});
+  final String studentId;
+
+  static String _homeTip(String category) {
+    final node = SkillMap.v1.resolve(category: category);
+    return switch (node?.domain) {
+      SkillDomain.math =>
+        'Evde: sofrada çatal, elma, oyuncak gibi nesneleri birlikte sayın.',
+      SkillDomain.language =>
+        'Evde: kitaptaki resim için "kim, ne yapıyor, nerede?" diye sorun.',
+      SkillDomain.dailyLiving =>
+        'Evde: aynı adımları gerçek rutinde birlikte, sırayla yapın.',
+      SkillDomain.social =>
+        'Evde: aynada bir duyguyu birlikte gösterin ve adını söyleyin.',
+      _ => 'Evde: kısa tutun, yaptığı anda içtenlikle övün.',
+    };
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = Theme.of(context).textTheme;
+    final List<GoalMetrics> metrics = studentId.isEmpty
+        ? const []
+        : ref.watch(goalMetricsProvider(studentId)).take(3).toList();
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+      ),
+      child: metrics.isEmpty
+          ? const Text(
+              'Çocuğunuz oynadıkça burada hangi becerileri çalıştığı ve '
+              'evde neler yapabileceğiniz görünecek.',
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < metrics.length; i++) ...[
+                  if (i > 0) const Divider(height: 24),
+                  Text(
+                    engineCategoryTitle(metrics[i].skill, metrics[i].category),
+                    style: text.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(metrics[i].parentLabel),
+                  const SizedBox(height: 4),
+                  Text(
+                    _homeTip(metrics[i].category),
+                    style: text.bodySmall
+                        ?.copyWith(color: const Color(0xFF64748B)),
+                  ),
+                ],
+              ],
+            ),
     );
   }
 }

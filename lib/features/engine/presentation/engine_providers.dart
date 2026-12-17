@@ -7,9 +7,12 @@ import '../../analytics/presentation/analytics_refresh.dart';
 import '../../consent/pilot_consent.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
+import '../../placement/domain/placement.dart';
 import '../data/attempt_meta_store.dart';
+import '../data/bep_criteria_store.dart';
 import '../data/telemetry_repository.dart';
 import '../domain/adaptation_policy.dart';
+import '../domain/bep_metrics.dart';
 import '../domain/engine_stats.dart';
 import '../domain/indicators.dart';
 import '../domain/overload_detector.dart';
@@ -199,7 +202,7 @@ class LiveEngineNotifier extends Notifier<LiveEngineState> {
     _triesByQuestion[qid] = tryIndex;
     final novel = tryIndex == 1 ? !_seenQuestionIds.contains(qid) : null;
     final prompt = _hintForCurrent
-        ? PromptLevel.model
+        ? PromptLevel.visual
         : _replaysForCurrent > 0
             ? PromptLevel.verbal
             : PromptLevel.independent;
@@ -417,17 +420,49 @@ final sessionPlanProvider =
 final trialsProvider = Provider.family<List<Trial>, String>((ref, studentId) {
   ref.watch(analyticsRefreshProvider);
   return TrialBuilder.build(
-    attempts:
-        ref.watch(activityAttemptRepositoryProvider).forStudent(studentId),
+    // Giriş değerlendirmesi öğretim değildir; aşama hesabına girmez.
+    attempts: [
+      for (final a
+          in ref.watch(activityAttemptRepositoryProvider).forStudent(studentId))
+        if (!isPlacementAttempt(a)) a,
+    ],
     events: ref.watch(telemetryRepositoryProvider).forStudent(studentId),
   );
 });
 
-/// Her beceri alanının öğrenme aşaması.
+final bepCriteriaStoreProvider = Provider<BepCriteriaStore>((ref) {
+  return BepCriteriaStore(ref.watch(sharedPreferencesProvider));
+});
+
+/// Öğretmen ölçüt girdiğinde artırılır.
+final bepCriteriaRefreshProvider =
+    NotifierProvider<BepCriteriaRefreshNotifier, int>(
+  BepCriteriaRefreshNotifier.new,
+);
+
+class BepCriteriaRefreshNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
+}
+
+/// Her beceri alanının öğrenme aşaması (öğretmenin ölçütüyle).
 final skillPhasesProvider =
     Provider.family<List<SkillPhaseStatus>, String>((ref, studentId) {
+  ref.watch(bepCriteriaRefreshProvider);
   return const SkillPhaseEngine().evaluateAll(
     ref.watch(trialsProvider(studentId)),
+    overrides: ref.watch(bepCriteriaStoreProvider).overrides(studentId),
+  );
+});
+
+/// BEP hedefi başına ortak metrikler (son 30 gün).
+final goalMetricsProvider =
+    Provider.family<List<GoalMetrics>, String>((ref, studentId) {
+  return GoalMetricsBuilder.build(
+    trials: ref.watch(trialsProvider(studentId)),
+    phases: ref.watch(skillPhasesProvider(studentId)),
   );
 });
 

@@ -29,7 +29,7 @@ alter table public.attempt_answers
   drop constraint if exists attempt_answers_prompt_level_chk;
 alter table public.attempt_answers
   add constraint attempt_answers_prompt_level_chk
-  check (prompt_level in ('independent', 'gestural', 'verbal', 'model', 'physical'));
+  check (prompt_level in ('independent', 'gestural', 'verbal', 'visual', 'model', 'physical'));
 
 -- Öğretmen ve kurum raporları beceri ve hedefe göre okur.
 create index if not exists attempt_answers_student_skill_idx

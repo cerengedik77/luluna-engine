@@ -638,3 +638,105 @@ const skillMapV1 = <SkillNode>[
     ],
   ),
 ];
+
+/// MEB Otizm Spektrum Bozukluğu Olan Bireyler İçin Destek Eğitim Programı'nda
+/// bir becerinin karşılığı: modül › bölüm (› hedef).
+///
+/// Modül ve bölüm adları programın kendi metninden alınmıştır
+/// (orgm.meb.gov.tr, 2026). Hangi oyunun hangi bölüme düştüğü bir
+/// **öneridir**; BEP ekibi onaylar. Hedef numarası yalnızca metinde
+/// doğrulandıysa yazılır.
+class MebRef {
+  const MebRef(this.modul, this.bolum, {this.hedef});
+
+  final String modul;
+  final String bolum;
+
+  /// Doğrulanmış hedef numarası ve cümlesi, ör. `3.2.1 Duyguları tanır.`
+  final String? hedef;
+
+  String get label => hedef == null ? '$modul › $bolum' : '$modul › $bolum › $hedef';
+}
+
+/// Beceri kimliği → MEB programı karşılığı.
+const mebBySkill = <String, MebRef>{
+  'mat.sayi_tanima': MebRef('Erken Matematik', 'Sayılar'),
+  'mat.sayi_sirasi': MebRef('Erken Matematik', 'Sayılar'),
+  'mat.toplama': MebRef('Erken Matematik', 'Erken Toplama ve Çıkarma'),
+  'mat.cikarma': MebRef('Erken Matematik', 'Erken Toplama ve Çıkarma'),
+  'mat.problem': MebRef('Matematik', 'Sayılar ve İşlemler'),
+  'mat.carpma': MebRef('Matematik', 'Sayılar ve İşlemler'),
+  'mat.bolme': MebRef('Matematik', 'Sayılar ve İşlemler'),
+  'mat.kesir': MebRef('Erken Matematik', 'Parça-Bütün İlişkisi'),
+  'dil.5n1k': MebRef('Okuma ve Yazma', 'Dinlediğini Anlama'),
+  'dil.zit': MebRef('Okuma ve Yazma', 'Dil Bilgisi'),
+  'dil.es_anlam': MebRef('Okuma ve Yazma', 'Dil Bilgisi'),
+  'dil.kavram':
+      MebRef('Erken Matematik', 'Nesne Nitelikleri ve Ölçmeye Hazırlık'),
+  'dil.siralama': MebRef('Okuma ve Yazma', 'Okuduğunu Anlama'),
+  'dil.alfabe': MebRef('Okuma ve Yazma', 'İlk Okuma ve Yazma'),
+  'gy.dis_fircalama': MebRef('Öz Bakım Becerileri', 'Kişisel Bakım ve Temizlik'),
+  'gy.giyinme': MebRef('Öz Bakım Becerileri', 'Giyinme ve Soyunma'),
+  'gy.canta': MebRef('Toplumsal Yaşam Becerileri', 'Günlük Yaşamı Planlama'),
+  'gy.alisveris': MebRef('Toplumsal Yaşam Becerileri', 'Alışveriş'),
+  'gy.restoran': MebRef('Toplumsal Yaşam Becerileri', 'Sosyal Mekânlar'),
+  'gy.ihtiyac_bildirme': MebRef('Dil, İletişim ve Oyun', 'Alternatif İletişim'),
+  'sos.diyalog': MebRef('Sosyal Beceriler', 'İletişim ve Etkileşim'),
+  'sos.telaffuz': MebRef('Dil, İletişim ve Oyun', 'Söz Dönemi İfade Edici Dil'),
+  'sos.duygu_tanima': MebRef(
+    'Sosyal Beceriler',
+    'Duyguları Tanıma, Anlama ve İfade Etme',
+    hedef: '3.2.1 Duyguları tanır.',
+  ),
+  'diger.cizgi': MebRef('Öğrenmeye Destek', 'Motor Beceriler'),
+  'diger.boyama': MebRef('Öğrenmeye Destek', 'Motor Beceriler'),
+  'diger.eslestirme': MebRef('Öğrenmeye Destek', 'Görsel Algı ve Bellek'),
+  'diger.oruntu': MebRef('Öğrenmeye Destek', 'Görsel Algı ve Bellek'),
+  'diger.veri': MebRef('Matematik', 'Veri İşleme'),
+  'diger.hafiza': MebRef('Öğrenmeye Destek', 'Görsel Algı ve Bellek'),
+  'diger.yapboz': MebRef('Öğrenmeye Destek', 'Görsel Algı ve Bellek'),
+};
+
+/// Kategori kimliğinden MEB karşılığı (bulunamazsa null).
+MebRef? mebForCategory(String category) {
+  final node = SkillMap.v1.resolve(category: category);
+  return node == null ? null : mebBySkill[node.id];
+}
+
+/// MEB programının hedef davranış yazımındaki tepki türleri.
+/// Programda eşleme, ayırt etmeden (gösterme) önce gelir.
+enum ResponseType {
+  matching('Eşleme'),
+  selecting('Ayırt etme / gösterme'),
+  ordering('Sıralama'),
+  naming('Söyleme / adlandırma'),
+  drawing('Çizim'),
+  routineStep('Rutin adımı');
+
+  const ResponseType(this.label);
+  final String label;
+
+  static ResponseType forCategory(String category) {
+    const matching = {
+      'categorization', 'match', 'flash', 'puzzle', 'patternComplete',
+      'oddOne', 'antonyms', 'synonyms', 'homophones',
+    };
+    const ordering = {
+      'number_ordering', 'rhythmic_counting', 'event_ordering', 'eventOrder',
+      'word_ordering', 'alphabetical', 'fill_blank',
+    };
+    const naming = {'pronunciation', 'communication', 'dialogue'};
+    const drawing = {
+      'straightLine', 'wavyLine', 'shape', 'digit', 'uppercaseLetter',
+      'lowercaseLetter', 'word', 'freeDraw', 'connectDots', 'lineFollow',
+      'letter', 'pattern', 'coloring',
+    };
+    if (category == SkillMap.scenarioCategory) return ResponseType.selecting;
+    if (matching.contains(category)) return ResponseType.matching;
+    if (ordering.contains(category)) return ResponseType.ordering;
+    if (naming.contains(category)) return ResponseType.naming;
+    if (drawing.contains(category)) return ResponseType.drawing;
+    if (category.startsWith('routine')) return ResponseType.routineStep;
+    return ResponseType.selecting;
+  }
+}

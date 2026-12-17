@@ -15,9 +15,11 @@ enum PromptLevel {
   /// Sözel ipucu. Uygulamada: çocuk yönergeyi tekrar dinledi.
   verbal('sözel ipucuyla'),
 
-  /// Görsel ipucu veya model olma. Uygulamada: bekleme süresi dolunca
-  /// ipucu gösterildi.
-  model('görsel/model ile'),
+  /// Görsel ipucu. Uygulamada: bekleme süresi dolunca doğru şık işaretlendi.
+  visual('görsel ipucuyla'),
+
+  /// Model olma (yetişkin gösterir). Eski kayıtlardaki `hint` buraya düşer.
+  model('model olarak'),
 
   /// Fiziksel yardım.
   physical('fiziksel yardımla');

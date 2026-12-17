@@ -13,6 +13,7 @@ import '../../assignments/presentation/assignment_providers.dart';
 import '../../education/presentation/activity_session_controller.dart';
 import '../../family/presentation/family_pin_sheet.dart';
 import '../../family/presentation/family_session_providers.dart';
+import '../../placement/presentation/placement_screen.dart';
 import 'student_modules_grid.dart';
 
 /// Öğrenci ana ekranı — ödevler + öğrenme modülleri.
@@ -108,6 +109,8 @@ class StudentHomeScreen extends ConsumerWidget {
                   activityCount: progress.count,
                   reduce: reduce,
                 ),
+                const SizedBox(height: 16),
+                ..._placementSection(context, ref),
                 const SizedBox(height: 22),
                 ..._learnSection(
                   context,
@@ -130,6 +133,35 @@ class StudentHomeScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// Giriş değerlendirmesi: yapılmadıysa öne çıkar, yapıldıysa yenileme bağlantısı.
+  List<Widget> _placementSection(BuildContext context, WidgetRef ref) {
+    final studentId = ref.watch(placementStudentIdProvider);
+    final done = ref.watch(placementResultsProvider(studentId)).isNotEmpty;
+    if (done) {
+      return [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () => context.push('/student/placement'),
+            icon: const Icon(Icons.fact_check_outlined, size: 18),
+            label: const Text('Giriş değerlendirmesini yenile (yetişkinle)'),
+          ),
+        ),
+      ];
+    }
+    return [
+      EducationHeroArea(
+        title: 'Giriş Değerlendirmesi',
+        subtitle: 'Yetişkinle birlikte, yaklaşık 10 dakika. Her alanda '
+            'nereden başlanacağını belirler.',
+        icon: Icons.fact_check_outlined,
+        iconBackground: const Color(0xFFFFF7ED),
+        iconColor: const Color(0xFFEA580C),
+        onTap: () => context.push('/student/placement'),
+      ),
+    ];
   }
 
   /// Bugün tamamlanan etkinlik sayısı (oturum + kategori proxy).

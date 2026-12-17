@@ -15,6 +15,26 @@ enum LearningPhase {
 
 /// Aşama geçiş ölçütleri. Pilot verisiyle akademik ortakla ayarlanacak.
 class PhaseCriteria {
+  /// Öğretmenin BEP'teki ölçütüyle edinim eşiğini değiştirir.
+  PhaseCriteria withAcquisition({double? rate, int? sessions}) => PhaseCriteria(
+        minFirstTriesPerSession: minFirstTriesPerSession,
+        acquisitionRate: rate ?? acquisitionRate,
+        acquisitionSessions: sessions ?? acquisitionSessions,
+        fluencyRate: fluencyRate,
+        fluencySessions: fluencySessions,
+        fluencyLatencyFactor: fluencyLatencyFactor,
+        minFluencyTargetMs: minFluencyTargetMs,
+        maintenanceGap: maintenanceGap,
+        maintenanceRate: maintenanceRate,
+        generalizationMinTrials: generalizationMinTrials,
+        generalizationRate: generalizationRate,
+      );
+
+  /// İnsan dilinde ölçüt, ör. "Art arda 3 oturumda %80 bağımsız doğru".
+  String get acquisitionText =>
+      'Art arda $acquisitionSessions oturumda '
+      '%${(acquisitionRate * 100).round()} bağımsız doğru';
+
   const PhaseCriteria({
     this.minFirstTriesPerSession = 5,
     this.acquisitionRate = 0.8,
@@ -77,6 +97,9 @@ class SkillPhaseStatus {
     this.fluencyTargetMs,
     this.maintenanceDue,
     this.maintenanceFailed = false,
+    this.criterionMetAt,
+    this.sessionsToCriterion,
+    this.criterion = const PhaseCriteria(),
   });
 
   final String skill;
@@ -96,6 +119,15 @@ class SkillPhaseStatus {
   final double? fluencyTargetMs;
   final DateTime? maintenanceDue;
   final bool maintenanceFailed;
+
+  /// BEP ölçütünün (edinim) karşılandığı oturumun tarihi.
+  final DateTime? criterionMetAt;
+
+  /// Ölçüte ulaşana kadar geçen ölçülebilir oturum sayısı.
+  final int? sessionsToCriterion;
+
+  /// Bu alanda kullanılan ölçüt (öğretmen girdiyse onunki).
+  final PhaseCriteria criterion;
 }
 
 /// Denemelerden her beceri alanının öğrenme aşamasını tespit eder.
@@ -104,14 +136,22 @@ class SkillPhaseEngine {
 
   final PhaseCriteria criteria;
 
-  List<SkillPhaseStatus> evaluateAll(List<Trial> trials, {DateTime? now}) {
+  List<SkillPhaseStatus> evaluateAll(
+    List<Trial> trials, {
+    DateTime? now,
+    Map<String, PhaseCriteria> overrides = const {},
+  }) {
     final byCategory = <String, List<Trial>>{};
     for (final t in trials) {
       if (t.category.isEmpty) continue;
       byCategory.putIfAbsent(t.category, () => []).add(t);
     }
     final result = [
-      for (final e in byCategory.entries) evaluate(e.value, now: now),
+      for (final e in byCategory.entries)
+        overrides[e.key] == null
+            ? evaluate(e.value, now: now)
+            : SkillPhaseEngine(criteria: overrides[e.key]!)
+                .evaluate(e.value, now: now),
     ]..sort((a, b) => b.sessionCount.compareTo(a.sessionCount));
     return result;
   }
@@ -131,8 +171,12 @@ class SkillPhaseEngine {
     DateTime? fluentAt;
     DateTime? maintainedAt;
     var maintenanceFailed = false;
+    DateTime? criterionMetAt;
+    int? sessionsToCriterion;
+    var sessionIndex = 0;
 
     for (final s in sessions) {
+      sessionIndex++;
       switch (phase) {
         case LearningPhase.acquisition:
           if (s.correctLatencyMedianMs != null) {
@@ -142,6 +186,8 @@ class SkillPhaseEngine {
           if (streak >= c.acquisitionSessions) {
             phase = LearningPhase.fluency;
             streak = 0;
+            criterionMetAt = s.start;
+            sessionsToCriterion = sessionIndex;
             final base = EngineStats.median(acquisitionLatencies);
             fluencyTarget = base == null
                 ? null
@@ -208,6 +254,9 @@ class SkillPhaseEngine {
       fluencyTargetMs: fluencyTarget,
       maintenanceDue: maintenanceDue,
       maintenanceFailed: maintenanceFailed,
+      criterionMetAt: criterionMetAt,
+      sessionsToCriterion: sessionsToCriterion,
+      criterion: c,
       progress: _progress(phase, streak, completed, novelN, novelOk,
           maintenanceDue, now ?? DateTime.now()),
       nextStep: _nextStep(phase, completed, maintenanceFailed, sessions,

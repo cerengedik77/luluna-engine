@@ -35,6 +35,7 @@ import '../features/memory/presentation/memory_hub_screen.dart';
 import '../features/onboarding/child_profile_screen.dart';
 import '../features/consent/pilot_consent.dart';
 import '../features/consent/pilot_consent_screen.dart';
+import '../features/placement/presentation/placement_screen.dart';
 import '../features/engine/presentation/engine_module_scope.dart';
 import '../features/onboarding/kvkk_consent_screen.dart';
 import '../features/onboarding/permissions_intro_screen.dart';
@@ -295,6 +296,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/student',
         builder: (context, state) => const StudentHomeScreen(),
+      ),
+      GoRoute(
+        path: '/student/placement',
+        builder: (context, state) => const PlacementScreen(),
       ),
       GoRoute(
         path: '/student/learn',

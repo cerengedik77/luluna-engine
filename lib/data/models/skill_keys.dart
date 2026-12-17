@@ -19,6 +19,7 @@ abstract final class SkillKeys {
   static const aac = 'aac';
   static const fiveW1h = '5n1k';
   static const antonyms = 'zit_kavramlar';
+  static const concepts = 'kavramlar';
   static const puzzle = 'puzzle';
 
   /// MVP’de seviye takip edilen beceriler.
@@ -58,6 +59,7 @@ abstract final class SkillKeys {
         aac => 'AAC Panosu',
         fiveW1h => '5N1K',
         antonyms => 'Zıt Kavramlar',
+        concepts => 'Kavramlar',
         puzzle => 'Yapboz',
         _ => key,
       };
@@ -75,6 +77,7 @@ abstract final class SkillKeys {
         'fractions' => fractions,
         'five_w1h' => fiveW1h,
         'antonyms' => antonyms,
+        'concepts' => concepts,
         'puzzle' => puzzle,
         'straightLine' ||
         'wavyLine' ||
@@ -114,6 +117,7 @@ abstract final class SkillKeys {
         fractions => 'fractions',
         fiveW1h => 'five_w1h',
         antonyms => 'antonyms',
+        concepts => 'concepts',
         puzzle => 'puzzle',
         tracing => 'lineFollow',
         coloring => 'coloring',
@@ -140,7 +144,7 @@ abstract final class SkillKeys {
         division ||
         fractions =>
           SkillArea.mathematics,
-        fiveW1h || antonyms => SkillArea.language,
+        fiveW1h || antonyms || concepts => SkillArea.language,
         puzzle => SkillArea.puzzle,
         tracing => SkillArea.tracing,
         coloring => SkillArea.coloring,

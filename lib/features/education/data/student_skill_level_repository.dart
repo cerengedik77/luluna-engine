@@ -82,4 +82,31 @@ class StudentSkillLevelRepository {
     await _saveMap(all);
     return next;
   }
+
+  /// Giriş değerlendirmesinin başlangıç düzeyi — `source = systemSuggested`.
+  /// Öğretmenin elle verdiği seviye varsa ona dokunmaz.
+  Future<void> setPlacementLevel({
+    required String studentId,
+    required String skillKey,
+    required SkillTier tier,
+  }) async {
+    final all = _loadMap();
+    final list = [...(all[studentId] ?? const <StudentSkillLevel>[])];
+    final idx = list.indexWhere((e) => e.effectiveSkillKey == skillKey);
+    if (idx >= 0 && list[idx].source == SkillLevelSource.teacherSet) return;
+    final next = StudentSkillLevel(
+      skill: SkillKeys.areaFor(skillKey),
+      skillKey: skillKey,
+      tier: tier,
+      source: SkillLevelSource.systemSuggested,
+      updatedAt: DateTime.now(),
+    );
+    if (idx >= 0) {
+      list[idx] = next;
+    } else {
+      list.add(next);
+    }
+    all[studentId] = list;
+    await _saveMap(all);
+  }
 }
