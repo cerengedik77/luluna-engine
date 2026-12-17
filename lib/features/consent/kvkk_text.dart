@@ -3,7 +3,7 @@
 /// değişirse metin ve [version] birlikte güncellenmelidir.
 abstract final class KvkkText {
   /// Metin değişince artar; rıza ekranı yeniden gösterilir.
-  static const version = 'kvkk-2026-12-18';
+  static const version = 'kvkk-2026-12-18b';
 
   static const contactEmail = 'iletisim.luluna@gmail.com';
 
@@ -66,9 +66,7 @@ abstract final class KvkkText {
           'dayanır. Konuşma egzersizlerinde ses tanıma telefonun kendi '
           'hizmetiyle yapılır (Android’de Google, iOS’ta Apple); bu hizmet '
           'sesi işlemek için kendi sunucularına gönderebilir. LuLuna ses '
-          'kaydı saklamaz. Pilot araştırmaya ayrıca izin verirseniz yalnızca '
-          'kimliği çıkarılmış veriler araştırma ekibiyle paylaşılır. Yasal '
-          'zorunluluk halinde yetkili kamu kurumlarına aktarım yapılabilir.',
+          'kaydı saklamaz. Yasal zorunluluk halinde yetkili kamu kurumlarına aktarım yapılabilir.',
     ),
     (
       '7. Toplama yöntemi',
@@ -96,33 +94,32 @@ abstract final class KvkkText {
     ),
   ];
 
-  /// Aydınlatma okundu onayı.
-  static const noticeAck =
-      'Aydınlatma metnini okudum ve anladım.';
+  /// Açık rıza metni (aydınlatmanın sonunda, standart biçimde).
+  static const consentSection = (
+    '10. Açık rıza metni',
+    'Yukarıdaki aydınlatma metnini okudum. Kendi kişisel verilerimin ve '
+        'velisi/yasal temsilcisi olduğum çocuğun gelişim, davranış ve '
+        'hassasiyet bilgileri dahil kişisel verilerinin belirtilen amaçlarla '
+        'işlenmesine, davet kodu verdiğim öğretmenle paylaşılmasına ve '
+        'Almanya’daki (AB) sunucularda saklanmasına özgür irademle açık rıza '
+        'veriyorum. Rızamı dilediğim zaman $contactEmail adresine yazarak '
+        'veya hesabımı silerek geri çekebileceğimi biliyorum.',
+  );
 
-  /// Açık rıza: özel nitelikli veri.
-  static const healthConsent =
-      'Çocuğumun gelişim, davranış ve hassasiyet bilgilerinin (özel nitelikli '
-      'veri) yukarıdaki amaçlarla işlenmesine açık rıza veriyorum.';
+  /// Öğretmen hesabı için açık rıza.
+  static const teacherConsentSection = (
+    '10. Öğretmen taahhüdü ve açık rıza',
+    'Yukarıdaki aydınlatma metnini okudum. Hesap verilerimin belirtilen '
+        'amaçlarla işlenmesine ve Almanya’daki (AB) sunucularda saklanmasına '
+        'açık rıza veriyorum. Veli davet koduyla bana bağlanan öğrencilerin '
+        'verilerine yalnızca eğitim amacıyla erişeceğimi ve bu verileri '
+        'uygulama dışına çıkarmayacağımı kabul ediyorum.',
+  );
 
-  /// Açık rıza: yurt dışına aktarım.
-  static const transferConsent =
-      'Verilerin Almanya’daki (AB) sunucularda saklanması için yurt dışına '
-      'aktarılmasına açık rıza veriyorum.';
-
-  /// Öğretmen hesabı için açık rıza (çocuk profili sorulmaz; öğretmen
-  /// yalnızca velinin davet koduyla bağlanan öğrencilerin verisini görür).
-  static const teacherConsent =
-      'Öğretmen olarak, veli davet koduyla bana bağlanan öğrencilerin '
-      'verilerine yalnızca eğitim amacıyla erişeceğimi ve bu verileri '
-      'uygulama dışına çıkarmayacağımı kabul ediyorum.';
-
-  static const transferConsentTeacher =
-      'Hesap verilerimin Almanya’daki (AB) sunucularda saklanması için yurt '
-      'dışına aktarılmasına açık rıza veriyorum.';
-
-  /// İsteğe bağlı: mikrofon.
-  static const micConsent =
-      'Konuşma egzersizlerinde mikrofonun kullanılmasına izin veriyorum '
-      '(isteğe bağlı; vermezseniz bu egzersizler sesli çalışmaz).';
+  /// Tek onay kutusunun metni.
+  static const acceptParent =
+      'Aydınlatma Metni’ni okudum, Açık Rıza Metni’ni kabul ediyorum.';
+  static const acceptTeacher =
+      'Aydınlatma Metni’ni okudum, Öğretmen Taahhüdü ve Açık Rıza Metni’ni '
+      'kabul ediyorum.';
 }
