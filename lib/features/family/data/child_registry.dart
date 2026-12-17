@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../data/models/family_linking.dart';
 import '../../../data/providers.dart';
 
 /// Velinin kayıtlı çocuklarından biri. İlk çocuğun anahtarı boştur (eski
