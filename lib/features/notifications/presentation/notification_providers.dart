@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
+import '../../../data/models/user_role.dart';
 import '../../../data/providers.dart';
 import '../../../data/services/notification_dispatcher.dart';
 import '../../assignments/domain/assignment_models.dart';
@@ -89,6 +90,14 @@ Future<void> notifyHomeworkCompleted({
   required List<String> ids,
 }) async {
   if (ids.isEmpty) return;
+  // Bulut sürümünde "ödev tamamlandı" bildirimi öğretmenin telefonunda
+  // çıkar (öğretmen durumu buluttan alınca); çocuğun/velinin cihazında değil.
+  final role = read(appStateProvider).role;
+  if (read(supabaseClientProvider) != null &&
+      role != UserRole.teacher &&
+      role != UserRole.admin) {
+    return;
+  }
   final all = read(assignmentRepositoryProvider).loadAll();
   for (final a in all) {
     if (!ids.contains(a.id)) continue;

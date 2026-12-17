@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart';
 
 import '../../../data/providers.dart';
 import '../../analytics/presentation/analytics_refresh.dart';
+import '../../notifications/presentation/notification_providers.dart';
 import '../data/assignment_cloud_sync.dart';
 import '../data/assignment_repository.dart';
 import '../domain/assignment_models.dart';
@@ -111,7 +112,21 @@ Future<bool> pullHomeworkFromCloud(ProviderReader read) async {
 /// durumları buluttan gelir (veli ve öğretmen farklı cihaz/ağda olabilir).
 final teacherCloudRefreshProvider = FutureProvider.autoDispose<void>((ref) async {
   if (ref.read(supabaseClientProvider) == null) return;
+  final repo = ref.read(assignmentRepositoryProvider);
+  final before = {
+    for (final a in repo.loadAll()) a.id: a.completedStudentIds.length,
+  };
   await pullHomeworkFromCloud(ref.read);
+  // Çocuğun başka cihazda bitirdiği ödevler için öğretmene bildirim.
+  final newlyDone = [
+    for (final a in repo.loadAll())
+      if (before.containsKey(a.id) &&
+          a.completedStudentIds.length > before[a.id]!)
+        a.id,
+  ];
+  if (newlyDone.isNotEmpty) {
+    await notifyHomeworkCompleted(read: ref.read, ids: newlyDone);
+  }
   await ref.read(appStateProvider.notifier).hydrateProgressFromCloud();
   ref.read(analyticsRefreshProvider.notifier).bump();
 });
