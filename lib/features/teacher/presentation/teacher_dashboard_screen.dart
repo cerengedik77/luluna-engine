@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +17,8 @@ import '../../assignments/presentation/assignment_providers.dart';
 import '../../account/presentation/profile_screen.dart';
 import '../../family/presentation/student_invite_ui.dart';
 import 'teacher_student_row.dart';
+import '../../../core/feature_flags.dart';
+import '../../notifications/presentation/notification_providers.dart';
 
 /// Öğretmen paneli — Stitch `stitch/teacher` ana sayfa.
 class TeacherDashboardScreen extends ConsumerWidget {
@@ -56,6 +60,10 @@ class TeacherDashboardScreen extends ConsumerWidget {
     final accessibility = ref.watch(educationAccessibilityProvider);
     final textTheme = Theme.of(context).textTheme;
     final reduce = accessibility.reducedDistractionMode;
+    // Bekleyen ödevler için günlük takip hatırlatmasını güncel tut.
+    unawaited(Future<void>.microtask(
+      () => refreshTeacherFollowUp(read: ref.read),
+    ));
     final rawName = auth?.displayName?.trim();
     final teacherName = TextUtils.fixTurkish(rawName);
     final studentCount = studentsAsync.asData?.value.length ?? 0;
@@ -177,8 +185,20 @@ class TeacherDashboardScreen extends ConsumerWidget {
                 const SizedBox(height: 14),
                 for (var i = 0; i < _tools.length; i++) ...[
                   _ToolRowCard(
-                    tool: _tools[i],
-                    showSubtitle: !reduce,
+                    tool: _tools[i].route == '/teacher/concepts' &&
+                            !FeatureFlags.paidFeatures
+                        ? const _TeacherTool(
+                            title: 'Kavram Motoru',
+                            subtitle: 'Ücretli sürümde açılacak',
+                            icon: Icons.lock_outline_rounded,
+                            route: '/teacher/concepts',
+                            iconBackground: Color(0xFFF1F5F9),
+                            iconColor: Color(0xFF64748B),
+                          )
+                        : _tools[i],
+                    showSubtitle: !reduce ||
+                        (_tools[i].route == '/teacher/concepts' &&
+                            !FeatureFlags.paidFeatures),
                     onTap: () => context.push(_tools[i].route),
                   ),
                   if (i != _tools.length - 1) const SizedBox(height: 12),

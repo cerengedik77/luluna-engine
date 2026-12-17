@@ -67,7 +67,7 @@ void main() {
       expect(bus.scheduled.single.body, contains('hâlâ açık'));
     });
 
-    test('ödev tamamlanınca günlük hatırlatma iptal', () async {
+    test('ödev bitince günlük çalışma hatırlatmasına döner', () async {
       final bus = RecordingNotificationDispatcher();
       final coord = HomeworkNotificationCoordinator(bus);
       await coord.syncDaily(
@@ -79,8 +79,7 @@ void main() {
         open: const [],
         prefs: const NotificationPrefs(),
       );
-      expect(bus.cancelled, contains(HomeworkNotificationCoordinator.dailyReminderId));
-      expect(bus.scheduled, isEmpty);
+      expect(bus.scheduled.last.body, contains('10 dakika'));
     });
   });
 

@@ -56,6 +56,10 @@ jobs:
           test/skill_map_test.dart
           lib/features/placement
           lib/features/meb_form
+          lib/features/assignments
+          lib/features/notifications
+          lib/core/feature_flags.dart
+          lib/app/widgets/paid_feature_screen.dart
           test/meb_form_test.dart
           lib/data/models/skill_keys.dart
           test/placement_bep_test.dart

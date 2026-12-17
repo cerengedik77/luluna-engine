@@ -23,6 +23,8 @@ import '../domain/activity_engine.dart';
 import '../domain/activity_models.dart';
 import '../domain/level_suggestion.dart';
 import '../domain/question_selection.dart';
+import '../../placement/domain/placement.dart';
+import '../../assignments/domain/assignment_models.dart';
 
 final activityAttemptRepositoryProvider =
     Provider<ActivityAttemptRepository>((ref) {
@@ -30,23 +32,31 @@ final activityAttemptRepositoryProvider =
     ref.watch(sharedPreferencesProvider),
     onAppended: (attempt) async {
       final area = SkillArea.values.asNameMap()[attempt.skill];
+      // Giriş değerlendirmesi ve öğretmen soruları kendi akışını yönetir.
+      final special = isPlacementAttempt(attempt) ||
+          attempt.category == customHomeworkCategory;
       // Soru oturumu dışındaki modüller de ortak deneme formatına girer;
       // matematik ve Türkçe oturumları motora kendileri bildirir.
-      if (area != SkillArea.mathematics && area != SkillArea.language) {
+      if (!special &&
+          area != SkillArea.mathematics &&
+          area != SkillArea.language) {
         ref.read(liveEngineProvider.notifier).recordModuleAttempt(attempt);
       }
       unawaited(ref.read(educationProgressSyncProvider).pushAttempt(attempt));
       // Ödev yalnızca doğru tamamlamada bitsin — yanlış deneme kaydı ödevi kapatmasın.
-      if (attempt.correct &&
+      if (!special &&
+          attempt.correct &&
           area != SkillArea.mathematics &&
           area != SkillArea.language) {
-        await ref.read(assignmentRepositoryProvider).markCompletedBySkill(
-              studentId: attempt.studentId,
-              skillName: attempt.skill,
-              category: attempt.category,
-            );
+        final done =
+            await ref.read(assignmentRepositoryProvider).markCompletedBySkill(
+                  studentId: attempt.studentId,
+                  skillName: attempt.skill,
+                  category: attempt.category,
+                );
         ref.read(assignmentRefreshProvider.notifier).bump();
         unawaited(refreshHomeworkReminders(read: ref.read));
+        unawaited(notifyHomeworkCompleted(read: ref.read, ids: done));
       }
       ref.read(analyticsRefreshProvider.notifier).bump();
     },
@@ -324,15 +334,17 @@ class ActivitySessionNotifier extends Notifier<ActivitySessionState?> {
       );
       await ref.read(activitySessionRepositoryProvider).append(event);
       ref.read(analyticsRefreshProvider.notifier).bump();
-      await ref.read(assignmentRepositoryProvider).markCompletedMatching(
-            studentId: engine.studentId,
-            skillName: result.skill,
-            category: result.category,
-            difficulty: result.difficulty,
-            questionCount: result.total,
-          );
+      final done =
+          await ref.read(assignmentRepositoryProvider).markCompletedMatching(
+                studentId: engine.studentId,
+                skillName: result.skill,
+                category: result.category,
+                difficulty: result.difficulty,
+                questionCount: result.total,
+              );
       ref.read(assignmentRefreshProvider.notifier).bump();
       unawaited(refreshHomeworkReminders(read: ref.read));
+      unawaited(notifyHomeworkCompleted(read: ref.read, ids: done));
       state = ActivitySessionState(
         engine: engine,
         startedAt: current.startedAt,

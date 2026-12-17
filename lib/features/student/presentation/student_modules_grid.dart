@@ -6,6 +6,7 @@ import '../../../app/widgets/education_ui.dart';
 import '../../../app/widgets/luluna_ui.dart';
 import '../../../core/app_features.dart';
 import '../data/student_modules.dart';
+import '../../../core/feature_flags.dart';
 
 /// Öğrenme kategorileri grid’i — ana sayfa (store) ve /student/learn ortak.
 class StudentModulesGrid extends StatelessWidget {
@@ -51,7 +52,7 @@ class StudentModulesGrid extends StatelessWidget {
             );
           },
         ),
-        if (showConcept) ...[
+        if (showConcept && FeatureFlags.paidFeatures) ...[
           const SizedBox(height: 14),
           _ConceptWideTile(
             module: StudentModules.concept,

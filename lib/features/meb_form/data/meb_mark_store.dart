@@ -104,4 +104,20 @@ class MebMarkStore {
       jsonEncode([for (final r in keep) r.toJson()]),
     );
   }
+
+  static String _ramKey(String s) => 'meb_ram_report_end_v1_$s';
+
+  /// RAM destek eğitim raporunun bitiş tarihi (öğretmen girer).
+  DateTime? ramReportEnd(String studentId) {
+    final raw = _prefs.getString(_ramKey(studentId));
+    return raw == null ? null : DateTime.tryParse(raw);
+  }
+
+  Future<void> setRamReportEnd(String studentId, DateTime? date) async {
+    if (date == null) {
+      await _prefs.remove(_ramKey(studentId));
+    } else {
+      await _prefs.setString(_ramKey(studentId), date.toIso8601String());
+    }
+  }
 }

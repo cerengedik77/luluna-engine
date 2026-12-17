@@ -6,9 +6,9 @@ import 'adaptation_policy.dart';
 import 'indicators.dart';
 
 enum PlanGoal {
-  warmUp('Isınma'),
-  reinforce('Pekiştirme'),
-  generalize('Genelleme');
+  warmUp('Kolay başlangıç'),
+  reinforce('Tekrar çalışılacak'),
+  generalize('Yeni örneklerle deneme');
 
   const PlanGoal(this.label);
   final String label;

@@ -82,3 +82,29 @@ Future<void> notifyHomeworkDeleted({
   await read(homeworkNotificationCoordinatorProvider).onDeleted(assignmentId);
   await refreshHomeworkReminders(read: read);
 }
+
+/// Tamamlanan ödevler için öğretmene bildirim.
+Future<void> notifyHomeworkCompleted({
+  required T Function<T>(ProviderListenable<T> provider) read,
+  required List<String> ids,
+}) async {
+  if (ids.isEmpty) return;
+  final all = read(assignmentRepositoryProvider).loadAll();
+  for (final a in all) {
+    if (!ids.contains(a.id)) continue;
+    await read(homeworkNotificationCoordinatorProvider).onCompleted(
+      a,
+      read(notificationPrefsProvider),
+    );
+  }
+}
+
+/// Öğretmenin bekleyen ödevleri için günlük takip hatırlatması.
+Future<void> refreshTeacherFollowUp({
+  required T Function<T>(ProviderListenable<T> provider) read,
+}) async {
+  await read(homeworkNotificationCoordinatorProvider).syncTeacherFollowUp(
+    teacherAssignments: read(teacherAssignmentsProvider),
+    prefs: read(notificationPrefsProvider),
+  );
+}

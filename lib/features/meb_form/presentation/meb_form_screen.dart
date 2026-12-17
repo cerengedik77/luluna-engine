@@ -13,6 +13,7 @@ import '../domain/meb_form_engine.dart';
 import '../domain/meb_form_models.dart';
 import '../domain/meb_osb_form.dart';
 import 'meb_form_providers.dart';
+import '../../notifications/presentation/notification_providers.dart';
 
 /// MEB OSB Destek Eğitim Programı Eğitsel Değerlendirme Formu.
 ///
@@ -65,6 +66,8 @@ class MebFormScreen extends ConsumerWidget {
               _Stat('Kayıtlı tur', '${rounds.length}/5'),
             ],
           ),
+          const SizedBox(height: 12),
+          _RamRenewalTile(studentId: studentId, studentName: studentName),
           const SizedBox(height: 12),
           Text('Önerilen modüller',
               style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
@@ -342,6 +345,75 @@ class _MarkBadge extends StatelessWidget {
           fontWeight: FontWeight.w800,
           fontSize: 16,
         ),
+      ),
+    );
+  }
+}
+
+
+/// RAM raporu bitiş tarihi ve yenileme hatırlatması.
+class _RamRenewalTile extends ConsumerWidget {
+  const _RamRenewalTile({required this.studentId, required this.studentName});
+  final String studentId;
+  final String studentName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(mebFormRefreshProvider);
+    final end = ref.watch(mebMarkStoreProvider).ramReportEnd(studentId);
+    final days = end?.difference(DateTime.now()).inDays;
+    final warn = days != null && days <= 30;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: warn ? const Color(0xFFFFF7ED) : null,
+        border: Border.all(
+          color: warn ? const Color(0xFFEA580C) : LulunaColors.outlineVariant,
+        ),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.event_note_outlined),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              end == null
+                  ? 'RAM raporu bitiş tarihi girilmedi. Girerseniz bitişten '
+                      '15 gün önce hatırlatılır.'
+                  : days! < 0
+                      ? 'RAM raporunun süresi ${mebDate(end)} tarihinde doldu.'
+                      : 'RAM raporu ${mebDate(end)} tarihinde bitiyor '
+                          '($days gün). Yeniden inceleme formu 15 gün önce '
+                          'gönderilmeli.',
+            ),
+          ),
+          TextButton(
+            onPressed: () async {
+              final now = DateTime.now();
+              final picked = await showDatePicker(
+                context: context,
+                initialDate: end ?? DateTime(now.year, now.month + 6, now.day),
+                firstDate: DateTime(now.year - 1),
+                lastDate: DateTime(now.year + 3),
+                helpText: 'RAM raporu bitiş tarihi',
+              );
+              if (picked == null) return;
+              await ref
+                  .read(mebMarkStoreProvider)
+                  .setRamReportEnd(studentId, picked);
+              await ref
+                  .read(homeworkNotificationCoordinatorProvider)
+                  .scheduleRamRenewal(
+                    studentId: studentId,
+                    studentName: studentName,
+                    reportEnd: picked,
+                  );
+              ref.read(mebFormRefreshProvider.notifier).bump();
+            },
+            child: Text(end == null ? 'Tarih gir' : 'Değiştir'),
+          ),
+        ],
       ),
     );
   }

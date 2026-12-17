@@ -81,10 +81,10 @@ bool isPlacementAttempt(ActivityAttempt a) =>
 /// Başlangıç düzeyi.
 enum PlacementLevel {
   /// Kolay düzeyde hiç doğru yok: öncül beceriler önce çalışılmalı.
-  foundation('Temel', 'Öncül becerilerle başlanmalı'),
-  easy('Kolay', 'Kolay düzeyden başlar'),
-  medium('Orta', 'Orta düzeyden başlar'),
-  hard('Zor', 'Zor düzeye kadar açık');
+  foundation('Temel', 'Kolay sorularda zorlandı; önce temel beceriler'),
+  easy('Kolay', 'Kolay seviyeden başlıyor'),
+  medium('Orta', 'Orta seviyeden başlıyor'),
+  hard('Zor', 'Tüm seviyeler açık');
 
   const PlacementLevel(this.label, this.description);
   final String label;
@@ -114,11 +114,12 @@ class PlacementSkillResult {
   int get asked => askedByTier.values.fold(0, (a, b) => a + b);
   int get correct => correctByTier.values.fold(0, (a, b) => a + b);
 
-  /// "Kolay 2/2 · Orta 1/2" gibi.
+  /// "Kolay sorularda 2'de 2 doğru · Orta sorularda 2'de 1 doğru" gibi.
   String get detail => [
         for (final t in SkillTier.values)
           if ((askedByTier[t] ?? 0) > 0)
-            '${t.label} ${correctByTier[t] ?? 0}/${askedByTier[t]}',
+            '${t.label} sorularda ${askedByTier[t]}\'de '
+                '${correctByTier[t] ?? 0} doğru',
       ].join(' · ');
 }
 

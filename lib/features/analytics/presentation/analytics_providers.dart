@@ -7,6 +7,7 @@ import '../domain/analytics_models.dart';
 import '../domain/analytics_service.dart';
 import '../domain/report_export_service.dart';
 import 'analytics_refresh.dart';
+import '../../placement/domain/placement.dart';
 
 export 'analytics_refresh.dart';
 
@@ -54,7 +55,12 @@ final reportExportServiceProvider = Provider<ReportExportService>(
 
 final studentAnalyticsProvider =
     Provider.family<StudentAnalytics, String>((ref, studentId) {
-  final attempts = ref.watch(activityAttemptRepositoryProvider).loadAll();
+  // Giriş değerlendirmesi ve aile gözlemi pratik değildir; hata ve başarı
+  // raporlarına girmez.
+  final attempts = [
+    for (final a in ref.watch(activityAttemptRepositoryProvider).loadAll())
+      if (!isPlacementAttempt(a)) a,
+  ];
   final sessions = ref.watch(activitySessionRepositoryProvider).loadAll();
   final range = dateRangeForPreset(ref.watch(reportDatePresetProvider));
   ref.watch(analyticsRefreshProvider);

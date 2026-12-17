@@ -35,6 +35,7 @@ import '../features/memory/presentation/memory_hub_screen.dart';
 import '../features/onboarding/child_profile_screen.dart';
 import '../features/consent/pilot_consent.dart';
 import '../features/consent/pilot_consent_screen.dart';
+import '../features/assignments/presentation/custom_homework_screen.dart';
 import '../features/placement/presentation/placement_screen.dart';
 import '../features/engine/presentation/engine_module_scope.dart';
 import '../features/onboarding/kvkk_consent_screen.dart';
@@ -54,6 +55,8 @@ import '../features/teacher/presentation/teacher_student_detail_screen.dart';
 import '../features/teacher/presentation/teacher_students_list_screen.dart';
 import '../features/tracing/domain/tracing_analyzer.dart';
 import '../features/tracing/presentation/tracing_hub_screen.dart';
+import '../core/feature_flags.dart';
+import 'widgets/paid_feature_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
@@ -310,8 +313,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const StudentHomeworkScreen(),
       ),
       GoRoute(
+        path: '/student/homework/custom/:id',
+        builder: (context, state) => CustomHomeworkScreen(
+          assignmentId: state.pathParameters['id'] ?? '',
+        ),
+      ),
+      GoRoute(
         path: '/student/concepts',
-        builder: (context, state) => const StudentConceptActivitiesScreen(),
+        builder: (context, state) => FeatureFlags.paidFeatures
+            ? const StudentConceptActivitiesScreen()
+            : const PaidFeatureScreen(
+                title: 'Kavram Etkinlikleri',
+                description: 'Bu bölüm ücretli sürümde açılacak.',
+                fallbackLocation: '/student',
+              ),
       ),
       GoRoute(
         path: '/student/math',
@@ -577,7 +592,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/teacher/concepts',
-        builder: (context, state) => const TeacherConceptScreen(),
+        builder: (context, state) => FeatureFlags.paidFeatures
+            ? const TeacherConceptScreen()
+            : const PaidFeatureScreen(
+                title: 'Kavram Motoru',
+                description: 'Yazdığınız kavramdan yapay zekâyla görsel ve '
+                    'etkinlik üretir. Pilot sürümünde kapalıdır; ödevleri '
+                    'hazır içerikten ya da kendi sorularınızla atayabilirsiniz.',
+                fallbackLocation: '/teacher',
+              ),
       ),
       GoRoute(
         path: '/teacher/reports',

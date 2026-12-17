@@ -19,6 +19,7 @@ class StudentHomeworkScreen extends ConsumerWidget {
   const StudentHomeworkScreen({super.key});
 
   static String? routeFor(HomeworkAssignment a) {
+    if (a.hasCustomQuestions) return '/student/homework/custom/${a.id}';
     return HomeworkCatalog.studentRoute(
       skill: a.skill,
       category: a.category,

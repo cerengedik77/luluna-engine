@@ -131,7 +131,8 @@ void main() {
       final r = PlacementRules.fromAttempts(attempts);
       expect(r, hasLength(1));
       expect(r.single.level, PlacementLevel.medium);
-      expect(r.single.detail, 'Kolay 2/2 · Orta 1/2');
+      expect(r.single.detail,
+          "Kolay sorularda 2'de 2 doğru · Orta sorularda 2'de 1 doğru");
     });
   });
 

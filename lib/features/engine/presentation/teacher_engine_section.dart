@@ -10,6 +10,7 @@ import '../../../data/models/skill_keys.dart';
 import '../../../data/models/skill_level.dart';
 import '../../../data/models/student_profile.dart';
 import '../../../data/providers.dart';
+import '../../analytics/domain/analytics_service.dart';
 import '../../assignments/domain/assignment_models.dart';
 import '../../assignments/domain/homework_catalog.dart';
 import '../../assignments/presentation/assignment_providers.dart';
@@ -273,10 +274,17 @@ class _PlanItemTileState extends ConsumerState<_PlanItemTile> {
       studentIds: [widget.studentId],
       createdAt: DateTime.now(),
     );
-    await ref.read(assignmentRepositoryProvider).upsert(assignment);
-    await ref.read(assignmentCloudSyncProvider).push(assignment);
+    final saved =
+        await ref.read(assignmentRepositoryProvider).upsert(assignment);
+    if (saved) {
+      try {
+        await ref.read(assignmentCloudSyncProvider).push(assignment);
+        await notifyHomeworkAssigned(read: ref.read, assignment: assignment);
+      } catch (_) {
+        // Bulut ve bildirim en iyi çaba; ödev cihazda kayıtlı.
+      }
+    }
     ref.read(assignmentRefreshProvider.notifier).bump();
-    await notifyHomeworkAssigned(read: ref.read, assignment: assignment);
     if (!mounted) return;
     setState(() {
       _busy = false;
@@ -370,6 +378,8 @@ String engineCategoryTitle(String skill, String category) {
       if (c.id == category) return c.title;
     }
   }
+  final label = AnalyticsService.categoryLabel(category);
+  if (label != category) return label;
   final key = SkillKeys.fromCategory(category);
   if (key != null) return SkillKeys.label(key);
   return category;
@@ -427,8 +437,10 @@ class _PlacementPanel extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              'Tarih: ${EngineFormat.date(date)} · Seviyeleri yukarıdaki '
-              '"Beceri Seviyeleri" bölümünden değiştirebilirsiniz.',
+              'Tarih: ${EngineFormat.date(date)}. Her alanda 2 kolay soruyla '
+              'başlanır; ikisi de doğruysa 2 orta, sonra 2 zor soru gelir. '
+              'Seviyeyi yukarıdaki "Beceri Seviyeleri" bölümünden '
+              'değiştirebilirsiniz.',
               style: text.bodySmall
                   ?.copyWith(color: LulunaColors.onSurfaceVariant),
             ),
@@ -706,63 +718,58 @@ abstract final class MonthlyReport {
       ..writeln('AYLIK PERFORMANS ÖZETİ')
       ..writeln('Öğrenci: $studentName')
       ..writeln('Dönem: ${EngineFormat.date(from)} – ${EngineFormat.date(now)}')
-      ..writeln('Kaynak: LuLuna uygulama içi ölçüt bağımlı denemeler')
+      ..writeln('Bilgiler, çocuğun LuLuna\'da oynadığı oyunlardan '
+          'kendiliğinden toplandı.')
       ..writeln();
     if (placement.isNotEmpty) {
-      b.writeln('GİRİŞ DEĞERLENDİRMESİ (eğitsel performans)');
+      b.writeln('1) BAŞLANGIÇ SEVİYELERİ (giriş değerlendirmesi)');
       for (final r in placement) {
         final skill = placementSkills.firstWhere(
           (s) => s.category == r.category,
           orElse: () => placementSkills.first,
         );
-        b.writeln('- ${skill.title}: ${r.level.label} (${r.detail})');
+        b.writeln('• ${skill.title}: ${r.level.description}. '
+            '(${r.detail})');
       }
       b.writeln();
     }
     final priorities = observationPriorities(observations);
     if (priorities.isNotEmpty) {
-      b.writeln('YETİŞKİN GÖZLEMİNE GÖRE ÖNCELİKLER');
+      b.writeln('2) AİLE GÖZLEMİNE GÖRE ÖNCELİKLER');
       for (final item in priorities) {
-        b.writeln('- ${item.text} (${observations[item.id]!.label}) → '
-            'MEB: ${item.meb.label}');
+        b.writeln('• ${item.text} (${observations[item.id]!.label})');
       }
       b.writeln();
     }
+    b.writeln('3) BU AY ÇALIŞILANLAR');
     if (metrics.isEmpty) {
-      b.writeln('Bu dönemde ölçülebilir oturum yok.');
+      b.writeln('Bu dönemde yeterli oyun verisi yok.');
       return b.toString();
     }
-    b.writeln('HEDEFLER');
     for (final m in metrics) {
       final s = m.status;
       final prompt = m.mostCommonPrompt;
+      final codes = mebGoalsByCategory[m.category] ?? const <String>[];
       b
         ..writeln()
-        ..writeln(engineCategoryTitle(m.skill, m.category).toUpperCase());
-      if (m.meb != null) b.writeln('MEB programı: ${m.meb!.label} (öneri)');
-      b
-        ..writeln('Cevap şekli: ${m.responseType.label}')
-        ..writeln('Ölçüt: ${s.criterion.acquisitionText}')
-        ..writeln(
-            'Yardımsız doğru: ${GoalMetricsBuilder.pct(m.independentRate)} '
-            '(${m.firstTries} soru)')
-        ..writeln(
-            'Yardımla doğru: ${GoalMetricsBuilder.pct(m.promptedRate)}')
-        ..writeln('En çok gereken yardım: '
-            '${prompt == null ? 'yardım gerekmedi' : '${mebPromptCode(prompt)} · ${promptPlainLabel(prompt)}'}')
-        ..writeln('Aşama: ${s.completed ? 'Tamamlandı' : s.phase.label}');
-      if (s.criterionMetAt != null) {
-        b.writeln('Ölçüte ulaştı: ${EngineFormat.date(s.criterionMetAt!)} '
-            '(${s.sessionsToCriterion} oturumda)');
-      } else {
-        b.writeln('Durum: ${s.progress}');
+        ..writeln('▸ ${engineCategoryTitle(m.skill, m.category)}');
+      for (final c in codes) {
+        b.writeln('  MEB hedefi $c: ${mebGoalByCode[c]?.text ?? ''}');
       }
-      b.writeln('Öneri: ${s.nextStep}');
+      b
+        ..writeln('  Yardımsız doğru: '
+            '${GoalMetricsBuilder.pct(m.independentRate)} '
+            '(${m.firstTries} soru)')
+        ..writeln('  En çok gereken yardım: '
+            '${prompt == null ? 'yardım gerekmedi' : promptPlainLabel(prompt)}')
+        ..writeln('  Durum: ${s.criterionMetAt != null ? 'Hedefe ulaştı '
+            '(${EngineFormat.date(s.criterionMetAt!)})' : 'Çalışılıyor'}'
+            ' · Hedef: ${s.criterion.acquisitionText}')
+        ..writeln('  Öneri: ${s.nextStep}');
     }
     b
       ..writeln()
-      ..writeln('Not: MEB program eşlemeleri öneridir; BEP ekibi onaylar. '
-          'Bu özet eğitsel gözlemdir, tanı değildir.');
+      ..writeln('Not: Bu özet eğitsel gözlemdir, tanı değildir.');
     return b.toString();
   }
 }
@@ -781,10 +788,27 @@ class _MebFormCard extends ConsumerWidget {
     final plus = results.where((r) => r.mark == MebMark.plus).length;
     final minus = results.where((r) => r.mark == MebMark.minus).length;
     final modules = MebFormEngine.suggestedModules(results);
+    ref.watch(mebFormRefreshProvider);
+    final end = ref.watch(mebMarkStoreProvider).ramReportEnd(studentId);
+    final days = end?.difference(DateTime.now()).inDays;
     return _Panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (days != null && days <= 30)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                days < 0
+                    ? 'RAM raporunun süresi doldu.'
+                    : 'RAM raporunun bitmesine $days gün kaldı. Yeniden '
+                        'inceleme formunu gönderin.',
+                style: text.bodyMedium?.copyWith(
+                  color: const Color(0xFFC2410C),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
           Text('MEB Değerlendirme Formu',
               style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),

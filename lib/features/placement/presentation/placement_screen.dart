@@ -602,8 +602,8 @@ class _ResultTile extends StatelessWidget {
                       color: LulunaColors.primary)),
             ],
           ),
-          Text('${result.level.description} · ${result.detail}',
-              style: text.bodySmall),
+          Text(result.level.description, style: text.bodyMedium),
+          Text('Sonuç: ${result.detail}', style: text.bodySmall),
           if (skill.meb != null)
             Text('MEB: ${skill.meb!.label}',
                 style: text.bodySmall

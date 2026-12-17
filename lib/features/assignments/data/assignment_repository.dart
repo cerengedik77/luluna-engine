@@ -88,6 +88,7 @@ class AssignmentRepository {
 
   /// Aynı içerik ve aynı öğrencilere açık (kimse bitirmemiş) ödevin anahtarı.
   static String _sameKey(HomeworkAssignment a) {
+    if (a.hasCustomQuestions) return 'custom|${a.id}';
     final ids = [...a.studentIds]..sort();
     return '${a.skill.name}|${a.category}|${a.difficulty.name}|'
         '${a.questionCount}|${ids.join(',')}';
@@ -125,11 +126,13 @@ class AssignmentRepository {
     ];
   }
 
-  Future<void> upsert(HomeworkAssignment assignment) async {
-    // Aynı ödev zaten açıksa yenisini ekleme.
-    if (openDuplicateOf(assignment) != null &&
+  /// Kaydeder. Aynı ödev aynı öğrencilere hâlâ açıksa yenisini eklemez ve
+  /// false döner (çağıran öğretmene söylemeli).
+  Future<bool> upsert(HomeworkAssignment assignment) async {
+    if (!assignment.hasCustomQuestions &&
+        openDuplicateOf(assignment) != null &&
         !loadAll().any((e) => e.id == assignment.id)) {
-      return;
+      return false;
     }
     final all = [...loadAll()];
     final i = all.indexWhere((e) => e.id == assignment.id);
@@ -138,6 +141,16 @@ class AssignmentRepository {
     } else {
       all.insert(0, assignment);
     }
+    await saveAll(all);
+    return true;
+  }
+
+  /// Belirli bir ödevi bu öğrenci için tamamlandı işaretler.
+  Future<void> markCompletedById(String id, String studentId) async {
+    final all = [...loadAll()];
+    final i = all.indexWhere((e) => e.id == id);
+    if (i < 0) return;
+    _stampCompleted(all, i, studentId);
     await saveAll(all);
   }
 

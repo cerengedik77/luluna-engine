@@ -2,6 +2,31 @@ import '../../../data/models/skill_level.dart';
 
 enum AssignmentProgressStatus { assigned, completed }
 
+/// Öğretmenin kendi yazdığı soru (görselsiz, 2–4 şık).
+class CustomQuestion {
+  const CustomQuestion({
+    required this.text,
+    required this.choices,
+    required this.answer,
+  });
+
+  final String text;
+  final List<String> choices;
+  final String answer;
+
+  Map<String, dynamic> toMap() =>
+      {'text': text, 'choices': choices, 'answer': answer};
+
+  factory CustomQuestion.fromMap(Map<String, dynamic> m) => CustomQuestion(
+        text: m['text'] as String? ?? '',
+        choices: List<String>.from(m['choices'] as List? ?? const []),
+        answer: m['answer'] as String? ?? '',
+      );
+}
+
+/// Öğretmenin kendi sorularından oluşan ödevin kategori kimliği.
+const customHomeworkCategory = 'teacher_custom';
+
 /// Öğretmenin atadığı ödev.
 class HomeworkAssignment {
   const HomeworkAssignment({
@@ -16,6 +41,7 @@ class HomeworkAssignment {
     required this.createdAt,
     this.dueAt,
     this.completedStudentIds = const [],
+    this.customQuestions = const [],
   });
 
   final String id;
@@ -29,6 +55,9 @@ class HomeworkAssignment {
   final DateTime createdAt;
   final DateTime? dueAt;
   final List<String> completedStudentIds;
+  final List<CustomQuestion> customQuestions;
+
+  bool get hasCustomQuestions => customQuestions.isNotEmpty;
 
   bool isAssignedTo(String studentId) =>
       AssignmentMatching.isForStudent(studentId, studentIds);
@@ -60,6 +89,7 @@ class HomeworkAssignment {
       createdAt: createdAt,
       dueAt: dueAt ?? this.dueAt,
       completedStudentIds: completedStudentIds ?? this.completedStudentIds,
+      customQuestions: customQuestions,
     );
   }
 
@@ -75,6 +105,8 @@ class HomeworkAssignment {
         'createdAt': createdAt.toIso8601String(),
         'dueAt': dueAt?.toIso8601String(),
         'completedStudentIds': completedStudentIds,
+        if (customQuestions.isNotEmpty)
+          'customQuestions': [for (final q in customQuestions) q.toMap()],
       };
 
   factory HomeworkAssignment.fromMap(Map<String, dynamic> map) {
@@ -95,6 +127,10 @@ class HomeworkAssignment {
       completedStudentIds: List<String>.from(
         map['completedStudentIds'] as List? ?? const [],
       ),
+      customQuestions: [
+        for (final q in (map['customQuestions'] as List? ?? const []))
+          CustomQuestion.fromMap(Map<String, dynamic>.from(q as Map)),
+      ],
     );
   }
 }

@@ -23,6 +23,15 @@ abstract class NotificationDispatcher {
     String? payload,
   });
 
+  /// Belirli bir tarihte bir kez gösterilir (geçmişteyse gösterilmez).
+  Future<void> scheduleAt({
+    required int id,
+    required DateTime when,
+    required String title,
+    required String body,
+    String? payload,
+  });
+
   Future<void> cancel(int id);
 }
 
@@ -45,6 +54,15 @@ class NoopNotificationDispatcher implements NotificationDispatcher {
     required int id,
     required int hour,
     required int minute,
+    required String title,
+    required String body,
+    String? payload,
+  }) async {}
+
+  @override
+  Future<void> scheduleAt({
+    required int id,
+    required DateTime when,
     required String title,
     required String body,
     String? payload,
@@ -89,6 +107,19 @@ class RecordingNotificationDispatcher implements NotificationDispatcher {
       title: title,
       body: body,
     ));
+  }
+
+  final scheduledAt = <({int id, DateTime when, String title})>[];
+
+  @override
+  Future<void> scheduleAt({
+    required int id,
+    required DateTime when,
+    required String title,
+    required String body,
+    String? payload,
+  }) async {
+    scheduledAt.add((id: id, when: when, title: title));
   }
 
   @override
@@ -223,6 +254,34 @@ class LocalNotificationDispatcher implements NotificationDispatcher {
       );
     } catch (e) {
       debugPrint('LocalNotificationDispatcher.schedule: $e');
+    }
+  }
+
+  @override
+  Future<void> scheduleAt({
+    required int id,
+    required DateTime when,
+    required String title,
+    required String body,
+    String? payload,
+  }) async {
+    await ensureInitialized();
+    if (!_ready) return;
+    _ensureTimeZone();
+    try {
+      final at = tz.TZDateTime.from(when, tz.local);
+      if (!at.isAfter(tz.TZDateTime.now(tz.local))) return;
+      await _plugin.zonedSchedule(
+        id: id,
+        scheduledDate: at,
+        notificationDetails: _details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        title: title,
+        body: body,
+        payload: payload,
+      );
+    } catch (e) {
+      debugPrint('LocalNotificationDispatcher.scheduleAt: $e');
     }
   }
 
