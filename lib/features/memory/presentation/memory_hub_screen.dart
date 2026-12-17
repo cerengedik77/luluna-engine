@@ -142,6 +142,19 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     );
   }
 
+  /// Tur bitince kutlamadan sonra kendiliğinden sonraki tura geç.
+  void _autoAdvance() {
+    final round = _roundIndex;
+    Future<void>.delayed(const Duration(milliseconds: 1600), () {
+      if (!mounted || !_boardComplete || _roundIndex != round) return;
+      if (_isLastRound) {
+        lulunaGoBack(context, fallbackLocation: '/student/memory');
+      } else {
+        _restart(nextRound: true);
+      }
+    });
+  }
+
   void _restart({bool nextRound = false}) {
     setState(() {
       if (nextRound) {
@@ -247,6 +260,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
       if (!mounted) return;
       setState(() => _sparkleIndexes.clear());
     }
+    if (result.boardComplete) _autoAdvance();
     if (result.boardComplete && _isLastRound) {
       await _persist(
         questionId: 'match-${_engine.pairCount}-r$_roundTotal',
@@ -265,6 +279,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
       _boardComplete = result.correct;
     });
     if (result.correct) {
+      _autoAdvance();
       if (_isLastRound) {
         await _persist(
           questionId: 'flash-${_engine.flashTarget?.pairId}-r$_roundTotal',
@@ -348,17 +363,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
             const SizedBox(height: 8),
             SizedBox(
               height: 48,
-              child: _boardComplete
-                  ? LulunaPrimaryButton(
-                      label: _isLastRound ? 'Bitir' : 'Devam Et',
-                      onPressed: _isLastRound
-                          ? () => lulunaGoBack(
-                                context,
-                                fallbackLocation: '/student/memory',
-                              )
-                          : () => _restart(nextRound: true),
-                    )
-                  : const SizedBox.shrink(),
+              child: const SizedBox.shrink(),
             ),
           ],
         ),

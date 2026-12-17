@@ -363,6 +363,7 @@ class AuthStateNotifier extends Notifier<AuthSession?> {
     required String email,
     required String password,
     String? displayName,
+    String? appRole,
   }) async {
     _forceSignedOut = false;
     final repo = ref.read(authRepositoryProvider);
@@ -370,6 +371,7 @@ class AuthStateNotifier extends Notifier<AuthSession?> {
       email: email,
       password: password,
       displayName: displayName,
+      appRole: appRole,
     );
     // Supabase e-posta onayı açıksa oturum olmayabilir.
     state = await repo.syncKvkkFromRemote() ?? repo.loadSession();

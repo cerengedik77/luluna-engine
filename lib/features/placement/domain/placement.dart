@@ -38,11 +38,6 @@ const placementSkills = <PlacementSkill>[
     title: 'Sayı tanıma',
   ),
   PlacementSkill(
-    category: 'alphabetical',
-    area: SkillArea.language,
-    title: 'Harf tanıma',
-  ),
-  PlacementSkill(
     category: 'antonyms',
     area: SkillArea.language,
     title: 'Zıt kavramlar',

@@ -19,6 +19,7 @@ abstract class AuthRepository {
     required String email,
     required String password,
     String? displayName,
+    String? appRole,
   });
 
   Future<AuthSession> signInEmail({
@@ -200,6 +201,7 @@ class LocalAuthRepository implements AuthRepository {
     required String email,
     required String password,
     String? displayName,
+    String? appRole,
   }) async {
     final normalized = email.trim().toLowerCase();
     if (normalized.isEmpty || !normalized.contains('@')) {

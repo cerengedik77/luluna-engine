@@ -156,6 +156,11 @@ class _PuzzlePlayScreenState extends ConsumerState<PuzzlePlayScreen> {
       if (result == PuzzlePlaceResult.snapped) {
         if (_board.isComplete) {
           _celebrate = true;
+          // Kutlamadan sonra kendiliğinden sonraki resme geç.
+          Future<void>.delayed(const Duration(milliseconds: 1800), () {
+            if (!mounted || !_celebrate) return;
+            setState(() => _loadBoard(nextScene: true));
+          });
         }
       } else {
         _board.returnToTray(pieceId);
@@ -363,16 +368,7 @@ class _PuzzlePlayScreenState extends ConsumerState<PuzzlePlayScreen> {
               ],
               if (_celebrate) ...[
                 const SizedBox(height: 12),
-                LulunaSuccessCelebrate(
-                  trailing: TextButton(
-                    onPressed: () =>
-                        setState(() => _loadBoard(nextScene: true)),
-                    style: TextButton.styleFrom(
-                      foregroundColor: LulunaColors.onSecondaryContainer,
-                    ),
-                    child: const Text('Sonraki'),
-                  ),
-                ),
+                const LulunaSuccessCelebrate(),
               ],
             ],
           ),

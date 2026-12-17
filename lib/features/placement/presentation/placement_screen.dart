@@ -200,7 +200,9 @@ class _PlacementScreenState extends ConsumerState<PlacementScreen> {
     _saving = true;
     final repo = ref.read(studentSkillLevelRepositoryProvider);
     for (final r in _results) {
-      final skill = placementSkills.firstWhere((s) => s.category == r.category);
+      final skill =
+          placementSkills.where((s) => s.category == r.category).firstOrNull;
+      if (skill == null) continue;
       final key = skill.skillKey;
       if (key == null) continue;
       await repo.setPlacementLevel(

@@ -7,6 +7,7 @@ import '../../app/widgets/education_hub_ui.dart';
 import '../../app/widgets/luluna_ui.dart';
 import '../../core/auth_error_mapper.dart';
 import '../../data/models/auth_session.dart';
+import '../../data/models/user_role.dart';
 import '../../data/providers.dart';
 import '../consent/kvkk_text.dart';
 
@@ -27,10 +28,18 @@ class _KvkkConsentScreenState extends ConsumerState<KvkkConsentScreen> {
   var _textExpanded = true;
   String? _error;
 
+  bool get _isTeacher {
+    final role = ref.read(appStateProvider).role;
+    return role == UserRole.teacher || role == UserRole.admin;
+  }
+
   Future<void> _continue() async {
+    final teacher = _isTeacher;
     if (!_accepted || !_health || !_transfer) {
       setState(() => _error =
-          'Devam etmek için ilk üç kutuyu işaretleyin. Mikrofon isteğe bağlıdır.');
+          teacher
+              ? 'Devam etmek için üç kutuyu da işaretleyin.'
+              : 'Devam etmek için ilk üç kutuyu işaretleyin. Mikrofon isteğe bağlıdır.');
       return;
     }
     setState(() {
@@ -41,7 +50,7 @@ class _KvkkConsentScreenState extends ConsumerState<KvkkConsentScreen> {
       final kvkk = KvkkConsent(
         privacyNotice: true,
         dataProcessing: true,
-        healthData: _health,
+        healthData: !_isTeacher && _health,
         micCamera: _mic,
         consentedAt: DateTime.now(),
       );
@@ -57,7 +66,10 @@ class _KvkkConsentScreenState extends ConsumerState<KvkkConsentScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final canSubmit = _accepted && _health && _transfer && !_busy;
+    final role = ref.watch(appStateProvider).role;
+    final teacher = role == UserRole.teacher || role == UserRole.admin;
+    final canSubmit =
+        _accepted && _health && _transfer && !_busy;
 
     return EducationChromeScaffold(
       title: 'Açık Rıza',
@@ -99,21 +111,26 @@ class _KvkkConsentScreenState extends ConsumerState<KvkkConsentScreen> {
                 text: KvkkText.noticeAck,
                 onChanged: (v) => setState(() => _accepted = v),
               ),
+              // Öğretmene çocuk sağlığı / hassasiyeti sorulmaz.
               _ConsentTick(
                 value: _health,
-                text: KvkkText.healthConsent,
+                text: teacher ? KvkkText.teacherConsent : KvkkText.healthConsent,
                 onChanged: (v) => setState(() => _health = v),
               ),
               _ConsentTick(
                 value: _transfer,
-                text: KvkkText.transferConsent,
+                text: teacher
+                    ? KvkkText.transferConsentTeacher
+                    : KvkkText.transferConsent,
                 onChanged: (v) => setState(() => _transfer = v),
               ),
-              _ConsentTick(
-                value: _mic,
-                text: KvkkText.micConsent,
-                onChanged: (v) => setState(() => _mic = v),
-              ),
+              if (!teacher) ...[
+                _ConsentTick(
+                  value: _mic,
+                  text: KvkkText.micConsent,
+                  onChanged: (v) => setState(() => _mic = v),
+                ),
+              ],
               if (_error != null) ...[
                 const SizedBox(height: 8),
                 Text(

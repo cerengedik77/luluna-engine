@@ -149,6 +149,15 @@ class _TracingPlayScreenState extends ConsumerState<TracingPlayScreen> {
     });
   }
 
+  /// Parmak kalkınca sessizce bakar; çizim tamamsa kabul eder. Değilse
+  /// çocuk çizmeye devam eder ya da "Kontrol Et"e basar.
+  void _autoCheck() {
+    final engine = _engine;
+    if (engine == null || engine.stroke.isEmpty) return;
+    if (widget.kind == TracingActivityKind.freeDraw) return;
+    if (engine.evaluate().completed) _evaluate();
+  }
+
   void _evaluate() {
     final engine = _engine;
     if (engine == null || engine.stroke.isEmpty) return;
@@ -161,6 +170,13 @@ class _TracingPlayScreenState extends ConsumerState<TracingPlayScreen> {
         : engine.evaluate();
     setState(() => _result = result);
     HapticFeedback.mediumImpact();
+    if (result.completed && _playlist != null) {
+      final item = _itemId;
+      Future<void>.delayed(const Duration(milliseconds: 1300), () {
+        if (!mounted || _itemId != item || _result?.completed != true) return;
+        _nextItem();
+      });
+    }
     // Her kontrol kayda geçer; başarıda tekrar yazmayı kes.
     if (!_recorded) {
       _record(result);
@@ -266,6 +282,8 @@ class _TracingPlayScreenState extends ConsumerState<TracingPlayScreen> {
                                   () => _engine?.onPanUpdate(d.localPosition),
                                 );
                               },
+                        // Çizgi tamamlandıysa düğmeye basmadan kabul edilir.
+                        onPanEnd: _checked ? null : (_) => _autoCheck(),
                         child: CustomPaint(
                           painter: _TracingPainter(
                             guide: _guidePath,

@@ -147,6 +147,7 @@ class SupabaseAuthRepository implements AuthRepository {
     required String email,
     required String password,
     String? displayName,
+    String? appRole,
   }) async {
     final normalized = email.trim().toLowerCase();
     if (normalized.isEmpty || !normalized.contains('@')) {
@@ -163,6 +164,8 @@ class SupabaseAuthRepository implements AuthRepository {
         data: {
           if (displayName != null && displayName.trim().isNotEmpty)
             'display_name': displayName.trim(),
+          // Veritabanı profili doğru rolle açılsın (öğretmen veli sanılmasın).
+          if (appRole != null) 'app_role': appRole,
         },
       );
       if (res.user == null) {

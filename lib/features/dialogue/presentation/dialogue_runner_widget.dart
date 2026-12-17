@@ -133,6 +133,7 @@ class _DialogueRunnerWidgetState extends State<DialogueRunnerWidget> {
       if (usedDemo) _demoStt = true;
     });
     widget.onAttempt?.call(eval.correct, text);
+    if (eval.advance) _autoContinue();
   }
 
   void _onChoice(String choice) {
@@ -143,6 +144,16 @@ class _DialogueRunnerWidgetState extends State<DialogueRunnerWidget> {
       _feedbackOk = eval.advance;
     });
     widget.onAttempt?.call(eval.correct, choice);
+    if (eval.advance) _autoContinue();
+  }
+
+  /// Doğru cevapta kutlamadan sonra kendiliğinden devam et.
+  void _autoContinue() {
+    final turn = _engine.index;
+    Future<void>.delayed(const Duration(milliseconds: 1300), () {
+      if (!mounted || !_feedbackOk || _engine.index != turn) return;
+      _onContinue();
+    });
   }
 
   void _onContinue() {
@@ -281,13 +292,7 @@ class _DialogueRunnerWidgetState extends State<DialogueRunnerWidget> {
                   else
                     LulunaTryAgain(message: _feedback!),
                 ],
-                if (_feedbackOk) ...[
-                  const SizedBox(height: 16),
-                  LulunaPrimaryButton(
-                    label: 'Devam Et',
-                    onPressed: _onContinue,
-                  ),
-                ],
+
               ],
             ),
           ),

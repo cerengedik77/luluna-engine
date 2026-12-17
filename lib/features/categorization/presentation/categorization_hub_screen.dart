@@ -121,11 +121,25 @@ class _CategorizationPlayScreenState
     });
   }
 
+  /// Doğruysa kutlamadan sonra kendiliğinden sonrakine geç.
+  void _autoAdvance() {
+    final index = _questionIndex;
+    Future<void>.delayed(const Duration(milliseconds: 1300), () {
+      if (!mounted || !_passed || _questionIndex != index) return;
+      if (_isLast) {
+        lulunaGoBack(context, fallbackLocation: '/student/categorize');
+      } else {
+        _nextQuestion();
+      }
+    });
+  }
+
   Future<void> _check() async {
     final ok = _question.isCorrect(_placed);
     setState(() {
       _feedback = ok ? 'Doğru!' : 'Bazıları yanlış. Tekrar dene.';
     });
+    if (ok) _autoAdvance();
     if (ok && _recorded) return;
     if (ok) _recorded = true;
     final profile = ref.read(currentStudentProfileProvider).asData?.value;
@@ -323,6 +337,10 @@ class _CategorizationPlayScreenState
                               _feedback = null;
                               _recorded = false;
                             });
+                            // Hepsi yerleşince kendiliğinden kontrol edilir.
+                            if (_placed.length == _question.items.length) {
+                              _check();
+                            }
                           },
                         ),
                       ),
@@ -340,21 +358,6 @@ class _CategorizationPlayScreenState
                   LulunaTryAgain(message: _feedback!),
               ],
               const SizedBox(height: 12),
-              LulunaPrimaryButton(
-                label: _passed
-                    ? (_isLast ? 'Bitir' : 'Devam Et')
-                    : 'Kontrol Et',
-                onPressed: _passed
-                    ? (_isLast
-                        ? () => lulunaGoBack(
-                              context,
-                              fallbackLocation: '/student/categorize',
-                            )
-                        : _nextQuestion)
-                    : (_placed.length == _question.items.length
-                        ? _check
-                        : null),
-              ),
             ],
           ),
         ),

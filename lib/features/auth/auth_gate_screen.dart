@@ -134,10 +134,14 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       }, isRegister: false);
 
   Future<void> _register() => _run(() async {
+        final path = ref.read(loginPathProvider);
         await ref.read(authStateProvider.notifier).registerEmail(
               email: _email.text,
               password: _password.text,
               displayName: _name.text,
+              appRole: path == LoginPath.teacher && AppFeatures.enableTeacher
+                  ? UserRole.teacher.name
+                  : UserRole.parent.name,
             );
       }, isRegister: true);
 
@@ -205,7 +209,10 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     }
     try {
       await ref.read(authStateProvider.notifier).ensureKvkkSynced();
-      if (ref.read(appStateProvider).role == null) {
+      // Kullanıcının seçtiği giriş yolu rolü belirler. Buluttaki profil
+      // varsayılan olarak "veli" açılmış olabilir; öğretmen girişinde öğretmen
+      // ekranı gelmeli, çocuk profili soruları değil.
+      if (ref.read(appStateProvider).role != role) {
         await ref.read(appStateProvider.notifier).selectRole(role);
       }
       if (!mounted) return;

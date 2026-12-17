@@ -245,6 +245,16 @@ class _CognitionPlayScreenState extends ConsumerState<CognitionPlayScreen> {
     setState(() => _load(next: true));
   }
 
+  /// Doğru cevaptan sonra kutlama görünsün, sonra kendiliğinden geç.
+  /// Yanlışta beklenir; çocuk yeniden dener.
+  void _autoAdvance() {
+    final index = _questionIndex;
+    Future<void>.delayed(const Duration(milliseconds: 1300), () {
+      if (!mounted || !_passed || _questionIndex != index) return;
+      _onPassedContinue();
+    });
+  }
+
   VoidCallback get _onPassedContinue {
     if (_isLastPattern) {
       return _tracksSession
@@ -312,14 +322,17 @@ class _CognitionPlayScreenState extends ConsumerState<CognitionPlayScreen> {
           ? 'oddOne'
           : 'patternComplete',
     );
+    if (ok) _autoAdvance();
   }
 
+  /// Şıkka dokunmak cevaptır; ayrıca "Kontrol Et" gerekmez.
   void _answerPattern(String choice) {
     if (_passed) return;
     setState(() {
       _selectedChoice = choice;
       _feedback = null;
     });
+    _checkPattern();
   }
 
   void _checkSequence() {
@@ -343,6 +356,7 @@ class _CognitionPlayScreenState extends ConsumerState<CognitionPlayScreen> {
       correct: ok,
       category: 'eventOrder',
     );
+    if (ok) _autoAdvance();
   }
 
   void _answerData(String choice) {
@@ -445,17 +459,7 @@ class _CognitionPlayScreenState extends ConsumerState<CognitionPlayScreen> {
                 else
                   LulunaTryAgain(message: _feedback!),
               ],
-              if (_isChoiceQuiz) ...[
-                const SizedBox(height: 12),
-                LulunaPrimaryButton(
-                  label: _passed
-                      ? (_isLastPattern ? 'Bitir' : 'Devam Et')
-                      : 'Kontrol Et',
-                  onPressed: _passed
-                      ? _onPassedContinue
-                      : (_selectedChoice != null ? _checkPattern : null),
-                ),
-              ],
+
             ],
           ),
         ),
@@ -887,12 +891,14 @@ class _EventOrderView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        LulunaPrimaryButton(
-          label: passed
-              ? (isLast ? 'Bitir' : 'Devam Et')
-              : 'Kontrol Et',
-          onPressed: passed ? onContinue : onCheck,
-        ),
+        // Doğruysa kendiliğinden geçer; düğme yalnızca sırayı kontrol eder.
+        if (!passed)
+          LulunaPrimaryButton(
+            label: 'Kontrol Et',
+            onPressed: onCheck,
+          )
+        else
+          const SizedBox(height: 56),
       ],
     );
   }

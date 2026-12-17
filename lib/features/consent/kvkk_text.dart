@@ -110,6 +110,17 @@ abstract final class KvkkText {
       'Verilerin Almanya’daki (AB) sunucularda saklanması için yurt dışına '
       'aktarılmasına açık rıza veriyorum.';
 
+  /// Öğretmen hesabı için açık rıza (çocuk profili sorulmaz; öğretmen
+  /// yalnızca velinin davet koduyla bağlanan öğrencilerin verisini görür).
+  static const teacherConsent =
+      'Öğretmen olarak, veli davet koduyla bana bağlanan öğrencilerin '
+      'verilerine yalnızca eğitim amacıyla erişeceğimi ve bu verileri '
+      'uygulama dışına çıkarmayacağımı kabul ediyorum.';
+
+  static const transferConsentTeacher =
+      'Hesap verilerimin Almanya’daki (AB) sunucularda saklanması için yurt '
+      'dışına aktarılmasına açık rıza veriyorum.';
+
   /// İsteğe bağlı: mikrofon.
   static const micConsent =
       'Konuşma egzersizlerinde mikrofonun kullanılmasına izin veriyorum '
