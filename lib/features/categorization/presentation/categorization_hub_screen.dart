@@ -7,7 +7,6 @@ import '../../../app/theme.dart';
 import '../../../app/widgets/education_hub_ui.dart';
 import '../../../app/widgets/luluna_success_celebrate.dart';
 import '../../../app/widgets/luluna_try_again.dart';
-import '../../../app/widgets/luluna_ui.dart';
 import '../../../data/models/categorization_question.dart';
 import '../../../data/models/skill_keys.dart';
 import '../../../data/models/skill_level.dart';
