@@ -7,10 +7,8 @@ import '../../../app/widgets/education_hub_ui.dart';
 import '../../../data/models/skill_keys.dart';
 import '../../../data/models/skill_level.dart';
 import '../../../data/providers.dart';
-import '../../placement/domain/placement.dart';
-import '../../placement/presentation/placement_screen.dart';
+import '../../placement/presentation/tier_gate.dart';
 import '../domain/activity_models.dart';
-import 'activity_session_controller.dart';
 
 class CategoryHubScreen extends ConsumerWidget {
   const CategoryHubScreen({
@@ -100,28 +98,11 @@ class DifficultySelectScreen extends ConsumerWidget {
   final String categoryId;
   final String routePrefix;
 
-  /// Açık olan en yüksek seviye. Seviye kaydı yoksa hepsi açık.
-  /// Kayıtlı seviyede son 10 ilk denemenin %80'i doğruysa bir üstü açılır.
+  /// Açık olan en yüksek seviye (bkz. [openTierFor]).
   int _maxOpenTier(WidgetRef ref) {
     final key = SkillKeys.fromCategory(categoryId);
     if (key == null) return SkillTier.values.length - 1;
-    final studentId = ref.watch(placementStudentIdProvider);
-    final approved = ref.watch(approvedSkillTiersProvider(studentId))[key];
-    if (approved == null) return SkillTier.values.length - 1;
-    final recent = [
-      for (final a in ref
-          .watch(activityAttemptRepositoryProvider)
-          .forStudent(studentId)
-          .reversed)
-        if (a.category == categoryId &&
-            a.difficulty == approved.name &&
-            !isPlacementAttempt(a))
-          a,
-    ].take(10).toList();
-    final ok = recent.where((a) => a.correct).length;
-    final unlocked = recent.length >= 10 && ok >= 8;
-    final max = approved.index + (unlocked ? 1 : 0);
-    return max.clamp(0, SkillTier.values.length - 1);
+    return openTierFor(ref, key).index;
   }
 
   @override
@@ -154,14 +135,7 @@ class DifficultySelectScreen extends ConsumerWidget {
             accent: EducationAccent.at(i),
             chipLabel: i > maxOpen ? 'Kilitli' : null,
             onTap: i > maxOpen
-                ? () => ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Bu seviye, önceki seviyede başarı artınca ya da '
-                          'öğretmen açınca açılır.',
-                        ),
-                      ),
-                    )
+                ? () => showLockedTierMessage(context)
                 : () => context.push(
                       '$routePrefix/$categoryId/${SkillTier.values[i].name}',
                     ),

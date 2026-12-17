@@ -54,6 +54,11 @@ class GoalMetrics {
   double? get beforePromptRate =>
       correctTotal == 0 ? null : independentCorrect / correctTotal;
 
+  /// İlk denemede yardımla (ipucuyla) doğru oranı.
+  double? get promptedRate => firstTries == 0
+      ? null
+      : (correctTotal - independentCorrect) / firstTries;
+
   /// En sık gereken ipucu düzeyi (bağımsız hariç).
   PromptLevel? get mostCommonPrompt {
     PromptLevel? best;
@@ -91,6 +96,16 @@ class GoalMetrics {
     return '10 sorudan yaklaşık $tenths tanesini yardımsız yapıyor.';
   }
 }
+
+/// Öğretmen ve veli için ipucunun uygulamadaki karşılığı.
+String promptPlainLabel(PromptLevel p) => switch (p) {
+      PromptLevel.independent => 'Yardım gerekmedi',
+      PromptLevel.gestural => 'Jest ya da işaretle yardım',
+      PromptLevel.verbal => 'Soruyu tekrar dinledi',
+      PromptLevel.visual => 'Ekranda doğru şık gösterildi',
+      PromptLevel.model => 'Yetişkin yapıp gösterdi',
+      PromptLevel.physical => 'Elinden tutularak yardım',
+    };
 
 abstract final class GoalMetricsBuilder {
   /// [window] kadar geriye bakarak (varsayılan 30 gün) her alanın metrikleri.

@@ -86,7 +86,51 @@ class AssignmentRepository {
     );
   }
 
+  /// Aynı içerik ve aynı öğrencilere açık (kimse bitirmemiş) ödevin anahtarı.
+  static String _sameKey(HomeworkAssignment a) {
+    final ids = [...a.studentIds]..sort();
+    return '${a.skill.name}|${a.category}|${a.difficulty.name}|'
+        '${a.questionCount}|${ids.join(',')}';
+  }
+
+  static bool _untouched(HomeworkAssignment a) => a.completedStudentIds.isEmpty;
+
+  /// Aynı öğrenciye aynı ödev hâlâ açık mı?
+  HomeworkAssignment? openDuplicateOf(HomeworkAssignment a) {
+    final key = _sameKey(a);
+    for (final e in loadAll()) {
+      if (e.id != a.id && _untouched(e) && _sameKey(e) == key) return e;
+    }
+    return null;
+  }
+
+  /// Açık bir öğrenci için aynı alan/kategori/seviyede açık ödev var mı?
+  bool hasOpenFor({
+    required String studentId,
+    required String skillName,
+    required String category,
+    required String difficulty,
+  }) =>
+      openForStudent(studentId).any((e) =>
+          e.skill.name == skillName &&
+          e.category == category &&
+          e.difficulty.name == difficulty);
+
+  /// Yinelenen açık ödevleri tekilleştirir (en yenisi kalır).
+  static List<HomeworkAssignment> dedupe(List<HomeworkAssignment> items) {
+    final seen = <String>{};
+    return [
+      for (final a in items)
+        if (!_untouched(a) || seen.add(_sameKey(a))) a,
+    ];
+  }
+
   Future<void> upsert(HomeworkAssignment assignment) async {
+    // Aynı ödev zaten açıksa yenisini ekleme.
+    if (openDuplicateOf(assignment) != null &&
+        !loadAll().any((e) => e.id == assignment.id)) {
+      return;
+    }
     final all = [...loadAll()];
     final i = all.indexWhere((e) => e.id == assignment.id);
     if (i >= 0) {
@@ -101,7 +145,7 @@ class AssignmentRepository {
     await saveAll(loadAll().where((e) => e.id != id).toList());
   }
 
-  List<HomeworkAssignment> forTeacher(String teacherId) => loadAll()
+  List<HomeworkAssignment> forTeacher(String teacherId) => dedupe(loadAll())
       .where(
         (e) =>
             e.teacherId == teacherId ||
@@ -112,7 +156,7 @@ class AssignmentRepository {
       .toList();
 
   List<HomeworkAssignment> forStudent(String studentId) =>
-      loadAll().where((e) => e.isAssignedTo(studentId)).toList();
+      dedupe(loadAll()).where((e) => e.isAssignedTo(studentId)).toList();
 
   List<HomeworkAssignment> openForStudent(String studentId) => forStudent(
         studentId,

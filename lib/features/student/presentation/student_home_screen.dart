@@ -154,7 +154,7 @@ class StudentHomeScreen extends ConsumerWidget {
     return [
       EducationHeroArea(
         title: 'Giriş Değerlendirmesi',
-        subtitle: 'Yetişkinle birlikte, yaklaşık 10 dakika. Her alanda '
+        subtitle: 'Yetişkinle birlikte, 10-15 dakika. Her alanda '
             'nereden başlanacağını belirler.',
         icon: Icons.fact_check_outlined,
         iconBackground: const Color(0xFFFFF7ED),

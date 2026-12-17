@@ -33,7 +33,7 @@ class PhaseCriteria {
   /// İnsan dilinde ölçüt, ör. "Art arda 3 oturumda %80 bağımsız doğru".
   String get acquisitionText =>
       'Art arda $acquisitionSessions oturumda '
-      '%${(acquisitionRate * 100).round()} bağımsız doğru';
+      '%${(acquisitionRate * 100).round()} yardımsız doğru';
 
   const PhaseCriteria({
     this.minFirstTriesPerSession = 5,
@@ -305,7 +305,7 @@ class SkillPhaseEngine {
     switch (phase) {
       case LearningPhase.acquisition:
         return '$streak / ${c.acquisitionSessions} oturum '
-            '%${(c.acquisitionRate * 100).round()} bağımsız doğru';
+            '%${(c.acquisitionRate * 100).round()} yardımsız doğru';
       case LearningPhase.fluency:
         return '$streak / ${c.fluencySessions} oturum akıcı';
       case LearningPhase.maintenance:

@@ -27,24 +27,19 @@ class PlacementSkill {
 /// Pilotta yoklanan alanlar (soru bankasında görselli hazır sorusu olanlar).
 const placementSkills = <PlacementSkill>[
   PlacementSkill(
+    category: 'concepts',
+    area: SkillArea.language,
+    title: 'Kavramlar (büyük-küçük vb.)',
+  ),
+  PlacementSkill(
     category: 'number_recognition',
     area: SkillArea.mathematics,
     title: 'Sayı tanıma',
   ),
   PlacementSkill(
-    category: 'addition',
-    area: SkillArea.mathematics,
-    title: 'Toplama',
-  ),
-  PlacementSkill(
-    category: 'subtraction',
-    area: SkillArea.mathematics,
-    title: 'Çıkarma',
-  ),
-  PlacementSkill(
-    category: 'concepts',
+    category: 'alphabetical',
     area: SkillArea.language,
-    title: 'Kavramlar',
+    title: 'Harf tanıma',
   ),
   PlacementSkill(
     category: 'antonyms',
@@ -52,9 +47,24 @@ const placementSkills = <PlacementSkill>[
     title: 'Zıt kavramlar',
   ),
   PlacementSkill(
+    category: 'addition',
+    area: SkillArea.mathematics,
+    title: 'Toplama',
+  ),
+  PlacementSkill(
+    category: 'synonyms',
+    area: SkillArea.language,
+    title: 'Eş anlamlı kelimeler',
+  ),
+  PlacementSkill(
+    category: 'subtraction',
+    area: SkillArea.mathematics,
+    title: 'Çıkarma',
+  ),
+  PlacementSkill(
     category: 'five_w1h',
     area: SkillArea.language,
-    title: '5N1K (dinlediğini anlama)',
+    title: '5N1K (resimdeki olayı anlama)',
   ),
 ];
 
@@ -204,3 +214,112 @@ const placementPrerequisites = <String>[
   'Sesli ya da yetişkinin okuduğu bir yönergeye tepki veriyor.',
   'Bir yetişkin yanındayken 3–5 dakika etkinliğe katılabiliyor.',
 ];
+
+
+/// Yetişkin gözlemi: MEB programının "ihtiyaç belirleme" adımındaki
+/// görüşme ve kontrol listesi. Tabletle ölçülemeyen alanlar içindir.
+/// Maddeler programdaki bölümlere bağlıdır; cümleler ürün önerisidir.
+class ObservationItem {
+  const ObservationItem(this.id, this.text, this.meb);
+  final String id;
+  final String text;
+  final MebRef meb;
+}
+
+enum ObservationAnswer {
+  does('Yapıyor'),
+  withHelp('Yardımla yapıyor'),
+  notYet('Henüz yapmıyor');
+
+  const ObservationAnswer(this.label);
+  final String label;
+}
+
+const observationItems = <ObservationItem>[
+  ObservationItem(
+    'iletisim_isaret',
+    'İsteğini göstererek ya da işaretle bildirir.',
+    MebRef('Dil, İletişim ve Oyun', 'Söz Öncesi İletişim Dönemi'),
+  ),
+  ObservationItem(
+    'iletisim_soz',
+    'İsteğini kelimelerle söyler.',
+    MebRef('Dil, İletişim ve Oyun', 'Söz Dönemi İfade Edici Dil'),
+  ),
+  ObservationItem(
+    'yonerge',
+    '"Topu ver" gibi tek adımlı bir yönergeyi yerine getirir.',
+    MebRef('Dil, İletişim ve Oyun', 'Söz Dönemi Alıcı Dil'),
+  ),
+  ObservationItem(
+    'duygu',
+    'Resimde mutlu ve üzgün yüzü gösterir.',
+    MebRef(
+      'Sosyal Beceriler',
+      'Duyguları Tanıma, Anlama ve İfade Etme',
+      hedef: '3.2.1 Duyguları tanır.',
+    ),
+  ),
+  ObservationItem(
+    'selam',
+    'Selamlaşmaya karşılık verir.',
+    MebRef('Sosyal Beceriler', 'İletişim ve Etkileşim'),
+  ),
+  ObservationItem(
+    'esleme',
+    'Aynı iki resmi ya da nesneyi eşler.',
+    MebRef('Öğrenmeye Destek', 'Görsel Algı ve Bellek'),
+  ),
+  ObservationItem(
+    'kalem',
+    'Kalemle düz bir çizginin üzerinden gider.',
+    MebRef('Öğrenmeye Destek', 'Motor Beceriler'),
+  ),
+  ObservationItem(
+    'dis',
+    'Dişlerini fırçalar.',
+    MebRef('Öz Bakım Becerileri', 'Kişisel Bakım ve Temizlik'),
+  ),
+  ObservationItem(
+    'giyinme',
+    'Montunu ya da ceketini giyer.',
+    MebRef('Öz Bakım Becerileri', 'Giyinme ve Soyunma'),
+  ),
+  ObservationItem(
+    'alisveris',
+    'Markette istediği ürünü gösterir ya da ister.',
+    MebRef('Toplumsal Yaşam Becerileri', 'Alışveriş'),
+  ),
+];
+
+/// Gözlem kayıtlarının soru kimliği öneki.
+const observationQuestionPrefix = '${placementQuestionPrefix}obs:';
+const observationCategory = 'observation';
+
+/// Son kaydedilen gözlem cevapları (madde kimliği → cevap).
+Map<String, ObservationAnswer> observationsFromAttempts(
+  List<ActivityAttempt> all,
+) {
+  final sorted = all
+      .where((a) => a.questionId.startsWith(observationQuestionPrefix))
+      .toList()
+    ..sort((a, b) => a.attemptedAt.compareTo(b.attemptedAt));
+  return {
+    for (final a in sorted)
+      a.questionId.substring(observationQuestionPrefix.length):
+          ObservationAnswer.values.asNameMap()[a.givenAnswer] ??
+              ObservationAnswer.notYet,
+  };
+}
+
+/// Gözlemden çalışma önerileri: henüz yapmadığı ya da yardımla yaptığı
+/// maddelerin MEB bölümleri.
+List<ObservationItem> observationPriorities(
+  Map<String, ObservationAnswer> answers,
+) =>
+    [
+      for (final item in observationItems)
+        if (answers[item.id] == ObservationAnswer.notYet) item,
+      for (final item in observationItems)
+        if (answers[item.id] == ObservationAnswer.withHelp) item,
+    ];

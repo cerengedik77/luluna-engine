@@ -10,10 +10,12 @@ import '../../../app/widgets/luluna_success_celebrate.dart';
 import '../../../app/widgets/luluna_try_again.dart';
 import '../../../app/widgets/luluna_ui.dart';
 import '../../../core/memory/memory_engine.dart';
+import '../../../data/models/skill_keys.dart';
 import '../../../data/models/skill_level.dart';
 import '../../../data/providers.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
+import '../../placement/presentation/tier_gate.dart';
 
 enum MemoryMode {
   match('Kart Eşleştirme'),
@@ -84,7 +86,8 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
   void initState() {
     super.initState();
     _startedAt = DateTime.now();
-    _tier = SkillTier.easy;
+    // Seviye çocuğa göre: giriş değerlendirmesi/öğretmen + ilerleme.
+    _tier = openTierRead(ref, SkillKeys.memory);
     _engine = MemoryEngine(
       faces: MemoryEngine.defaultPool(),
       pairCount: _pairCountFor(_tier),

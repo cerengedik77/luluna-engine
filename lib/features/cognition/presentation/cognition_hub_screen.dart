@@ -13,6 +13,7 @@ import '../../../core/turkish_text.dart';
 import '../../../data/models/data_question.dart';
 import '../../../data/models/pattern_question.dart';
 import '../../../data/models/sequence_question.dart';
+import '../../../data/models/skill_keys.dart';
 import '../../../data/models/skill_level.dart';
 import '../../../data/providers.dart';
 import '../../education/domain/activity_models.dart';
@@ -20,6 +21,7 @@ import '../../education/presentation/activity_session_controller.dart';
 import '../data/data_question_factory.dart';
 import '../data/pattern_catalog.dart';
 import 'cognition_token.dart';
+import '../../placement/presentation/tier_gate.dart';
 
 enum CognitionActivity {
   pattern('Örüntü Tamamla'),
@@ -153,7 +155,9 @@ class _CognitionPlayScreenState extends ConsumerState<CognitionPlayScreen> {
   void initState() {
     super.initState();
     _startedAt = DateTime.now();
-    _tier = SkillTier.easy;
+    _tier = widget.activity == CognitionActivity.dataRead
+        ? openTierRead(ref, SkillKeys.dataReading)
+        : SkillTier.easy;
     _load();
   }
 
@@ -405,7 +409,15 @@ class _CognitionPlayScreenState extends ConsumerState<CognitionPlayScreen> {
               }),
               itemBuilder: (_) => [
                 for (final t in SkillTier.values)
-                  PopupMenuItem(value: t, child: Text(t.label)),
+                  PopupMenuItem(
+                    value: t,
+                    enabled: t.index <=
+                        openTierRead(ref, SkillKeys.dataReading).index,
+                    child: Text(t.index <=
+                            openTierRead(ref, SkillKeys.dataReading).index
+                        ? t.label
+                        : '${t.label} (kilitli)'),
+                  ),
               ],
             )
           : null,

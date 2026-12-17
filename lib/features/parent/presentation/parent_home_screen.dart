@@ -326,19 +326,7 @@ class _ParentHomeScreenState extends ConsumerState<ParentHomeScreen> {
                       textTheme: textTheme,
                     ),
                     const SizedBox(height: 20),
-                    _SectionLabel(
-                      title: 'Çocuğun Ekranı',
-                      trailing: Text(
-                        'Öğrenci Modu',
-                        style: textTheme.labelMedium?.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF1E293B),
-                        ),
-                      ),
-                      trailingIcon: Icons.chevron_right_rounded,
-                      trailingColor: const Color(0xFF1E293B),
-                    ),
+                    const _SectionLabel(title: 'Çocuğun Ekranı'),
                     const SizedBox(height: 8),
                     _ChildScreenHeroCard(
                       title: hasChild
@@ -351,18 +339,7 @@ class _ParentHomeScreenState extends ConsumerState<ParentHomeScreen> {
                       },
                     ),
                     const SizedBox(height: 20),
-                    _SectionLabel(
-                      title: 'Çocuk Profili',
-                      trailing: Text(
-                        'Detaylar',
-                        style: textTheme.labelMedium?.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF1E293B),
-                        ),
-                      ),
-                      onTrailingTap: () => context.push('/onboarding/profile'),
-                    ),
+                    const _SectionLabel(title: 'Çocuk Profili'),
                     const SizedBox(height: 8),
                     _ChildProfileCard(
                       name: hasChild ? childName : 'Henüz Profil Kaydı Yok',
@@ -380,7 +357,7 @@ class _ParentHomeScreenState extends ConsumerState<ParentHomeScreen> {
                     ],
                     const SizedBox(height: 20),
                     _SectionLabel(
-                      title: 'İlerleme Özeti',
+                      title: 'Bu Hafta',
                       trailing: Text(
                         'Bu Hafta',
                         style: textTheme.labelMedium?.copyWith(
@@ -506,8 +483,8 @@ class _GreetingBlock extends StatelessWidget {
     final name = _greetingName(veliName);
     final hello = name == null ? 'Merhaba' : 'Merhaba, $name';
     final subtitle = childName == null
-        ? 'Çocuğunuzun bireysel gelişim yolculuğunu takip edin ve öğrenci modunu başlatın.'
-        : '$childName\'nin bireysel gelişim yolculuğunu takip edin ve öğrenci modunu başlatın.';
+        ? 'Çocuğunuzun ne öğrendiğini buradan görürsünüz.'
+        : 'Çocuğunuzun ne öğrendiğini buradan görürsünüz.';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -526,7 +503,7 @@ class _GreetingBlock extends StatelessWidget {
                 ),
               ),
               Text(
-                'Özel Eğitim Takip Portalı',
+                'Veli Ekranı',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -712,7 +689,7 @@ class _ChildScreenHeroCard extends StatelessWidget {
                   if (!reduce) ...[
                     const SizedBox(height: 6),
                     const Text(
-                      'Duyusal sakinlik odaklı arayüz ile bugünkü eğlenceli etkinliklere adım atın.',
+                      'Tableti çocuğunuza verin, oyunlar açılsın.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12.5,
@@ -742,7 +719,7 @@ class _ChildScreenHeroCard extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Hemen Başlat',
+                            'Başlat',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -970,9 +947,9 @@ class _ProgressSummaryCard extends StatelessWidget {
     final progress = (weekDone / weekGoal).clamp(0.0, 1.0);
     final subtitle = weekActivityCount == 0
         ? 'Bu hafta henüz etkinlik tamamlanmadı.'
-        : '$childName bu hafta $weekActivityCount duyusal & bilişsel görevi tamamladı.';
+        : '$childName bu hafta $weekActivityCount etkinlik yaptı.';
     final successLabel =
-        successPct == null ? 'Veri yok' : '%$successPct Başarı';
+        successPct == null ? 'Henüz yok' : '%$successPct doğru';
 
     return LulunaBouncyTap(
       onTap: onTap,
@@ -1011,7 +988,7 @@ class _ProgressSummaryCard extends StatelessWidget {
                         children: [
                           const Expanded(
                             child: Text(
-                              'İlerlemeyi Gör',
+                              'Bu Hafta',
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
@@ -1073,7 +1050,7 @@ class _ProgressSummaryCard extends StatelessWidget {
                     children: [
                       const Expanded(
                         child: Text(
-                          'Haftalık Tamamlanma',
+                          'Haftalık hedef',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
@@ -1129,33 +1106,6 @@ class _ProgressSummaryCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (!reduce) ...[
-                    const SizedBox(height: 12),
-                    const Divider(height: 1, color: Color(0xFFE2E8F0)),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _StatusDotRow(
-                            color: const Color(0xFF14B8A6),
-                            label: 'Odaklanma: ',
-                            value: focusLabel,
-                          ),
-                        ),
-                        Expanded(
-                          child: _StatusDotRow(
-                            color: showTeacherNote
-                                ? const Color(0xFFFBBF24)
-                                : const Color(0xFF60A5FA),
-                            label: showTeacherNote
-                                ? 'Öğretmen Notu: '
-                                : 'Durum: ',
-                            value: showTeacherNote ? 'Yok' : 'Aktif',
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
                 ],
               ),
             ),
@@ -1171,7 +1121,7 @@ class _ProgressSummaryCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Ayrıntılı Gelişim Raporunu Aç',
+                    'Ayrıntıları Gör',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -1190,51 +1140,6 @@ class _ProgressSummaryCard extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _StatusDotRow extends StatelessWidget {
-  const _StatusDotRow({
-    required this.color,
-    required this.label,
-    required this.value,
-  });
-
-  final Color color;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 7,
-          height: 7,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: 6),
-        Flexible(
-          child: Text.rich(
-            TextSpan(
-              style: const TextStyle(
-                fontSize: 11,
-                color: Color(0xFF475569),
-              ),
-              children: [
-                TextSpan(text: label),
-                TextSpan(
-                  text: value,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ],
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
     );
   }
 }

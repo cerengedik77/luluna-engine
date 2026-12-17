@@ -31,6 +31,15 @@ final placementResultsProvider =
   );
 });
 
+/// Yetişkin gözlemi cevapları.
+final placementObservationsProvider =
+    Provider.family<Map<String, ObservationAnswer>, String>((ref, studentId) {
+  ref.watch(analyticsRefreshProvider);
+  return observationsFromAttempts(
+    ref.watch(activityAttemptRepositoryProvider).forStudent(studentId),
+  );
+});
+
 String _prereqKey(String studentId) => 'placement_prereq_v1_$studentId';
 
 /// Ön koşul cevapları (yetişkin işaretler). Yoksa null.
@@ -46,7 +55,7 @@ List<bool>? loadPrerequisites(WidgetRef ref, String studentId) {
   }
 }
 
-enum _Stage { intro, prerequisites, notSuitable, running, done }
+enum _Stage { intro, prerequisites, notSuitable, observation, running, done }
 
 class PlacementScreen extends ConsumerStatefulWidget {
   const PlacementScreen({super.key});
@@ -58,6 +67,7 @@ class PlacementScreen extends ConsumerStatefulWidget {
 class _PlacementScreenState extends ConsumerState<PlacementScreen> {
   _Stage _stage = _Stage.intro;
   final _prereq = List<bool?>.filled(placementPrerequisites.length, null);
+  final Map<String, ObservationAnswer> _obs = {};
 
   List<EducationQuestion> _bank = const [];
   int _skillIndex = 0;
@@ -221,6 +231,7 @@ class _PlacementScreenState extends ConsumerState<PlacementScreen> {
           _Stage.intro => _intro(context),
           _Stage.prerequisites => _prerequisites(context),
           _Stage.notSuitable => _notSuitable(context),
+          _Stage.observation => _observation(context),
           _Stage.running => _running(context),
           _Stage.done => _done(context),
         },
@@ -251,7 +262,9 @@ class _PlacementScreenState extends ConsumerState<PlacementScreen> {
       const _Bullet('Soruları okuyabilirsiniz ama cevabı göstermeyin.'),
       const _Bullet('Çocuk yorulursa "Bu alanı atla" ya da kapatıp sonra '
           'devam edin.'),
-      const _Bullet('Yaklaşık 10 dakika sürer.'),
+      const _Bullet('İki bölüm var: önce siz 10 gözlem sorusunu '
+          'cevaplarsınız, sonra çocuk tablette 8 alanda soru çözer.'),
+      const _Bullet('Toplam 10–15 dakika sürer.'),
       const SizedBox(height: 12),
       Text(
         'MEB destek eğitim programındaki "öğretim öncesi değerlendirme" '
@@ -303,11 +316,9 @@ class _PlacementScreenState extends ConsumerState<PlacementScreen> {
             : () async {
                 await _savePrereq();
                 if (!mounted) return;
-                if (_prereq.contains(false)) {
-                  setState(() => _stage = _Stage.notSuitable);
-                } else {
-                  await _start();
-                }
+                setState(() => _stage = _prereq.contains(false)
+                    ? _Stage.notSuitable
+                    : _Stage.observation);
               },
         child: const Text('Devam'),
       ),
@@ -333,8 +344,72 @@ class _PlacementScreenState extends ConsumerState<PlacementScreen> {
       ),
       const SizedBox(height: 8),
       TextButton(
-        onPressed: _start,
+        onPressed: () => setState(() => _stage = _Stage.observation),
         child: const Text('Öğretmenle birlikte yine de dene'),
+      ),
+    ]);
+  }
+
+  Future<void> _saveObservations() async {
+    final now = DateTime.now();
+    final repo = ref.read(activityAttemptRepositoryProvider);
+    for (final e in _obs.entries) {
+      await repo.append(ActivityAttempt(
+        id: 'plc_obs_${e.key}_${now.millisecondsSinceEpoch}',
+        studentId: _studentId,
+        skill: 'observation',
+        category: observationCategory,
+        difficulty: '',
+        questionId: '$observationQuestionPrefix${e.key}',
+        givenAnswer: e.value.name,
+        correct: e.value == ObservationAnswer.does,
+        attemptedAt: now,
+      ));
+    }
+  }
+
+  Widget _observation(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final allAnswered = _obs.length == observationItems.length;
+    return _page([
+      Text('Gözlem (yetişkin cevaplar)',
+          style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+      const SizedBox(height: 8),
+      const Text(
+        'Tabletle ölçülemeyen beceriler. Günlük hayatta gördüğünüze göre '
+        'işaretleyin. MEB programındaki görüşme ve kontrol listesi adımına '
+        'karşılık gelir.',
+      ),
+      const SizedBox(height: 16),
+      for (final item in observationItems) ...[
+        Text(item.text,
+            style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final a in ObservationAnswer.values)
+              ChoiceChip(
+                label: Text(a.label),
+                selected: _obs[item.id] == a,
+                onSelected: (_) => setState(() => _obs[item.id] = a),
+              ),
+          ],
+        ),
+        const SizedBox(height: 14),
+      ],
+      FilledButton(
+        onPressed: !allAnswered
+            ? null
+            : () async {
+                await _saveObservations();
+                await _start();
+              },
+        child: Text(allAnswered
+            ? 'Devam: çocukla sorular'
+            : 'Tüm maddeleri işaretleyin '
+                '(${_obs.length}/${observationItems.length})'),
       ),
     ]);
   }
@@ -426,12 +501,47 @@ class _PlacementScreenState extends ConsumerState<PlacementScreen> {
       if (_results.isEmpty)
         const Text('Hiç alan tamamlanmadı; seviyeler değişmedi.'),
       for (final r in _results) _ResultTile(result: r),
+      if (observationPriorities(_obs).isNotEmpty) ...[
+        const SizedBox(height: 12),
+        Text('Öncelikli çalışılacaklar (gözleme göre)',
+            style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        for (final item in observationPriorities(_obs)) ObservationTile(
+          item: item,
+          answer: _obs[item.id]!,
+        ),
+      ],
       const SizedBox(height: 24),
       FilledButton(
         onPressed: () => context.go('/student'),
         child: const Text('Bitti'),
       ),
     ]);
+  }
+}
+
+/// Gözlem maddesi ve önerilen MEB bölümü.
+class ObservationTile extends StatelessWidget {
+  const ObservationTile({super.key, required this.item, required this.answer});
+  final ObservationItem item;
+  final ObservationAnswer answer;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('${item.text} — ${answer.label}',
+              style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+          Text('MEB: ${item.meb.label}',
+              style: text.bodySmall
+                  ?.copyWith(color: LulunaColors.onSurfaceVariant)),
+        ],
+      ),
+    );
   }
 }
 

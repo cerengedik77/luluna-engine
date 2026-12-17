@@ -9,17 +9,20 @@ import '../../../app/widgets/luluna_success_celebrate.dart';
 import '../../../app/widgets/luluna_try_again.dart';
 import '../../../app/widgets/luluna_ui.dart';
 import '../../../data/models/categorization_question.dart';
+import '../../../data/models/skill_keys.dart';
 import '../../../data/models/skill_level.dart';
 import '../../../data/providers.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
+import '../../placement/presentation/tier_gate.dart';
 import '../data/categorization_catalog.dart';
 
-class CategorizationHubScreen extends StatelessWidget {
+class CategorizationHubScreen extends ConsumerWidget {
   const CategorizationHubScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final maxOpen = openTierFor(ref, SkillKeys.categorization).index;
     return EducationHubPage(
       title: 'Eşleştirme',
       onBack: () =>
@@ -33,14 +36,19 @@ class CategorizationHubScreen extends StatelessWidget {
         for (var i = 0; i < SkillTier.values.length; i++) ...[
           EducationCategoryRow(
             title: SkillTier.values[i].label,
-            icon: switch (SkillTier.values[i]) {
-              SkillTier.easy => Icons.looks_one_rounded,
-              SkillTier.medium => Icons.looks_two_rounded,
-              SkillTier.hard => Icons.looks_3_rounded,
-            },
+            icon: i > maxOpen
+                ? Icons.lock_outline_rounded
+                : switch (SkillTier.values[i]) {
+                    SkillTier.easy => Icons.looks_one_rounded,
+                    SkillTier.medium => Icons.looks_two_rounded,
+                    SkillTier.hard => Icons.looks_3_rounded,
+                  },
             accent: EducationAccent.at(i),
-            onTap: () =>
-                context.push('/student/categorize/${SkillTier.values[i].name}'),
+            chipLabel: i > maxOpen ? 'Kilitli' : null,
+            onTap: i > maxOpen
+                ? () => showLockedTierMessage(context)
+                : () => context
+                    .push('/student/categorize/${SkillTier.values[i].name}'),
           ),
           if (i != SkillTier.values.length - 1) const SizedBox(height: 14),
         ],

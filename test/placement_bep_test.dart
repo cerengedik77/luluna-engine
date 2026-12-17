@@ -153,7 +153,7 @@ void main() {
       expect(loose.criterionMetAt, isNotNull);
       expect(loose.sessionsToCriterion, 2);
       expect(loose.criterion.acquisitionText,
-          'Art arda 2 oturumda %70 bağımsız doğru');
+          'Art arda 2 oturumda %70 yardımsız doğru');
     });
 
     test('ipucu beklemeden doğru ve en sık ipucu', () {
@@ -169,6 +169,34 @@ void main() {
 
     test('duygu tanıma doğrulanmış MEB hedefine bağlı', () {
       expect(mebBySkill['sos.duygu_tanima']?.hedef, '3.2.1 Duyguları tanır.');
+    });
+  });
+
+  group('Yetişkin gözlemi', () {
+    test('son cevaplar ve öncelik sırası', () {
+      ActivityAttempt obs(String id, ObservationAnswer a, int sec) =>
+          ActivityAttempt(
+            id: 'o$id$sec',
+            studentId: 'kid',
+            skill: 'observation',
+            category: observationCategory,
+            difficulty: '',
+            questionId: '$observationQuestionPrefix$id',
+            givenAnswer: a.name,
+            correct: a == ObservationAnswer.does,
+            attemptedAt: _t0.add(Duration(seconds: sec)),
+          );
+      final answers = observationsFromAttempts([
+        obs('duygu', ObservationAnswer.does, 1),
+        obs('duygu', ObservationAnswer.withHelp, 2),
+        obs('dis', ObservationAnswer.notYet, 3),
+      ]);
+      expect(answers['duygu'], ObservationAnswer.withHelp);
+      final p = observationPriorities(answers);
+      expect(p.map((e) => e.id), ['dis', 'duygu']);
+      // Gözlem kayıtları yoklama sonucuna karışmaz.
+      expect(PlacementRules.fromAttempts([obs('dis', ObservationAnswer.does, 1)]),
+          isEmpty);
     });
   });
 }

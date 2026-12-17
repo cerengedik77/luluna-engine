@@ -9,16 +9,18 @@ import '../../../app/theme.dart';
 import '../../../app/widgets/education_hub_ui.dart';
 import '../../../app/widgets/luluna_success_celebrate.dart';
 import '../../../app/widgets/luluna_try_again.dart';
+import '../../../data/models/skill_keys.dart';
 import '../../../data/models/skill_level.dart';
 import '../../../data/providers.dart';
 import '../../education/domain/activity_models.dart';
 import '../../education/presentation/activity_session_controller.dart';
+import '../../placement/presentation/tier_gate.dart';
 import '../data/puzzle_catalog.dart';
 import '../domain/puzzle_board.dart';
 import '../domain/puzzle_jigsaw.dart';
 import 'puzzle_widgets.dart';
 
-class PuzzleHubScreen extends StatelessWidget {
+class PuzzleHubScreen extends ConsumerWidget {
   const PuzzleHubScreen({super.key});
 
   /// 4 ve 6 parça.
@@ -28,7 +30,8 @@ class PuzzleHubScreen extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final open = openTierFor(ref, SkillKeys.puzzle).index;
     return EducationHubPage(
       title: 'Yapboz',
       onBack: () =>
@@ -40,12 +43,21 @@ class PuzzleHubScreen extends StatelessWidget {
           subtitle: 'Parçaları tutup yerine bırak, resmi tamamla.',
         ),
         for (var i = 0; i < options.length; i++) ...[
-          EducationCategoryRow(
-            title: options[i].$2,
-            icon: Icons.extension_outlined,
-            accent: EducationAccent.at(i),
-            onTap: () => context.push('/student/puzzle/${options[i].$1}'),
-          ),
+          Builder(builder: (context) {
+            final locked =
+                PuzzleBoard.tierForPieceCount(options[i].$1).index > open;
+            return EducationCategoryRow(
+              title: options[i].$2,
+              icon: locked
+                  ? Icons.lock_outline_rounded
+                  : Icons.extension_outlined,
+              accent: EducationAccent.at(i),
+              chipLabel: locked ? 'Kilitli' : null,
+              onTap: locked
+                  ? () => showLockedTierMessage(context)
+                  : () => context.push('/student/puzzle/${options[i].$1}'),
+            );
+          }),
           if (i != options.length - 1) const SizedBox(height: 14),
         ],
       ],

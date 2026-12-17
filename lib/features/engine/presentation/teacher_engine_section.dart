@@ -46,7 +46,9 @@ class TeacherEngineSection extends ConsumerWidget {
         _Panel(child: _PlacementPanel(studentId: studentId)),
         const SizedBox(height: 24),
         _title(text, 'BEP Hedefleri',
-            'MEB OSB destek eğitim programına göre · son 30 gün'),
+            'Son 30 gün. "Yardım": soruya süre içinde cevap gelmeyince '
+                'ekranda doğru şıkkın gösterilmesi ya da sorunun tekrar '
+                'dinlenmesi.'),
         _Panel(
           child: _GoalList(
             metrics: metrics,
@@ -291,6 +293,15 @@ class _PlanItemTileState extends ConsumerState<_PlanItemTile> {
   Widget build(BuildContext context) {
     final item = widget.item;
     final text = Theme.of(context).textTheme;
+    ref.watch(assignmentRefreshProvider);
+    // Bu öğrenciye aynı ödev hâlâ açıksa "Atandı" kalır.
+    final alreadyOpen = ref.watch(assignmentRepositoryProvider).hasOpenFor(
+          studentId: widget.studentId,
+          skillName: item.area.name,
+          category: item.category,
+          difficulty: item.difficulty.name,
+        );
+    final assigned = _assigned || alreadyOpen;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: LulunaColors.surfaceContainerLow,
@@ -312,12 +323,12 @@ class _PlanItemTileState extends ConsumerState<_PlanItemTile> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton.icon(
-                  onPressed: _busy || _assigned ? null : _assign,
+                  onPressed: _busy || assigned ? null : _assign,
                   icon: Icon(
-                    _assigned ? Icons.check : Icons.assignment_outlined,
+                    assigned ? Icons.check : Icons.assignment_outlined,
                     size: 18,
                   ),
-                  label: Text(_assigned ? 'Atandı' : 'Ödev Olarak Ata'),
+                  label: Text(assigned ? 'Atandı' : 'Ödev Olarak Ata'),
                 ),
               ),
             ],
@@ -391,7 +402,9 @@ class _PlacementPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
     final results = ref.watch(placementResultsProvider(studentId));
-    if (results.isEmpty) {
+    final observations = ref.watch(placementObservationsProvider(studentId));
+    final priorities = observationPriorities(observations);
+    if (results.isEmpty && observations.isEmpty) {
       return const Text(
         'Henüz yapılmadı. Çocuğun ana ekranındaki "Giriş Değerlendirmesi" '
         'kartından bir yetişkinle birlikte yapılır (yaklaşık 10 dk). Sonuca '
@@ -415,6 +428,14 @@ class _PlacementPanel extends ConsumerWidget {
             ),
           ),
         for (final r in results) PlacementResultTile(result: r),
+        if (priorities.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text('Yetişkin gözlemine göre öncelikler',
+              style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          for (final item in priorities)
+            ObservationTile(item: item, answer: observations[item.id]!),
+        ],
       ],
     );
   }
@@ -481,7 +502,7 @@ class _GoalRow extends ConsumerWidget {
         ),
         if (m.meb != null)
           Text('MEB: ${m.meb!.label} (öneri)', style: muted),
-        Text('Tepki türü: ${m.responseType.label}', style: muted),
+        Text('Cevap şekli: ${m.responseType.label}', style: muted),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -503,21 +524,21 @@ class _GoalRow extends ConsumerWidget {
         ),
         const SizedBox(height: 10),
         _Row(
-          'Bağımsız doğru',
+          'Yardımsız doğru',
           GoalMetricsBuilder.pct(m.independentRate),
-          'İlk denemede ipucusuz · ${m.firstTries} deneme',
+          '${m.firstTries} sorunun ilk denemesinde, hiç yardım almadan',
         ),
         const SizedBox(height: 8),
         _Row(
-          'İpucu beklemeden doğru',
-          GoalMetricsBuilder.pct(m.beforePromptRate),
-          'Doğruların bekleme süresi dolmadan gelen kısmı',
+          'Yardımla doğru',
+          GoalMetricsBuilder.pct(m.promptedRate),
+          'Yardım gelince doğru buldu',
         ),
         const SizedBox(height: 8),
         _Row(
-          'En sık ipucu',
-          prompt == null ? 'Yok' : prompt.label,
-          'Doğru cevaptan önce gereken destek',
+          'En çok gereken yardım',
+          '',
+          prompt == null ? 'Yardım gerekmedi' : promptPlainLabel(prompt),
         ),
         const SizedBox(height: 10),
         Row(
@@ -559,7 +580,7 @@ class _GoalRow extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Bağımsız doğru oranı'),
+              const Text('Yardımsız doğru oranı'),
               Wrap(
                 spacing: 8,
                 children: [
@@ -627,6 +648,7 @@ class _MonthlyReportButton extends ConsumerWidget {
           studentName: studentName,
           metrics: ref.read(goalMetricsProvider(studentId)),
           placement: ref.read(placementResultsProvider(studentId)),
+          observations: ref.read(placementObservationsProvider(studentId)),
         );
         showDialog<void>(
           context: context,
@@ -663,6 +685,7 @@ abstract final class MonthlyReport {
     required String studentName,
     required List<GoalMetrics> metrics,
     required List<PlacementSkillResult> placement,
+    Map<String, ObservationAnswer> observations = const {},
   }) {
     final now = DateTime.now();
     final from = now.subtract(const Duration(days: 30));
@@ -683,6 +706,15 @@ abstract final class MonthlyReport {
       }
       b.writeln();
     }
+    final priorities = observationPriorities(observations);
+    if (priorities.isNotEmpty) {
+      b.writeln('YETİŞKİN GÖZLEMİNE GÖRE ÖNCELİKLER');
+      for (final item in priorities) {
+        b.writeln('- ${item.text} (${observations[item.id]!.label}) → '
+            'MEB: ${item.meb.label}');
+      }
+      b.writeln();
+    }
     if (metrics.isEmpty) {
       b.writeln('Bu dönemde ölçülebilir oturum yok.');
       return b.toString();
@@ -696,14 +728,15 @@ abstract final class MonthlyReport {
         ..writeln(engineCategoryTitle(m.skill, m.category).toUpperCase());
       if (m.meb != null) b.writeln('MEB programı: ${m.meb!.label} (öneri)');
       b
-        ..writeln('Tepki türü: ${m.responseType.label}')
+        ..writeln('Cevap şekli: ${m.responseType.label}')
         ..writeln('Ölçüt: ${s.criterion.acquisitionText}')
         ..writeln(
-            'Bağımsız doğru: ${GoalMetricsBuilder.pct(m.independentRate)} '
-            '(${m.firstTries} ilk deneme)')
-        ..writeln('İpucu beklemeden doğru: '
-            '${GoalMetricsBuilder.pct(m.beforePromptRate)}')
-        ..writeln('En sık ipucu: ${prompt == null ? 'yok' : prompt.label}')
+            'Yardımsız doğru: ${GoalMetricsBuilder.pct(m.independentRate)} '
+            '(${m.firstTries} soru)')
+        ..writeln(
+            'Yardımla doğru: ${GoalMetricsBuilder.pct(m.promptedRate)}')
+        ..writeln('En çok gereken yardım: '
+            '${prompt == null ? 'yardım gerekmedi' : promptPlainLabel(prompt)}')
         ..writeln('Aşama: ${s.completed ? 'Tamamlandı' : s.phase.label}');
       if (s.criterionMetAt != null) {
         b.writeln('Ölçüte ulaştı: ${EngineFormat.date(s.criterionMetAt!)} '

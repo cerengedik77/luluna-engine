@@ -22,14 +22,39 @@ class TeacherConceptScreen extends ConsumerStatefulWidget {
 
 class _TeacherConceptScreenState extends ConsumerState<TeacherConceptScreen> {
   Concept? _selected;
+  final _text = TextEditingController();
   var _busy = false;
   ConceptAssignment? _preview;
   String? _error;
 
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  /// Öğretmenin yazdığı kavram; katalogda varsa onu kullanır.
+  Concept? _conceptFromText() {
+    final name = _text.text.trim();
+    if (name.isEmpty) return null;
+    final known = ref.read(conceptRepositoryProvider).byName(name);
+    if (known != null) return known;
+    final slug = name
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9çğıöşü]+'), '_');
+    return Concept(
+      id: 'c_ozel_$slug',
+      name: name[0].toUpperCase() + name.substring(1),
+      category: ConceptCategory.other,
+      imagePromptSeed: 'tek $name, sade arka plan, merkezde',
+      relatedSkills: ConceptModule.values,
+    );
+  }
+
   Future<void> _generate() async {
-    final concept = _selected;
+    final concept = _conceptFromText() ?? _selected;
     if (concept == null) {
-      setState(() => _error = 'Bir kavram seçin.');
+      setState(() => _error = 'Bir kavram yazın ya da örneklerden seçin.');
       return;
     }
     setState(() {
@@ -102,8 +127,27 @@ class _TeacherConceptScreenState extends ConsumerState<TeacherConceptScreen> {
                 'rutin, AAC, yapboz… için ayrı içerik üretilir.',
           ),
           Text(
-            'Kavram Seç',
+            'Kavramı Yazın',
             style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _text,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.done,
+            decoration: const InputDecoration(
+              hintText: 'Örn. Muz, Otobüs, Kızgın, Diş fırçası',
+              prefixIcon: Icon(Icons.search),
+              border: OutlineInputBorder(),
+            ),
+            onChanged: (_) => setState(() => _selected = null),
+            onSubmitted: (_) => _busy ? null : _generate(),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'ya da bir örnek seçin',
+            style: textTheme.bodySmall
+                ?.copyWith(color: LulunaColors.onSurfaceVariant),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -114,7 +158,10 @@ class _TeacherConceptScreenState extends ConsumerState<TeacherConceptScreen> {
                 ChoiceChip(
                   label: Text('${c.name} (${c.category.label})'),
                   selected: _selected?.id == c.id,
-                  onSelected: (_) => setState(() => _selected = c),
+                  onSelected: (_) => setState(() {
+                    _selected = c;
+                    _text.clear();
+                  }),
                 ),
             ],
           ),
