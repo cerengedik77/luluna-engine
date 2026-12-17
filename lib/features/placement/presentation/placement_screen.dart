@@ -262,8 +262,9 @@ class _PlacementScreenState extends ConsumerState<PlacementScreen> {
       const _Bullet('Soruları okuyabilirsiniz ama cevabı göstermeyin.'),
       const _Bullet('Çocuk yorulursa "Bu alanı atla" ya da kapatıp sonra '
           'devam edin.'),
-      const _Bullet('İki bölüm var: önce siz 10 gözlem sorusunu '
-          'cevaplarsınız, sonra çocuk tablette 8 alanda soru çözer.'),
+      const _Bullet('İki bölüm var: önce siz MEB değerlendirme formundaki '
+          '14 hedefi gözleminize göre işaretlersiniz, sonra çocuk tablette '
+          '8 alanda soru çözer.'),
       const _Bullet('Toplam 10–15 dakika sürer.'),
       const SizedBox(height: 12),
       Text(
@@ -376,9 +377,10 @@ class _PlacementScreenState extends ConsumerState<PlacementScreen> {
           style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
       const SizedBox(height: 8),
       const Text(
-        'Tabletle ölçülemeyen beceriler. Günlük hayatta gördüğünüze göre '
-        'işaretleyin. MEB programındaki görüşme ve kontrol listesi adımına '
-        'karşılık gelir.',
+        'Bu maddeler, MEB\'in RAM\'larda kullandığı Otizm Spektrum Bozukluğu '
+        'Eğitsel Değerlendirme Formu\'ndaki hedeflerdir. Tabletle '
+        'ölçülemedikleri için günlük hayatta gördüğünüze göre işaretleyin. '
+        'Formda yalnızca yardımsız yapılan beceri "+" sayılır.',
       ),
       const SizedBox(height: 16),
       for (final item in observationItems) ...[

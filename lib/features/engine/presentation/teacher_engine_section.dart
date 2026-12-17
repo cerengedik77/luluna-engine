@@ -15,6 +15,10 @@ import '../../assignments/domain/homework_catalog.dart';
 import '../../assignments/presentation/assignment_providers.dart';
 import '../../education/presentation/activity_session_controller.dart';
 import '../../notifications/presentation/notification_providers.dart';
+import '../../meb_form/domain/meb_form_engine.dart';
+import '../../meb_form/domain/meb_form_models.dart';
+import '../../meb_form/presentation/meb_form_providers.dart';
+import '../../meb_form/presentation/meb_form_screen.dart';
 import '../../placement/domain/placement.dart';
 import '../../placement/presentation/placement_screen.dart';
 import '../domain/bep_metrics.dart';
@@ -41,6 +45,8 @@ class TeacherEngineSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        _MebFormCard(studentId: studentId, studentName: studentName),
+        const SizedBox(height: 24),
         _title(text, 'Giriş Değerlendirmesi',
             'Başlangıç düzeyi · BEP eğitsel performans bilgisi'),
         _Panel(child: _PlacementPanel(studentId: studentId)),
@@ -502,6 +508,11 @@ class _GoalRow extends ConsumerWidget {
         ),
         if (m.meb != null)
           Text('MEB: ${m.meb!.label} (öneri)', style: muted),
+        for (final code in mebGoalsByCategory[m.category] ?? const <String>[])
+          Text(
+            'Form hedefi $code: ${mebGoalByCode[code]?.text ?? ''}',
+            style: muted,
+          ),
         Text('Cevap şekli: ${m.responseType.label}', style: muted),
         const SizedBox(height: 8),
         Row(
@@ -538,7 +549,9 @@ class _GoalRow extends ConsumerWidget {
         _Row(
           'En çok gereken yardım',
           '',
-          prompt == null ? 'Yardım gerekmedi' : promptPlainLabel(prompt),
+          prompt == null
+              ? 'Yardım gerekmedi'
+              : '${mebPromptCode(prompt)} · ${promptPlainLabel(prompt)}',
         ),
         const SizedBox(height: 10),
         Row(
@@ -736,7 +749,7 @@ abstract final class MonthlyReport {
         ..writeln(
             'Yardımla doğru: ${GoalMetricsBuilder.pct(m.promptedRate)}')
         ..writeln('En çok gereken yardım: '
-            '${prompt == null ? 'yardım gerekmedi' : promptPlainLabel(prompt)}')
+            '${prompt == null ? 'yardım gerekmedi' : '${mebPromptCode(prompt)} · ${promptPlainLabel(prompt)}'}')
         ..writeln('Aşama: ${s.completed ? 'Tamamlandı' : s.phase.label}');
       if (s.criterionMetAt != null) {
         b.writeln('Ölçüte ulaştı: ${EngineFormat.date(s.criterionMetAt!)} '
@@ -751,5 +764,57 @@ abstract final class MonthlyReport {
       ..writeln('Not: MEB program eşlemeleri öneridir; BEP ekibi onaylar. '
           'Bu özet eğitsel gözlemdir, tanı değildir.');
     return b.toString();
+  }
+}
+
+
+/// MEB değerlendirme formu özeti ve formun/raporların girişi.
+class _MebFormCard extends ConsumerWidget {
+  const _MebFormCard({required this.studentId, required this.studentName});
+  final String studentId;
+  final String studentName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = Theme.of(context).textTheme;
+    final results = ref.watch(mebFormResultsProvider(studentId));
+    final plus = results.where((r) => r.mark == MebMark.plus).length;
+    final minus = results.where((r) => r.mark == MebMark.minus).length;
+    final modules = MebFormEngine.suggestedModules(results);
+    return _Panel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('MEB Değerlendirme Formu',
+              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text(
+            'RAM\'ın kullandığı OSB Eğitsel Değerlendirme Formu\'na göre: '
+            '${plus + minus} hedef değerlendirildi · + $plus · − $minus',
+          ),
+          if (modules.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              'Önerilen modüller: '
+              '${modules.map((m) => m.name).join(', ')}',
+              style: text.bodySmall,
+            ),
+          ],
+          const SizedBox(height: 10),
+          FilledButton.icon(
+            icon: const Icon(Icons.fact_check_outlined),
+            label: const Text('Formu Aç · RAM ve Gelişim Raporu'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => MebFormScreen(
+                  studentId: studentId,
+                  studentName: studentName,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

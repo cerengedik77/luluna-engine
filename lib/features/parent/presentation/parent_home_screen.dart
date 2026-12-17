@@ -16,6 +16,8 @@ import '../../engine/domain/bep_metrics.dart';
 import '../../engine/domain/skill_map.dart';
 import '../../engine/presentation/engine_providers.dart';
 import '../../engine/presentation/teacher_engine_section.dart';
+import '../../meb_form/domain/meb_form_models.dart';
+import '../../meb_form/presentation/meb_form_providers.dart';
 import '../../family/presentation/family_pin_sheet.dart';
 import '../../family/presentation/student_invite_ui.dart';
 import '../../feedback/presentation/feedback_sheet.dart';
@@ -1483,6 +1485,14 @@ class _LearningGoalsCard extends ConsumerWidget {
     final List<GoalMetrics> metrics = studentId.isEmpty
         ? const []
         : ref.watch(goalMetricsProvider(studentId)).take(3).toList();
+    // MEB değerlendirme formunda "+" alan hedefler (uygulama ya da öğretmen).
+    final gained = studentId.isEmpty
+        ? const <MebGoalResult>[]
+        : ref
+            .watch(mebFormResultsProvider(studentId))
+            .where((r) =>
+                r.mark == MebMark.plus && r.source != MebMarkSource.family)
+            .toList();
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -1490,7 +1500,7 @@ class _LearningGoalsCard extends ConsumerWidget {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
-      child: metrics.isEmpty
+      child: metrics.isEmpty && gained.isEmpty
           ? const Text(
               'Çocuğunuz oynadıkça burada hangi becerileri çalıştığı ve '
               'evde neler yapabileceğiniz görünecek.',
@@ -1498,6 +1508,17 @@ class _LearningGoalsCard extends ConsumerWidget {
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (gained.isNotEmpty) ...[
+                  Text(
+                    'MEB hedeflerinden kazandıkları: ${gained.length}',
+                    style: text.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 4),
+                  for (final r in gained.take(3))
+                    Text('✓ ${r.goal.text}'),
+                  if (metrics.isNotEmpty) const Divider(height: 24),
+                ],
                 for (var i = 0; i < metrics.length; i++) ...[
                   if (i > 0) const Divider(height: 24),
                   Text(

@@ -29,3 +29,17 @@ sadeleştirme kararı için. Öğretmen ve veli ekranında metrik olarak göster
 ## MEB eşlemesi
 `mebBySkill` (skill_map.dart) ve `docs/BEP_ESLESTIRME.csv`. Modül/bölüm adları program metninden;
 oyunun hangi bölüme düştüğü öneridir, BEP ekibi onaylar. Doğrulanmış hedef: 3.2.1 Duyguları tanır.
+
+## MEB OSB Eğitsel Değerlendirme Formu (RAM)
+- Kaynak: MEB "Otizm Spektrum Bozukluğu Olan Bireyler İçin Destek Eğitim Programı Eğitsel
+  Değerlendirme Formu" (RAM'larda "Performans Belirleme Formu"). 10 modül, 188 hedef,
+  ölçüt 3/4 ya da %100, sonuç "+/−", 5 değerlendirme turu, modül önerileri.
+- Veri: `lib/features/meb_form/domain/meb_osb_form.dart` (`tool/gen_meb_form.py` ile üretilir).
+  `resmi: false` olan hedefler kısaltılmış ifadedir; resmî metin forma göre düzeltilmeli.
+- Otomatik "+/−": `mebGoalsByCategory` ile tablette ölçülen hedefler; son 4 ilk denemeden
+  ölçüt kadarı bağımsız doğruysa "+". İpucuyla doğru "+" sayılmaz (MEB performans kaydı kuralı).
+- Öncelik: öğretmen işareti > uygulama verisi > aile gözlemi (giriş değerlendirmesi).
+- Raporlar (PDF): RAM için Eğitsel Performans Özeti (yapabildikleri, kazanılmamış hedefler,
+  modül önerileri, turlar) ve Dönem Sonu Bireysel Performans Raporu (hedef × ay +/−).
+- Yardım kodları: B, Sİ, MO, FY (MEB performans kayıt tablosu); Jİ, Gİ (2026 programının
+  jest ve görsel ipucu türleri için uygulama kısaltması).

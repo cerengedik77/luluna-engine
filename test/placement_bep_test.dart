@@ -187,15 +187,15 @@ void main() {
             attemptedAt: _t0.add(Duration(seconds: sec)),
           );
       final answers = observationsFromAttempts([
-        obs('duygu', ObservationAnswer.does, 1),
-        obs('duygu', ObservationAnswer.withHelp, 2),
-        obs('dis', ObservationAnswer.notYet, 3),
+        obs('3.2.2', ObservationAnswer.does, 1),
+        obs('3.2.2', ObservationAnswer.withHelp, 2),
+        obs('8.1.1', ObservationAnswer.notYet, 3),
       ]);
-      expect(answers['duygu'], ObservationAnswer.withHelp);
+      expect(answers['3.2.2'], ObservationAnswer.withHelp);
       final p = observationPriorities(answers);
-      expect(p.map((e) => e.id), ['dis', 'duygu']);
+      expect(p.map((e) => e.id), ['8.1.1', '3.2.2']);
       // Gözlem kayıtları yoklama sonucuna karışmaz.
-      expect(PlacementRules.fromAttempts([obs('dis', ObservationAnswer.does, 1)]),
+      expect(PlacementRules.fromAttempts([obs('8.1.1', ObservationAnswer.does, 1)]),
           isEmpty);
     });
   });

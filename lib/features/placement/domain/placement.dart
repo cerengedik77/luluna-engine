@@ -2,6 +2,7 @@ import '../../../data/models/skill_keys.dart';
 import '../../../data/models/skill_level.dart';
 import '../../education/domain/activity_models.dart';
 import '../../engine/domain/skill_map.dart';
+import '../../meb_form/domain/meb_form_engine.dart';
 
 /// Giriş değerlendirmesi (yerleştirme yoklaması).
 ///
@@ -217,8 +218,7 @@ const placementPrerequisites = <String>[
 
 
 /// Yetişkin gözlemi: MEB programının "ihtiyaç belirleme" adımındaki
-/// görüşme ve kontrol listesi. Tabletle ölçülemeyen alanlar içindir.
-/// Maddeler programdaki bölümlere bağlıdır; cümleler ürün önerisidir.
+/// görüşme ve kontrol listesi. Tabletle ölçülemeyen hedefler içindir.
 class ObservationItem {
   const ObservationItem(this.id, this.text, this.meb);
   final String id;
@@ -235,61 +235,36 @@ enum ObservationAnswer {
   final String label;
 }
 
-const observationItems = <ObservationItem>[
-  ObservationItem(
-    'iletisim_isaret',
-    'İsteğini göstererek ya da işaretle bildirir.',
-    MebRef('Dil, İletişim ve Oyun', 'Söz Öncesi İletişim Dönemi'),
-  ),
-  ObservationItem(
-    'iletisim_soz',
-    'İsteğini kelimelerle söyler.',
-    MebRef('Dil, İletişim ve Oyun', 'Söz Dönemi İfade Edici Dil'),
-  ),
-  ObservationItem(
-    'yonerge',
-    '"Topu ver" gibi tek adımlı bir yönergeyi yerine getirir.',
-    MebRef('Dil, İletişim ve Oyun', 'Söz Dönemi Alıcı Dil'),
-  ),
-  ObservationItem(
-    'duygu',
-    'Resimde mutlu ve üzgün yüzü gösterir.',
-    MebRef(
-      'Sosyal Beceriler',
-      'Duyguları Tanıma, Anlama ve İfade Etme',
-      hedef: '3.2.1 Duyguları tanır.',
+/// Gözlem maddeleri: MEB OSB Eğitsel Değerlendirme Formu'nun tabletle
+/// ölçülemeyen hedefleri (formdaki cümleler ve kodlar).
+const observationGoalCodes = <String>[
+  '2.2.1', // Çeşitli yönergeleri yerine getirir.
+  '2.1.4', // Basit yönergelere tepki verir.
+  '2.1.7', // Ortak dikkat başlatır.
+  '2.3.1', // İlk sözcükleri üretir.
+  '3.1.1', // Selamlaşır, vedalaşır.
+  '3.2.2', // Duygularına uygun tepki verir.
+  '3.3.2', // Tercihlerini uygun şekilde ifade eder.
+  '3.3.3', // Olumsuz durumlara uygun tepki verir.
+  '1.4.1', // El-göz koordinasyonu.
+  '8.1.1', // Kişisel bakım ve temizlik.
+  '8.2.1', // Tuvalet.
+  '8.3.1', // Giyinme.
+  '8.4.1', // Yeme.
+  '10.1.1', // Alışveriş.
+];
+
+final List<ObservationItem> observationItems = [
+  for (final code in observationGoalCodes)
+    ObservationItem(
+      code,
+      mebGoalByCode[code]!.text,
+      MebRef(
+        mebModuleOf(code).name,
+        mebSectionOf(code).name,
+        hedef: code,
+      ),
     ),
-  ),
-  ObservationItem(
-    'selam',
-    'Selamlaşmaya karşılık verir.',
-    MebRef('Sosyal Beceriler', 'İletişim ve Etkileşim'),
-  ),
-  ObservationItem(
-    'esleme',
-    'Aynı iki resmi ya da nesneyi eşler.',
-    MebRef('Öğrenmeye Destek', 'Görsel Algı ve Bellek'),
-  ),
-  ObservationItem(
-    'kalem',
-    'Kalemle düz bir çizginin üzerinden gider.',
-    MebRef('Öğrenmeye Destek', 'Motor Beceriler'),
-  ),
-  ObservationItem(
-    'dis',
-    'Dişlerini fırçalar.',
-    MebRef('Öz Bakım Becerileri', 'Kişisel Bakım ve Temizlik'),
-  ),
-  ObservationItem(
-    'giyinme',
-    'Montunu ya da ceketini giyer.',
-    MebRef('Öz Bakım Becerileri', 'Giyinme ve Soyunma'),
-  ),
-  ObservationItem(
-    'alisveris',
-    'Markette istediği ürünü gösterir ya da ister.',
-    MebRef('Toplumsal Yaşam Becerileri', 'Alışveriş'),
-  ),
 ];
 
 /// Gözlem kayıtlarının soru kimliği öneki.
