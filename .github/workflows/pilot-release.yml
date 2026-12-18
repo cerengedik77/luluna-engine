@@ -1,16 +1,17 @@
 name: Pilot sürümü (Android)
 
 # Buluta bağlı, öğretmen girişi açık, imzalı Android sürümü üretir.
-# Gerekli GitHub Secrets (Settings → Secrets and variables → Actions):
-#   SUPABASE_URL, SUPABASE_ANON_KEY                 (zorunlu)
+# GitHub Secrets (Settings → Secrets and variables → Actions):
 #   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
 #   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD         (Play'e yüklemek için zorunlu)
+#   PLAY_SERVICE_ACCOUNT_JSON                       (isteğe bağlı: her sürümü
+#                                                    Play "Dahili test"e otomatik yükler)
+#   SUPABASE_URL, SUPABASE_ANON_KEY                 (isteğe bağlı; yoksa
+#                                                    config/pilot-cloud.json kullanılır)
 #   GOOGLE_WEB_CLIENT_ID                            (isteğe bağlı: Google ile giriş)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 concurrency:
   group: pilot-${{ github.ref }}
@@ -28,15 +29,18 @@ jobs:
       KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
     steps:
       - name: Gerekli ayarları kontrol et
         id: check
         run: |
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "::warning::SUPABASE_URL / SUPABASE_ANON_KEY secret'ları eklenmemiş; pilot sürümü derlenmedi."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
+          # Bulut adresi ve herkese açık anahtar depoda (config/pilot-cloud.json);
+          # secret verilirse o kullanılır.
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          if [ -n "$PLAY_JSON" ] && [ -n "$KEYSTORE_B64" ]; then
+            echo "upload=true" >> "$GITHUB_OUTPUT"
           else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "upload=false" >> "$GITHUB_OUTPUT"
           fi
           if [ -z "$KEYSTORE_B64" ]; then
             echo "::warning::İmza anahtarı secret'ları yok; sürüm test imzasıyla derlenecek (Play'e yüklenemez, yalnızca doğrudan kurulum)."
@@ -66,10 +70,11 @@ jobs:
         run: |
           python3 - <<'EOF'
           import json, os
+          base = json.load(open("config/pilot-cloud.json"))
           cfg = {
               "ENABLE_TEACHER": "true",
-              "SUPABASE_URL": os.environ["SUPABASE_URL"].strip(),
-              "SUPABASE_ANON_KEY": os.environ["SUPABASE_ANON_KEY"].strip(),
+              "SUPABASE_URL": (os.environ.get("SUPABASE_URL") or base["SUPABASE_URL"]).strip(),
+              "SUPABASE_ANON_KEY": (os.environ.get("SUPABASE_ANON_KEY") or base["SUPABASE_ANON_KEY"]).strip(),
               "GOOGLE_WEB_CLIENT_ID": os.environ.get("GOOGLE_WEB_CLIENT_ID", "").strip(),
               "GOOGLE_IOS_CLIENT_ID": "",
           }
@@ -105,6 +110,16 @@ jobs:
           cp build/app/outputs/bundle/release/app-release.aab dist/luluna-pilot.aab
           cp build/app/outputs/flutter-apk/app-release.apk dist/luluna-pilot.apk
           echo "Sürüm kodu: $BUILD_NUMBER" > dist/SURUM.txt
+
+      - name: Play "Dahili test"e yükle
+        if: steps.check.outputs.upload == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.luluna.app
+          releaseFiles: dist/luluna-pilot.aab
+          track: internal
+          status: completed
 
       - name: Gizli dosyaları temizle
         if: always()
